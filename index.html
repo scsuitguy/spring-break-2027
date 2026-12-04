@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spring Break 2027 — A Guided Tour for Heather</title>
+  <title>Spring Break 2027: Lago Mar Planning Hub</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -11,34 +11,31 @@
   <!-- Google Fonts: Playfair Display & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            sand: '#FAF8F5',
-            sandDeep: '#F2EDE4',
-            navy: '#13314A',
-            navyLight: '#1E4666',
-            teal: '#1A7A89',
-            tealSoft: '#E8F4F6',
-            coral: '#E06D75',
-            coralSoft: '#FDF0F1',
-            gold: '#C9923E',
-            goldSoft: '#FBF5E8',
-            forest: '#2E6B56',
-            forestSoft: '#EBF5F0',
-            ink: '#24323D'
+            ocean: '#0f4c5c',
+            oceanDark: '#0a3540',
+            oceanLight: '#1a687c',
+            seafoam: '#e0f2f1',
+            seafoamDeep: '#c4e6e4',
+            sand: '#faf8f5',
+            sandDeep: '#f0ebe2',
+            coral: '#e07a5f',
+            coralSoft: '#fdf1ed',
+            ink: '#1f2d36'
           },
           fontFamily: {
             serif: ['"Playfair Display"', 'Georgia', 'serif'],
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
           },
           boxShadow: {
-            editorial: '0 14px 36px -14px rgba(19, 49, 74, 0.14), 0 4px 12px -4px rgba(19, 49, 74, 0.06)',
-            card: '0 6px 20px -8px rgba(19, 49, 74, 0.09)'
+            soft: '0 12px 32px -12px rgba(15, 76, 92, 0.14), 0 4px 12px -4px rgba(15, 76, 92, 0.06)',
+            card: '0 4px 16px -6px rgba(15, 76, 92, 0.08)'
           }
         }
       }
@@ -47,1306 +44,866 @@
 
   <style>
     body {
-      background-color: #FAF8F5;
-      color: #24323D;
+      background-color: #faf8f5;
+      color: #1f2d36;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Hide scrollbars on horizontal nav pills */
+    .hero-gradient {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(224, 122, 95, 0.28), transparent 44%),
+        radial-gradient(circle at 12% 85%, rgba(224, 242, 241, 0.16), transparent 42%),
+        linear-gradient(135deg, #0a3540 0%, #0f4c5c 55%, #1a687c 100%);
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Smooth panel entrance */
-    .fade-in {
-      animation: fadeIn 0.25s ease-out;
+    /* Custom range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #e0f2f1;
+      outline: none;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0f4c5c;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 76, 92, 0.35);
+      cursor: pointer;
     }
-
-    /* Coastal & nature gradient hero cards */
-    .coastal-mesh-navy {
-      background: radial-gradient(circle at 85% 20%, rgba(201, 146, 62, 0.28), transparent 45%),
-                  linear-gradient(135deg, #13314A 0%, #1E4666 55%, #1A7A89 100%);
-    }
-    .coastal-mesh-teal {
-      background: radial-gradient(circle at 85% 20%, rgba(224, 109, 117, 0.28), transparent 45%),
-                  linear-gradient(135deg, #155E6B 0%, #1A7A89 55%, #2B93A3 100%);
-    }
-    .coastal-mesh-coral {
-      background: radial-gradient(circle at 85% 20%, rgba(201, 146, 62, 0.28), transparent 45%),
-                  linear-gradient(135deg, #9E3F48 0%, #E06D75 60%, #E8927C 100%);
-    }
-    .coastal-mesh-forest {
-      background: radial-gradient(circle at 85% 20%, rgba(201, 146, 62, 0.28), transparent 45%),
-                  linear-gradient(135deg, #1C4538 0%, #2E6B56 58%, #3B8269 100%);
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0f4c5c;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 76, 92, 0.35);
+      cursor: pointer;
     }
   </style>
 </head>
 <body class="bg-sand text-ink min-h-screen overflow-x-hidden">
 
   <!-- ===================================================================== -->
-  <!-- STICKY SECTION NAVIGATION BAR                                         -->
+  <!-- STICKY TOP NAVIGATION                                                 -->
   <!-- ===================================================================== -->
-  <nav class="sticky top-0 z-50 bg-sand/95 backdrop-blur-md border-b border-navy/10" aria-label="Brochure sections">
+  <nav class="sticky top-0 z-50 bg-sand/95 backdrop-blur-md border-b border-ocean/10" aria-label="Dashboard sections">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-2 shrink-0">
-        <span class="w-8 h-8 rounded-full bg-navy text-gold flex items-center justify-center shadow-sm">
-          <!-- Sun Icon -->
+        <span class="w-8 h-8 rounded-full bg-ocean text-seafoam flex items-center justify-center shadow-sm">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            <circle cx="12" cy="12" r="4"></circle>
           </svg>
         </span>
-        <span class="font-serif font-bold text-sm sm:text-base text-navy hidden md:inline">Spring Break 2027</span>
+        <span class="font-serif font-bold text-sm sm:text-base text-ocean hidden sm:inline">Lago Mar 2027</span>
       </a>
 
       <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5">
-        <a href="#step-1" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-navy/15 text-navy hover:bg-navy hover:text-white transition-colors shrink-0">1. Water</a>
-        <a href="#step-2" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-navy/15 text-navy hover:bg-navy hover:text-white transition-colors shrink-0">2. Lago Mar</a>
-        <a href="#step-3" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-teal/30 text-teal hover:bg-teal hover:text-white transition-colors shrink-0">3. Pink Shell</a>
-        <a href="#outings" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-forestSoft border border-forest/30 text-forest hover:bg-forest hover:text-white transition-colors shrink-0">Nature Outings</a>
-        <a href="#step-4" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-navy/15 text-navy hover:bg-navy hover:text-white transition-colors shrink-0">4. True Cost</a>
-        <a href="#step-5" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-coral text-white hover:bg-navy transition-colors shrink-0 shadow-sm">5. Heather&rsquo;s Vote</a>
+        <a href="#tracker" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-ocean/15 text-ocean hover:bg-ocean hover:text-white transition-colors shrink-0">To-Do Tracker</a>
+        <a href="#budget" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-ocean/15 text-ocean hover:bg-ocean hover:text-white transition-colors shrink-0">Live Budget</a>
+        <a href="#cheatsheet" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-ocean/15 text-ocean hover:bg-ocean hover:text-white transition-colors shrink-0">Cheat Sheet</a>
+        <button type="button" id="nav-copy-btn" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-coral text-white hover:bg-ocean transition-colors shrink-0 shadow-sm">
+          Copy Summary
+        </button>
       </div>
     </div>
   </nav>
 
+  <!-- Toast notification (no alert() used anywhere) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-oceanDark text-white text-xs sm:text-sm font-semibold shadow-soft border border-seafoam/30">
+    <svg class="w-4 h-4 text-coral shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-msg">Progress summary copied!</span>
+  </div>
+
   <!-- ===================================================================== -->
-  <!-- HEADER & LIVE QUOTE SNAPSHOT                                          -->
+  <!-- SECTION 1: HERO HEADER & LIVE PROGRESS DASHBOARD                      -->
   <!-- ===================================================================== -->
-  <header id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-8">
-    <div class="bg-white rounded-3xl shadow-editorial border border-navy/10 overflow-hidden">
-      <!-- Hero Banner -->
-      <div class="coastal-mesh-navy text-white p-6 sm:p-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-gold/50 text-gold text-[11px] font-bold uppercase tracking-wider mb-4">
-          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
-          Updated With Live Quotes &amp; Nature Outings &bull; Departing MSP
+  <header id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-9 pb-8">
+    <div class="bg-white rounded-3xl shadow-soft border border-ocean/10 overflow-hidden">
+      <!-- Coastal Hero Banner -->
+      <div class="hero-gradient text-white p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-seafoam/35 text-seafoam text-[11px] font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-coral"></span>
+            Resort Selected &bull; Active Planning Hub
+          </span>
+          <span class="text-xs font-semibold text-seafoam/90">Family of 6 (Chris, Heather &amp; Kids 17, 13, 11, 6)</span>
         </div>
+
         <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-tight tracking-tight">
-          Spring Break 2027 &mdash; <span class="italic text-gold font-medium">A Guided Tour for Heather</span>
+          Spring Break 2027: <span class="italic text-seafoam font-medium">Lago Mar Planning Hub</span>
         </h1>
-        <p class="text-sm sm:text-base text-white/90 mt-3 font-medium">
-          March 20–26, 2027 &middot; 6 Nights &middot; Family of 6 (2 Adults + Kids Ages 17, 13, 11 &amp; 6)
+        <p class="text-sm sm:text-base text-white/90 mt-2.5 font-medium">
+          Lago Mar Beach Resort &amp; Club &bull; Fort Lauderdale, FL &bull; March 20–26, 2027 (6 Nights)
         </p>
       </div>
 
-      <!-- Side-by-Side Live Quote Snapshot -->
-      <div class="p-5 sm:p-8 bg-sand/70 space-y-4">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <span class="text-xs font-bold uppercase tracking-widest text-navy/70">Quick Live-Quote Snapshot</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-goldSoft border border-gold/40 text-navy text-[11px] font-bold">Nothing Booked Yet &mdash; Your Call</span>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-4">
-          <!-- Option 1 Snapshot -->
-          <div class="bg-white rounded-2xl p-5 border-2 border-navy/15 shadow-card">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-navy bg-sandDeep px-2.5 py-0.5 rounded-full">Option 1 &bull; Atlantic Coast</span>
-              <span class="text-xs font-bold text-teal">$0 Resort Fee &bull; Free Parking</span>
+      <!-- Live Progress Dashboard -->
+      <div class="p-5 sm:p-8 bg-white space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-ocean/70">Overall Trip Readiness</span>
+            <div class="flex items-baseline gap-2.5 mt-0.5">
+              <span id="overall-pct" class="font-serif text-3xl sm:text-4xl font-bold text-ocean">0%</span>
+              <span id="overall-count" class="text-xs sm:text-sm font-semibold text-ink/65">0 of 0 tasks done</span>
             </div>
-            <h2 class="font-serif text-xl font-bold text-navy">Lago Mar Beach Resort &amp; Club</h2>
-            <p class="text-xs text-ink/65 font-medium">Fort Lauderdale &middot; 15 min from FLL</p>
-            <p class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-2">$7,209.40 <span class="font-sans text-xs font-semibold text-ink/65">quoted (2 rooms)</span></p>
-            <p class="text-xs text-ink/75 mt-1">Gated 10-acre club campus &bull; Waitlisted for 6-person suite &bull; Optional Everglades Airboat Tour.</p>
           </div>
 
-          <!-- Option 2 Snapshot -->
-          <div class="bg-white rounded-2xl p-5 border-2 border-coral/35 shadow-card">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-coral bg-coralSoft px-2.5 py-0.5 rounded-full">Option 2 &bull; Gulf Coast</span>
-              <span class="text-xs font-bold text-gold">Winter Special (12% Off)</span>
-            </div>
-            <h2 class="font-serif text-xl font-bold text-navy">Pink Shell Beach Resort &amp; Marina</h2>
-            <p class="text-xs text-ink/65 font-medium">Fort Myers Beach &middot; 35–45 min from RSW</p>
-            <p class="font-serif text-2xl sm:text-3xl font-bold text-coral mt-2">$14,000.82 <span class="font-sans text-xs font-semibold text-ink/65">subtotal</span></p>
-            <p class="text-xs text-ink/80 mt-1"><strong>~$16,006 est. all-in</strong> (11.5% tax + $59/nt fee) &bull; 2BR White Sands Villa + daily breakfast for 6 &amp; beach gear &bull; Optional Corkscrew Sanctuary.</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="hero-copy-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-coral hover:bg-ocean text-white text-xs font-bold shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy Progress Summary
+            </button>
           </div>
         </div>
 
-        <!-- Honest Net Cost Delta Banner -->
-        <div class="rounded-2xl bg-goldSoft border-2 border-gold/45 p-4 sm:p-5 flex items-start gap-3.5">
-          <span class="w-9 h-9 rounded-xl bg-navy text-gold flex items-center justify-center shrink-0 mt-0.5">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3v18M5 8l7-3 7 3M3 14h4l-2-6-2 6zm14 0h4l-2-6-2 6z"></path>
-            </svg>
-          </span>
-          <div class="text-xs sm:text-sm text-ink/90 leading-relaxed">
-            <strong class="text-navy">Honest Net Delta:</strong> Even after crediting Pink Shell&rsquo;s included daily breakfast for 6 and beach chair/umbrella bundle (~$1,000–$1,300 value), Pink Shell still runs <strong>~$7,500–$7,800 more net</strong> than Lago Mar for the week.
-          </div>
+        <!-- Progress Bar -->
+        <div class="w-full h-3.5 rounded-full bg-seafoam overflow-hidden border border-ocean/10">
+          <div id="overall-bar" class="h-full rounded-full bg-gradient-to-r from-ocean via-oceanLight to-coral transition-all duration-300" style="width: 0%;"></div>
         </div>
+
+        <!-- 4 Status Pill Counters -->
+        <div id="status-pills" class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1"></div>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 space-y-12 sm:space-y-16 pb-20">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14 pb-20">
 
     <!-- =================================================================== -->
-    <!-- STEP 1: REAL TALK ON THE WATER & ARRIVAL                            -->
+    <!-- SECTION 2: INTERACTIVE TO-DO & PLANNING TRACKER                     -->
     <!-- =================================================================== -->
-    <section id="step-1" class="scroll-mt-20">
+    <section id="tracker" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-coral">Checklist &amp; Milestones</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ocean mt-0.5">Interactive To-Do &amp; Planning Tracker</h2>
+          <p class="text-xs sm:text-sm text-ink/70 mt-1">All checkmarks and custom tasks save automatically on this device.</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-soft border border-ocean/10 overflow-hidden">
+        <!-- Category Filter Tabs -->
+        <div class="p-4 sm:p-5 bg-seafoam/45 border-b border-ocean/10 flex flex-wrap items-center justify-between gap-3">
+          <div id="filter-tabs" class="flex flex-wrap gap-1.5 sm:gap-2" role="tablist" aria-label="Filter tasks by category"></div>
+          <span id="visible-count" class="text-xs font-semibold text-ocean/75"></span>
+        </div>
+
+        <!-- Add Custom Task Bar -->
+        <form id="add-task-form" class="p-4 sm:p-5 bg-sand/70 border-b border-ocean/10 flex flex-col sm:flex-row gap-2.5">
+          <input
+            type="text"
+            id="new-task-input"
+            placeholder="+ Add custom task (e.g., Check passports/IDs, reserve Everglades seats)..."
+            class="flex-1 rounded-2xl border border-ocean/20 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:ring-2 focus:ring-ocean"
+            required
+          />
+          <div class="flex gap-2">
+            <select
+              id="new-task-cat"
+              aria-label="Task category"
+              class="rounded-2xl border border-ocean/20 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-ocean focus:outline-none focus:ring-2 focus:ring-ocean"
+            >
+              <option value="lodging">Lodging</option>
+              <option value="flights">Flights</option>
+              <option value="car">Car &amp; Insurance</option>
+              <option value="meals">Meals &amp; Fun</option>
+            </select>
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-2xl bg-ocean hover:bg-oceanDark text-white text-xs sm:text-sm font-bold transition-colors shrink-0 shadow-sm"
+            >
+              Add Task
+            </button>
+          </div>
+        </form>
+
+        <!-- Grouped Task List Container -->
+        <div id="task-list" class="p-4 sm:p-6 space-y-6"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: INTERACTIVE LIVE TRIP BUDGET ESTIMATOR                   -->
+    <!-- =================================================================== -->
+    <section id="budget" class="scroll-mt-20">
       <div class="mb-4">
-        <span class="text-xs font-bold uppercase tracking-widest text-teal">Step 1 of 5</span>
-        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mt-1">Real Talk on the Water &amp; Arrival</h2>
-        <p class="text-sm text-ink/75 mt-1">Honest late-March expectations comparing Atlantic surf vs. Gulf calm.</p>
+        <span class="text-xs font-bold uppercase tracking-widest text-coral">Live Cost Calculator</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ocean mt-0.5">Interactive Trip Budget Estimator</h2>
+        <p class="text-xs sm:text-sm text-ink/70 mt-1">Toggle lodging, flights, car rental, food, and add-ons to see your live all-in family total.</p>
       </div>
 
-      <div class="bg-white rounded-3xl shadow-editorial border border-navy/10 overflow-hidden">
-        <!-- 3-Tab Switcher -->
-        <div class="p-4 sm:p-6 bg-sandDeep/60 border-b border-navy/10 flex flex-wrap gap-2" role="tablist" aria-label="Water and arrival comparison tabs">
-          <button type="button" role="tab" aria-selected="true" data-tab="water" class="water-tab-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow-sm transition-all">
-            Typical March Water
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-tab="wind" class="water-tab-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-navy border border-navy/15 hover:border-teal transition-all">
-            Windy / Cold-Front Days
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-tab="arrival" class="water-tab-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-navy border border-navy/15 hover:border-teal transition-all">
-            Airport Transfer &amp; Vibe
-          </button>
-        </div>
-
-        <div id="water-tab-content" class="p-5 sm:p-8 fade-in"></div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- STEP 2: OPTION 1 — LAGO MAR BEACH RESORT & CLUB (ATLANTIC)          -->
-    <!-- =================================================================== -->
-    <section id="step-2" class="scroll-mt-20">
-      <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-navy bg-sandDeep px-3 py-1 rounded-full">
-            Step 2 of 5 &bull; Option 1 (Atlantic Side)
-          </span>
-          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mt-2">Lago Mar Beach Resort &amp; Club</h2>
-          <p class="text-sm text-ink/75 mt-1">Fort Lauderdale &bull; 15 min from FLL &bull; $7,209.40 Quoted Lodging ($0 Resort Fees)</p>
-        </div>
-        <span class="px-3.5 py-1.5 rounded-full bg-goldSoft border border-gold/40 text-navy text-xs font-bold">Best Value + Structured Club Games</span>
-      </div>
-
-      <!-- 5-Slide Interactive Carousel -->
-      <div id="lago-carousel" class="bg-white rounded-3xl shadow-editorial border border-navy/10 overflow-hidden"></div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- STEP 3: OPTION 2 — PINK SHELL BEACH RESORT & MARINA (GULF)          -->
-    <!-- =================================================================== -->
-    <section id="step-3" class="scroll-mt-20">
-      <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-coral bg-coralSoft px-3 py-1 rounded-full">
-            Step 3 of 5 &bull; Option 2 (Gulf Side)
-          </span>
-          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mt-2">Pink Shell Beach Resort &amp; Marina</h2>
-          <p class="text-sm text-ink/75 mt-1">Fort Myers Beach &bull; 35–45 min from RSW &bull; 1,131 sq ft Two-Bedroom White Sands Villa</p>
-        </div>
-        <span class="px-3.5 py-1.5 rounded-full bg-tealSoft border border-teal/30 text-teal text-xs font-bold">Calm Gulf + 1 Villa + Daily Breakfast</span>
-      </div>
-
-      <!-- 5-Slide Interactive Carousel -->
-      <div id="pink-carousel" class="bg-white rounded-3xl shadow-editorial border border-coral/25 overflow-hidden"></div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- DEDICATED SECTION: OPTIONAL SIGNATURE NATURE DAY TRIPS              -->
-    <!-- =================================================================== -->
-    <section id="outings" class="scroll-mt-20">
-      <div class="mb-5">
-        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-forest bg-forestSoft px-3 py-1 rounded-full border border-forest/25">
-          Optional Half-Day Adventures &bull; Both Coasts
-        </span>
-        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mt-2">Optional Signature Nature Day Trips</h2>
-        <p class="text-sm text-ink/75 mt-1">If we want one memorable half-day break from the beach and pool, here is the signature wildlife outing near each resort—with exact family-of-6 pricing.</p>
-      </div>
-
-      <div class="grid lg:grid-cols-2 gap-6">
-        <!-- LAGO MAR OUTING: EVERGLADES AIRBOAT -->
-        <article class="bg-white rounded-3xl shadow-editorial border-2 border-navy/15 overflow-hidden flex flex-col">
-          <div class="coastal-mesh-navy text-white p-6">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="px-3 py-1 rounded-full bg-white/15 border border-gold/40 text-gold text-[11px] font-bold uppercase tracking-wider">Option 1 &bull; Near Lago Mar</span>
-              <span class="px-2.5 py-1 rounded-full bg-black/25 text-[11px] font-semibold text-white/95">~35–40 Min Drive</span>
-            </div>
-            <h3 class="font-serif text-2xl font-bold leading-snug">Everglades Airboat &amp; Wildlife Adventure</h3>
-            <p class="text-xs font-semibold text-goldSoft mt-2 flex items-center gap-1.5">
-              <!-- Bolt Icon -->
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
-              High Energy &middot; Thrill &amp; Wildlife &middot; Half-Day Outing
-            </p>
-          </div>
-
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
-            <div>
-              <h4 class="text-xs font-bold uppercase tracking-wider text-navy/70 mb-1.5">Overall Experience</h4>
-              <p class="text-sm text-ink/85 leading-relaxed">
-                High-energy, classic Florida thrill! Skim across the sawgrass marshes on a roaring airboat looking for wild alligators, turtles, and wading birds, followed by a walk-through reptile &amp; rescued wildlife sanctuary (or live Gator Boys alligator show). Fast-paced and exciting for teens and younger kids alike.
-              </p>
-            </div>
-
-            <div class="rounded-2xl bg-sand border border-navy/12 p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-navy">Family of 6 Cost Breakdown</span>
-                <span class="text-[11px] font-semibold text-ink/60">2 Adults + 17, 13, 11, 6</span>
-              </div>
-
-              <div class="bg-white rounded-xl p-3.5 border border-navy/10">
-                <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-bold text-sm text-navy">Sawgrass Recreation Park <span class="text-[11px] font-bold text-teal">(Best Value)</span></span>
-                  <span class="font-serif text-lg font-bold text-navy">~$165.70 <span class="font-sans text-[11px] font-normal text-ink/60">+ tax</span></span>
-                </div>
-                <p class="text-xs text-ink/75 mt-1">4 Adults (13+) @ $30.95 = $123.80 &bull; 2 Kids (4–12) @ $20.95 = $41.90. Includes 30-min airboat ride + full animal sanctuary exhibits.</p>
-              </div>
-
-              <div class="bg-white rounded-xl p-3.5 border border-navy/10">
-                <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-bold text-sm text-navy">Everglades Holiday Park <span class="text-[11px] font-bold text-gold">(60-Min + Show)</span></span>
-                  <span class="font-serif text-lg font-bold text-navy">~$227.94 <span class="font-sans text-[11px] font-normal text-ink/60">+ tax/fees</span></span>
-                </div>
-                <p class="text-xs text-ink/75 mt-1">4 Adults (12+) @ $41.99 &bull; 2 Kids (3–11) @ $29.99. Includes 60-min covered airboat + live Gator Boys show.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- PINK SHELL OUTING: CORKSCREW SWAMP SANCTUARY -->
-        <article class="bg-white rounded-3xl shadow-editorial border-2 border-forest/25 overflow-hidden flex flex-col">
-          <div class="coastal-mesh-forest text-white p-6">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="px-3 py-1 rounded-full bg-white/15 border border-gold/40 text-goldSoft text-[11px] font-bold uppercase tracking-wider">Option 2 &bull; Near Pink Shell</span>
-              <span class="px-2.5 py-1 rounded-full bg-black/25 text-[11px] font-semibold text-white/95">Naples &middot; ~45–55 Min Drive</span>
-            </div>
-            <h3 class="font-serif text-2xl font-bold leading-snug">Audubon&rsquo;s Corkscrew Swamp Sanctuary</h3>
-            <p class="text-xs font-semibold text-goldSoft mt-2 flex items-center gap-1.5">
-              <!-- Leaf Icon -->
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
-              </svg>
-              Peaceful &amp; Scenic &middot; Shaded Boardwalk &middot; Half-Day Outing
-            </p>
-          </div>
-
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
-            <div>
-              <h4 class="text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Overall Experience</h4>
-              <p class="text-sm text-ink/85 leading-relaxed">
-                Peaceful, awe-inspiring &ldquo;old Florida&rdquo; immersion without getting your feet wet. Walk a world-famous <strong>2.25-mile shaded elevated boardwalk loop</strong> (with an easy <strong>0.7-mile shortcut loop</strong> if our 6-year-old&rsquo;s legs get tired) winding through pine flatwoods, marsh, and North America&rsquo;s largest remaining old-growth bald cypress forest. Spot gators, otters, wood storks, turtles, and wild orchids, then grab a bite at the Rooney Caf&eacute; (open in March, 10am–4:30pm) and explore the Blair Visitor Center.
-              </p>
-            </div>
-
-            <div class="rounded-2xl bg-forestSoft/70 border border-forest/20 p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-forest">Family of 6 Cost Breakdown</span>
-                <span class="text-[11px] font-semibold text-ink/65">2 Adults + 17, 13, 11, 6</span>
-              </div>
-
-              <div class="bg-white rounded-xl p-3.5 border border-forest/15">
-                <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-bold text-sm text-navy">Total Sanctuary Admission</span>
-                  <span class="font-serif text-xl font-bold text-forest">$69.00 <span class="font-sans text-[11px] font-normal text-ink/60">total</span></span>
-                </div>
-                <p class="text-xs text-ink/75 mt-1">3 General Admission (15+) @ $17 = $51.00 &bull; 3 Youth (6–14) @ $6 = $18.00.</p>
-              </div>
-
-              <p class="text-xs text-ink/80 leading-relaxed">
-                <strong class="text-forest">March Hours:</strong> 8:00 AM – 3:00 PM last entry (boardwalk closes at 5:00 PM). Great morning outing before heading back for an afternoon at the Octopool.
-              </p>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- STEP 4: SIDE-BY-SIDE COMPARISON & INTERACTIVE TRUE COST LEDGER      -->
-    <!-- =================================================================== -->
-    <section id="step-4" class="scroll-mt-20 space-y-8">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-teal">Step 4 of 5</span>
-        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mt-1">Side-by-Side Comparison &amp; True Cost Ledger</h2>
-        <p class="text-sm text-ink/75 mt-1">All 11 decision factors plus a live calculator where you can toggle Pink Shell rates and optional nature outings.</p>
-      </div>
-
-      <!-- 11-Row Responsive Comparison Table -->
-      <div class="bg-white rounded-3xl shadow-editorial border border-navy/10 overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[660px]">
-            <thead>
-              <tr class="bg-navy text-white text-xs uppercase tracking-wider">
-                <th class="p-4 font-bold w-1/4">Category</th>
-                <th class="p-4 font-bold w-[37.5%] border-l border-white/15">Option 1: Lago Mar <span class="block text-[11px] font-normal text-gold normal-case mt-0.5">Fort Lauderdale (Atlantic)</span></th>
-                <th class="p-4 font-bold w-[37.5%] border-l border-white/15 bg-teal">Option 2: Pink Shell <span class="block text-[11px] font-normal text-goldSoft normal-case mt-0.5">Fort Myers Beach (Gulf)</span></th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-navy/10 text-xs sm:text-sm">
-              <tr>
-                <td class="p-4 font-bold text-navy bg-sand/70">Water &amp; Beach</td>
-                <td class="p-4 border-l border-navy/10">Atlantic &mdash; warmer ~76–78&deg;F water, fun rolling surf; occasional windy/choppy red-flag days.</td>
-                <td class="p-4 border-l border-navy/10 bg-tealSoft/30"><strong>Gulf</strong> &mdash; calm, shallow, kid-friendly wading for our 6yo &amp; famous shelling.</td>
-              </tr>
-              <tr>
-                <td class="p-4 font-bold text-navy bg-sand/70">Room Layout</td>
-                <td class="p-4 border-l border-navy/10"><strong>2 separate rooms</strong> right now (waitlisted for a single 6-person suite).</td>
-                <td class="p-4 border-l border-navy/10 bg-tealSoft/30"><strong>1 Two-Bedroom White Sands Villa (1,131 sq ft)</strong>: 1 King + 2 Doubles + 1 Sofa Bed, screened Gulf balcony.</td>
-              </tr>
-              <tr>
-                <td class="p-4 font-bold text-navy bg-sand/70">Kid Activities</td>
-                <td class="p-4 border-l border-navy/10"><strong>Structured land/club advantage:</strong> 2 pools, mini-golf, giant chess, shuffleboard, tennis/pickleball, beach volleyball, playground.</td>
-                <td class="p-4 border-l border-navy/10 bg-tealSoft/30"><strong>Water &amp; marine focus:</strong> massive Octopool lagoon, 17+ Sanibel View Pool, on-site kayaks, paddleboards, boat rentals &amp; shelling.</td>
-              </tr>
-              <tr>
-                <td class="p-4 font-bold text-navy bg-sand/70">Kid Roaming Safety</td>
-                <td class="p-4 border-l border-navy/10"><strong>Very high:</strong> enclosed, gated 10-acre campus with minimal traffic&mdash;easy to let older kids roam.</td>
-                <td class="p-4 border-l border-navy/10 bg-tealSoft/30">Self-contained resort, but direct open beach + active marina mean keeping a closer eye on the 6yo near water.</td>
-              </tr>
-              <tr>
-                <td class="p-4 font-bold text-navy bg-sand/70">Airport Transfer</td>
-                <td class="p-4 border-l border-navy/10"><strong>15 min</strong> from FLL (ultra-easy).</td>
-                <td class="p-4 border-l border-navy/10 bg-tealSoft/30"><strong>35–45 min</strong> from RSW; surrounding Fort Myers Beach neighborhood still rebuilding.</td>
-              </tr>
-              <tr>
-                <td class="p-4 font-bold text-navy bg-sand/70">Breakfast &amp; Kitchen</td>
-                <td class="p-4 border-l border-navy/10">Breakfast extra (~$600–$720 for 6 days); no full kitchen or in-unit laundry.</td>
-                <td class="p-4 border-l border-navy/10 bg-tealSoft/30"><strong>Daily breakfast buffet for all 6 included</strong> + full kitchen &amp; in-unit washer/dryer.</td>
-              </tr>
-              <tr>
-                <td class="p-4 font-bold text-navy bg-sand/70">17-Year-Old Policy</td>
-                <td class="p-4 border-l border-navy/10">Included in 2-room family quote without extra-adult surcharge.</td>
-                <td class="p-4 border-l border-navy/10 bg-tealSoft/30"><strong>Classified as an adult</strong> (3 adults + 3 kids), which also unlocks <strong>17+ Sanibel View Pool</strong> access &amp; full adult breakfast.</td>
-              </tr>
-              <tr>
-                <td class="p-4 font-bold text-navy bg-sand/70">Optional Nature Outing &amp; Cost</td>
-                <td class="p-4 border-l border-navy/10"><strong>Everglades Airboat &amp; Wildlife Adventure</strong> (~35–40 min): ~$166 (Sawgrass) or ~$228 (Holiday Park) + tax.</td>
-                <td class="p-4 border-l border-navy/10 bg-tealSoft/30"><strong>Audubon&rsquo;s Corkscrew Swamp Sanctuary</strong> (~45–55 min): <strong>$69.00 total</strong> for all 6 (2.25-mi shaded boardwalk).</td>
-              </tr>
-              <tr>
-                <td class="p-4 font-bold text-navy bg-sand/70">Quoted Lodging</td>
-                <td class="p-4 border-l border-navy/10 font-bold text-navy">$7,209.40 <span class="font-normal text-ink/65">(2 rooms, incl. taxes)</span></td>
-                <td class="p-4 border-l border-navy/10 bg-tealSoft/30 font-bold text-coral">$14,000.82 <span class="font-normal text-ink/70">Winter Special subtotal (~$16,006 est. all-in)</span></td>
-              </tr>
-              <tr>
-                <td class="p-4 font-bold text-navy bg-sand/70">Resort Fee &amp; Parking</td>
-                <td class="p-4 border-l border-navy/10 font-bold text-teal">$0 resort fee &bull; Free parking</td>
-                <td class="p-4 border-l border-navy/10 bg-tealSoft/30">$59/nt + tax (~$395 total) &mdash; bundles breakfast, beach chairs/umbrellas &amp; valet.</td>
-              </tr>
-              <tr>
-                <td class="p-4 font-bold text-navy bg-sand/70">Estimated Net Delta</td>
-                <td class="p-4 border-l border-navy/10 font-bold text-navy">Baseline (~$8,289 w/ est. breakfast &amp; chairs)</td>
-                <td class="p-4 border-l border-navy/10 bg-tealSoft/30 font-bold text-coral"><strong>+$7,500 to +$7,800 net more</strong> (Winter Special)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- INTERACTIVE TRUE COST LEDGER -->
-      <div class="bg-white rounded-3xl shadow-editorial border-2 border-navy/15 overflow-hidden">
-        <div class="bg-navy text-white p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="bg-white rounded-3xl shadow-soft border border-ocean/10 overflow-hidden">
+        <!-- Sticky-feel Live Totals Header -->
+        <div class="bg-ocean text-white p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-gold">Live Apples-to-Apples Calculator</span>
-            <h3 class="font-serif text-2xl font-bold mt-0.5">Interactive True Cost Ledger</h3>
-            <p class="text-xs text-white/80 mt-1">Toggle Pink Shell&rsquo;s rate and check the optional nature outings to see real-time totals.</p>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-seafoam/85">Estimated All-In Family Total (6 Travelers)</span>
+            <p id="budget-total" class="font-serif text-3xl sm:text-4xl font-bold text-white mt-0.5">$0</p>
           </div>
-
-          <!-- Rate Toggle Switch -->
-          <div class="inline-flex items-center bg-white/10 p-1 rounded-full border border-white/20 shrink-0 self-start sm:self-auto" role="group" aria-label="Pink Shell rate mode">
-            <button type="button" id="rate-winter-btn" class="px-3.5 py-2 rounded-full text-xs font-bold bg-gold text-navy shadow-sm transition-all">
-              Winter Special (12% Off)
-            </button>
-            <button type="button" id="rate-bar-btn" class="px-3.5 py-2 rounded-full text-xs font-bold text-white/85 hover:text-white transition-all">
-              Best Available Rate
-            </button>
+          <div class="flex items-center gap-4 bg-white/10 border border-white/15 rounded-2xl px-4 py-3">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-seafoam/85">Per Person</span>
+              <span id="budget-per-person" class="font-serif text-xl sm:text-2xl font-bold text-coralSoft">$0</span>
+            </div>
+            <div class="h-8 w-px bg-white/20"></div>
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-seafoam/85">Per Night (6 nt)</span>
+              <span id="budget-per-night" class="font-serif text-xl sm:text-2xl font-bold text-seafoam">$0</span>
+            </div>
           </div>
         </div>
 
         <div class="p-5 sm:p-7 space-y-6">
-          <!-- Interactive Optional Outing Checkboxes -->
-          <div class="grid md:grid-cols-2 gap-3.5">
-            <!-- Lago Mar Outing Toggle -->
-            <div class="rounded-2xl bg-sand border border-navy/15 p-4 flex flex-col gap-2.5">
-              <label class="flex items-start gap-3 cursor-pointer">
-                <input type="checkbox" id="chk-lago-outing" checked class="mt-0.5 w-4 h-4 rounded accent-navy cursor-pointer" />
-                <span class="text-xs sm:text-sm font-bold text-navy leading-snug">
-                  Add Everglades Airboat Tour to Lago Mar
-                  <span id="lago-outing-price-tag" class="text-teal font-extrabold ml-1">(+$166)</span>
-                </span>
-              </label>
-              <div id="everglades-tier-wrap" class="pl-7 flex flex-wrap gap-1.5">
-                <button type="button" id="ev-sawgrass-btn" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-navy text-white transition-all">Sawgrass (+$166)</button>
-                <button type="button" id="ev-holiday-btn" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-navy border border-navy/20 hover:border-navy transition-all">Holiday Park (+$228)</button>
+          <!-- 1. Lodging Toggle -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-ocean">1. Lago Mar Lodging</span>
+              <span id="val-lodging" class="text-sm font-extrabold text-ocean">$7,163</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5" id="lodging-options"></div>
+          </div>
+
+          <!-- 2. Flights Toggle -->
+          <div class="space-y-2.5 pt-2 border-t border-ocean/10">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-ocean">2. Flights (6 Seats, Delta Main Classic)</span>
+              <span id="val-flights" class="text-sm font-extrabold text-ocean">$5,022</span>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-2.5" id="flight-options"></div>
+          </div>
+
+          <!-- 3 & 4. Sliders (Minivan + Food) -->
+          <div class="grid md:grid-cols-2 gap-5 pt-2 border-t border-ocean/10">
+            <!-- Minivan Slider -->
+            <div class="rounded-2xl bg-sand p-4 border border-ocean/10 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <label for="slider-car" class="text-xs font-bold uppercase tracking-wider text-ocean">3. Minivan Rental (FLL)</label>
+                <span id="val-car" class="text-sm font-extrabold text-ocean">$550</span>
+              </div>
+              <input type="range" id="slider-car" min="0" max="900" step="25" value="550" class="w-full" />
+              <div class="flex justify-between text-[11px] text-ink/60 font-medium">
+                <span>$0 (Uber XL only)</span>
+                <span>$550 typical</span>
+                <span>$900 peak</span>
               </div>
             </div>
 
-            <!-- Pink Shell Outing Toggle -->
-            <div class="rounded-2xl bg-forestSoft/60 border border-forest/25 p-4 flex items-center">
-              <label class="flex items-start gap-3 cursor-pointer w-full">
-                <input type="checkbox" id="chk-pink-outing" checked class="mt-0.5 w-4 h-4 rounded accent-forest cursor-pointer" />
-                <span class="text-xs sm:text-sm font-bold text-navy leading-snug">
-                  Add Corkscrew Swamp Sanctuary to Pink Shell
-                  <span class="text-forest font-extrabold ml-1">(+$69)</span>
-                  <span class="block text-[11px] font-normal text-ink/70 mt-0.5">3 Adults (15+) @ $17 + 3 Youth (6–14) @ $6</span>
-                </span>
-              </label>
+            <!-- Food Slider -->
+            <div class="rounded-2xl bg-sand p-4 border border-ocean/10 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <label for="slider-food" class="text-xs font-bold uppercase tracking-wider text-ocean">4. Food &amp; Groceries (6 Days)</label>
+                <span id="val-food" class="text-sm font-extrabold text-ocean">$1,050</span>
+              </div>
+              <input type="range" id="slider-food" min="600" max="1500" step="50" value="1050" class="w-full" />
+              <div class="flex justify-between text-[11px] text-ink/60 font-medium">
+                <span>$600 (Heavy Publix)</span>
+                <span>$1,050 balanced</span>
+                <span>$1,500 (More dining out)</span>
+              </div>
             </div>
           </div>
 
-          <!-- Dynamic Ledger Table -->
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs sm:text-sm">
-              <thead>
-                <tr class="border-b border-navy/15 text-[11px] uppercase tracking-wider text-ink/60">
-                  <th class="text-left pb-3 font-bold">Cost Line Item (6 Nights, Family of 6)</th>
-                  <th class="text-right pb-3 font-bold text-navy">Lago Mar</th>
-                  <th class="text-right pb-3 font-bold text-coral">Pink Shell</th>
-                </tr>
-              </thead>
-              <tbody id="ledger-rows" class="divide-y divide-navy/10"></tbody>
-            </table>
-          </div>
+          <!-- 5. Optional Add-Ons -->
+          <div class="space-y-3 pt-2 border-t border-ocean/10">
+            <span class="text-xs font-bold uppercase tracking-wider text-ocean block">5. Optional Add-Ons</span>
+            <div class="grid md:grid-cols-2 gap-3">
+              <!-- Everglades Card -->
+              <div class="rounded-2xl bg-seafoam/40 border border-ocean/15 p-4 space-y-2.5">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" id="chk-everglades" class="mt-0.5 w-4 h-4 rounded accent-ocean cursor-pointer" />
+                  <span class="text-xs sm:text-sm font-bold text-ocean leading-snug">
+                    Everglades Airboat Tour
+                    <span id="everglades-price-label" class="text-coral ml-1">(+$180)</span>
+                  </span>
+                </label>
+                <div id="everglades-tier-btns" class="pl-7 flex flex-wrap gap-1.5">
+                  <button type="button" data-ev="sawgrass" class="ev-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition-all">Sawgrass ($180)</button>
+                  <button type="button" data-ev="holiday" class="ev-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition-all">Holiday Park ($245)</button>
+                </div>
+              </div>
 
-          <!-- Dynamic Net Delta Box -->
-          <div id="ledger-delta-box" class="rounded-2xl bg-coralSoft border-2 border-coral/35 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"></div>
+              <!-- Travel Insurance Card -->
+              <div class="rounded-2xl bg-coralSoft/60 border border-coral/25 p-4 flex items-center">
+                <label class="flex items-start gap-3 cursor-pointer w-full">
+                  <input type="checkbox" id="chk-insurance" class="mt-0.5 w-4 h-4 rounded accent-coral cursor-pointer" />
+                  <span class="text-xs sm:text-sm font-bold text-ocean leading-snug">
+                    Standalone Travel Insurance
+                    <span class="text-coral ml-1">(+$450 est.)</span>
+                    <span class="block text-[11px] font-normal text-ink/70 mt-0.5">Covers trip cancellation/delay gap on current cards</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- STEP 5: HEATHER'S DECISION, BED ASSIGNER & ONE-CLICK VERDICT        -->
+    <!-- SECTION 4: QUICK-REFERENCE TRIP CHEAT SHEET                         -->
     <!-- =================================================================== -->
-    <section id="step-5" class="scroll-mt-20 space-y-8">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-coral">Step 5 of 5 &bull; Your Turn, Heather</span>
-        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy mt-1">Heather&rsquo;s Decision, Bed Assigner &amp; Verdict</h2>
-        <p class="text-sm text-ink/75 mt-1">Pick your resort leaning, choose your outing preference, test the beds, and copy your SMS summary for Chris.</p>
+    <section id="cheatsheet" class="scroll-mt-20">
+      <div class="mb-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-coral">At-a-Glance Reference</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ocean mt-0.5">Quick-Reference Trip Cheat Sheet</h2>
       </div>
 
-      <!-- 1. 4-WAY MAIN VOTE CARDS -->
-      <div class="bg-white rounded-3xl shadow-editorial border border-navy/10 p-5 sm:p-7">
-        <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy mb-1">1. Which Direction Feels Right?</h3>
-        <p class="text-xs text-ink/70 mb-4">Tap one card below &mdash; it automatically updates the bed planner and your summary.</p>
-        <div id="decision-cards" class="grid sm:grid-cols-2 gap-3.5" role="radiogroup" aria-label="Heather's resort decision"></div>
-      </div>
-
-      <!-- 2. INTERACTIVE OUTING INTEREST SELECTOR -->
-      <div class="bg-white rounded-3xl shadow-editorial border border-navy/10 p-5 sm:p-7">
-        <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy mb-1">2. Optional Nature Outing Interest</h3>
-        <p class="text-xs text-ink/70 mb-4">How do you feel about adding a half-day wildlife adventure?</p>
-        <div id="outing-interest-grid" class="grid sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Outing interest"></div>
-      </div>
-
-      <!-- 3. DYNAMIC BED ASSIGNER -->
-      <div class="bg-white rounded-3xl shadow-editorial border border-navy/10 p-5 sm:p-7">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy">3. Test the Sleeping Setup</h3>
-            <p class="text-xs text-ink/70 mt-0.5">Tap a family member pill, then tap any bed to assign them.</p>
+      <div class="grid lg:grid-cols-5 gap-6">
+        <!-- Which Card to Use Table -->
+        <div class="lg:col-span-3 bg-white rounded-3xl shadow-soft border border-ocean/10 overflow-hidden">
+          <div class="px-5 py-4 bg-seafoam/55 border-b border-ocean/10 flex items-center justify-between">
+            <h3 class="font-serif text-lg font-bold text-ocean">Which Card to Use</h3>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ocean/70">Rewards &amp; Protection</span>
           </div>
-          <div class="inline-flex items-center bg-sandDeep p-1 rounded-full border border-navy/15 shrink-0 self-start sm:self-auto">
-            <button type="button" id="bed-mode-lago" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-navy text-white">Lago Mar (2 Rooms)</button>
-            <button type="button" id="bed-mode-pink" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all text-navy/75 hover:text-navy">Pink Shell (2BR Villa)</button>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-ocean/10 text-[11px] uppercase tracking-wider text-ink/55 bg-sand/60">
+                  <th class="p-3.5 font-bold">Card</th>
+                  <th class="p-3.5 font-bold">Best Used For</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-ocean/10">
+                <tr>
+                  <td class="p-3.5 font-bold text-ocean whitespace-nowrap">Capital One</td>
+                  <td class="p-3.5 text-ink/85">Direct Lago Mar booking &mdash; apply rewards via <strong>Cover Travel Purchases</strong> within 90 days of charge posting.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-ocean whitespace-nowrap">Amazon Prime Chase Visa</td>
+                  <td class="p-3.5 text-ink/85"><strong>Flights</strong> (baggage delay &amp; lost luggage protection) &amp; <strong>Minivan Rental</strong> (Auto Rental CDW).</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold text-ocean whitespace-nowrap">Sears / Citi ThankYou MC</td>
+                  <td class="p-3.5 text-ink/85"><strong>Publix groceries (3x)</strong>, <strong>17th St dining (3x)</strong>, and <strong>Gas (5x)</strong> during the trip.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div class="rounded-2xl bg-sand border border-navy/10 p-4 mb-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-navy/70">Family Roster (Tap to Select)</span>
-            <span id="bed-hint" class="text-xs font-semibold text-teal">Select someone, then tap a bed below</span>
+        <!-- Key Contacts & Logistics Card -->
+        <div class="lg:col-span-2 bg-white rounded-3xl shadow-soft border border-ocean/10 overflow-hidden flex flex-col">
+          <div class="px-5 py-4 bg-ocean text-white">
+            <h3 class="font-serif text-lg font-bold">Key Contacts &amp; Logistics</h3>
           </div>
-          <div id="family-roster" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <div id="beds-grid" class="grid sm:grid-cols-2 gap-4"></div>
-        <div class="mt-3 flex justify-end">
-          <button type="button" id="reset-beds-btn" class="text-xs font-bold text-teal hover:text-navy underline underline-offset-2">Reset default beds</button>
+          <div class="p-5 space-y-3.5 text-xs sm:text-sm flex-1">
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-ocean/10">
+              <span class="font-bold text-ocean">Lago Mar Reservations</span>
+              <a href="tel:9545236511" class="font-bold text-coral hover:underline">954-523-6511</a>
+            </div>
+            <div class="pb-3 border-b border-ocean/10">
+              <span class="font-bold text-ocean block">Publix at The Harbor Shops</span>
+              <span class="text-ink/75">1940 Cordova Rd &bull; 2.2 mi (5-min drive)</span>
+            </div>
+            <div class="pb-3 border-b border-ocean/10">
+              <span class="font-bold text-ocean block">FLL Airport Distance</span>
+              <span class="text-ink/75">4–5 miles (~15 min) &bull; Free resort parking</span>
+            </div>
+            <div>
+              <span class="font-bold text-ocean block">Tracked Delta Nonstops</span>
+              <span class="text-ink/75">Primary: <strong>DL 1148</strong> (12:35p out / 6:15p back)<br />Backup: <strong>DL 2028</strong> (8:20a out)</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 4. PRIORITY CHIPS -->
-      <div class="bg-white rounded-3xl shadow-editorial border border-navy/10 p-5 sm:p-7">
-        <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy mb-1">4. What Matters Most to Me</h3>
-        <p class="text-xs text-ink/70 mb-4">Tap your top priorities to include them in your text summary.</p>
-        <div id="priority-chips" class="flex flex-wrap gap-2.5"></div>
-      </div>
-
-      <!-- 5. COPY-PASTE SMS VERDICT BOX -->
-      <div class="bg-white rounded-3xl shadow-editorial border-2 border-gold/50 p-5 sm:p-8 space-y-5">
-        <div>
-          <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy mb-1">5. Heather&rsquo;s One-Click Verdict</h3>
-          <p class="text-xs text-ink/70">Add any notes below, then tap the button to copy and text your verdict straight back to Chris.</p>
-        </div>
-
-        <div>
-          <label for="heather-comments" class="block text-xs font-bold uppercase tracking-wider text-navy/75 mb-1.5">Extra notes or questions (optional)</label>
-          <textarea id="heather-comments" rows="2" placeholder="e.g., Love the Everglades airboat idea for the kids, and Lago Mar's price is way easier to swallow..." class="w-full rounded-2xl border border-navy/20 bg-sand px-4 py-3 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:ring-2 focus:ring-teal"></textarea>
-        </div>
-
-        <div>
-          <span class="block text-[11px] font-bold uppercase tracking-wider text-ink/55 mb-1.5">Live SMS Preview</span>
-          <textarea id="verdict-preview" readonly rows="10" class="w-full rounded-2xl bg-sandDeep/60 border border-navy/15 p-4 text-xs sm:text-sm font-sans text-navy leading-relaxed focus:outline-none"></textarea>
-        </div>
-
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <button type="button" id="copy-verdict-btn" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-navy hover:bg-teal text-white font-bold text-sm shadow-lg transition-all">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span id="copy-btn-text">Copy Verdict to Text Chris</span>
-          </button>
-          <span id="copy-status" class="text-xs font-bold text-teal hidden">Copied! Ready to paste into Messages.</span>
-        </div>
+      <!-- Reset Utility (subtle footer row) -->
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3 text-xs text-ink/55">
+        <span>Spring Break 2027 &bull; Lago Mar Beach Resort &amp; Club &bull; Saved locally in your browser</span>
+        <button type="button" id="reset-all-btn" class="text-ocean/70 hover:text-coral font-semibold underline underline-offset-2">
+          Reset defaults
+        </button>
       </div>
     </section>
   </main>
 
-  <footer class="max-w-5xl mx-auto px-4 sm:px-6 pb-10 text-center text-xs text-ink/55">
-    Spring Break 2027 Family Planning Guide &bull; March 20–26, 2027 &bull; Departing MSP &bull; Live Quotes &amp; Nature Outings
-  </footer>
+  <!-- Hidden textarea for reliable iFrame clipboard copy -->
+  <textarea id="clipboard-buffer" class="sr-only" aria-hidden="true"></textarea>
 
   <!-- ===================================================================== -->
-  <!-- SELF-CONTAINED VANILLA JAVASCRIPT                                     -->
+  <!-- SELF-CONTAINED VANILLA JAVASCRIPT (LOCALSTORAGE + LIVE DASHBOARD)     -->
   <!-- ===================================================================== -->
   <script>
     (function () {
       'use strict';
 
-      // ===================================================================
-      // DATA DEFINITIONS
-      // ===================================================================
-      const WATER_TABS = {
-        water: {
-          atlantic: {
-            heading: 'Atlantic at Lago Mar (Fort Lauderdale)',
-            badge: 'Warmer ~76–78°F',
-            points: [
-              'Warmer <strong>~76–78&deg;F</strong> March water thanks to the Gulf Stream.',
-              'Fun rolling surf &amp; waves &mdash; awesome for our 11, 13, and 17-year-olds.',
-              'Requires a closer, watchful eye when our 6-year-old is wading.'
-            ]
-          },
-          gulf: {
-            heading: 'Gulf at Pink Shell (Fort Myers Beach)',
-            badge: 'Calm & Shallow',
-            points: [
-              'Calmer, shallow, gently sloping shoreline &mdash; ideal for our 6-year-old.',
-              'Relaxed wading and famous Fort Myers Beach shelling right outside the resort.',
-              'Spectacular over-water sunsets every evening.'
-            ]
-          }
-        },
-        wind: {
-          atlantic: {
-            heading: 'Atlantic During Cold Fronts',
-            badge: 'Red-Flag / Chop Risk',
-            points: [
-              'March cold fronts can bring onshore winds, turning the ocean red-flag/choppy.',
-              'Easy fallback to Lago Mar&rsquo;s two heated pools and gated club court games.'
-            ]
-          },
-          gulf: {
-            heading: 'Gulf During Cold Fronts',
-            badge: 'Stays Calmer',
-            points: [
-              'Generally stays calmer and more swimmable even when spring winds pick up.',
-              'Easy fallback to the heated Octopool lagoon or an inland nature trip to Corkscrew Swamp.'
-            ]
-          }
-        },
-        arrival: {
-          atlantic: {
-            heading: 'Lago Mar via FLL (Fort Lauderdale)',
-            badge: '15 Min from FLL',
-            points: [
-              'Just <strong>15 minutes</strong> from Fort Lauderdale Airport (FLL) &mdash; fastest door-to-beach arrival.',
-              'Quiet, gated residential club neighborhood with minimal traffic.'
-            ]
-          },
-          gulf: {
-            heading: 'Pink Shell via RSW (Fort Myers)',
-            badge: '35–45 Min from RSW',
-            points: [
-              '<strong>35–45 minute drive</strong> from Southwest Florida International Airport (RSW).',
-              'Direct beach + active on-site marina; note the surrounding Fort Myers Beach neighborhood is still rebuilding.'
-            ]
-          }
-        }
+      const STORAGE_KEY = 'lago_mar_2027_hub_v1';
+
+      // Category metadata
+      const CATEGORIES = {
+        lodging: { label: 'Lodging', short: 'Resort', timeline: 'Now / Dec 2026', badge: 'bg-ocean text-white' },
+        flights: { label: 'Flights', short: 'Flights', timeline: 'Dec 2026 – Late Jan 2027', badge: 'bg-oceanLight text-white' },
+        car:     { label: 'Car & Insurance', short: 'Car & Insurance', timeline: 'Dec 2026 – Feb 2027', badge: 'bg-coral text-white' },
+        meals:   { label: 'Meals & Fun', short: 'Logistics', timeline: 'Feb – Mar 2027', badge: 'bg-seafoamDeep text-ocean' }
       };
 
-      const LAGO_SLIDES = [
-        {
-          tag: 'Slide 1 of 5 • Campus & Freedom',
-          title: 'Resort Campus & Freedom',
-          mesh: 'coastal-mesh-navy',
-          stat: 'Gated 10-Acre Private Club',
-          body: 'An enclosed, gated 10-acre residential club campus with minimal traffic, making it super comfortable to let our older kids roam safely between the pools, courts, and beach.',
-          bullets: ['Private, secure club atmosphere with zero roads to cross', 'Minimal car traffic inside the resort grounds', 'Easy sightlines for parents relaxing poolside']
-        },
-        {
-          tag: 'Slide 2 of 5 • Structured Activities',
-          title: 'Structured Kid Activities (Ages 6–17)',
-          mesh: 'coastal-mesh-teal',
-          stat: 'Huge Land-Activity Advantage',
-          body: 'Unmatched variety of built-in resort games so every kid—from our 6-year-old to our 17-year-old—always has something fun to do.',
-          bullets: ['Two heated pools (including the 9,000 sq ft Lagoon Pool)', 'Beach volleyball, tennis/pickleball courts & mini-golf', 'Shuffleboard, giant outdoor chess & beachfront playground']
-        },
-        {
-          tag: 'Slide 3 of 5 • Rooms & Pricing',
-          title: 'Rooms & Waitlist Reality',
-          mesh: 'coastal-mesh-navy',
-          stat: '$7,209.40 Quoted • $0 Resort Fees',
-          body: 'Currently quoted as 2 separate rooms at $7,209.40 total (including taxes). We are waitlisted for a single 6-person suite, with transparent club pricing and zero hidden fees.',
-          bullets: ['$7,209.40 total for 6 nights across 2 rooms', '$0 mandatory resort fees & free on-site parking', 'Budget separately for daily breakfast (~$660) & beach chairs (~$420)']
-        },
-        {
-          tag: 'Slide 4 of 5 • Beach & Dining',
-          title: 'Private 500-ft Beach & On-Site Dining',
-          mesh: 'coastal-mesh-teal',
-          stat: 'Wide Uncrowded Sand',
-          body: 'One of the widest private beaches in Fort Lauderdale paired with casual, family-friendly dining right on property.',
-          bullets: ['500-ft wide private beach exclusively for resort guests & club members', 'Classic Soda Shop for ice cream, coffee & quick family bites', 'Acquario for dinner & Promenade Bar for evening drinks']
-        },
-        {
-          tag: 'Slide 5 of 5 • Optional Signature Day Trip',
-          title: 'Everglades Airboat & Wildlife Adventure',
-          mesh: 'coastal-mesh-forest',
-          stat: '~35–40 Min Drive • ~$166–$228 for 6',
-          body: 'High-energy classic Florida thrill! Skim across the sawgrass marshes on a roaring airboat spotting wild alligators, turtles, and birds, plus a rescued wildlife sanctuary.',
-          bullets: ['Sawgrass Recreation Park (Best Value): ~$165.70 + tax for all 6 (30-min airboat + sanctuary)', 'Everglades Holiday Park (60-Min + Show): ~$227.94 + tax/fees (includes Gator Boys show)', 'High Energy • Thrill & Wildlife • Half-Day Outing']
-        }
+      // Pre-populated actionable tasks
+      const DEFAULT_TASKS = [
+        // Pre-checked milestones
+        { id: 't-resort-picked', cat: 'lodging', done: true, text: 'Choose Resort: Lago Mar Beach Resort & Club' },
+        { id: 't-flight-trackers', cat: 'flights', done: true, text: 'Set up Google Flights price trackers for Delta Main Classic' },
+
+        // Lodging (Now / Dec 2026)
+        { id: 't-l1', cat: 'lodging', done: false, text: 'Book 5-night Oceanfront 2-Bedroom Suite w/ Kitchenette (Sun 3/21 – Fri 3/26, ~$5,961 w/ tax) directly with Lago Mar.' },
+        { id: 't-l2', cat: 'lodging', done: false, text: 'Book 1-night arrival stay (Sat 3/20 – Sun 3/21, 2 Standard Rooms ~$1,202 est.) to front-load the room move.' },
+        { id: 't-l3', cat: 'lodging', done: false, text: 'Call Lago Mar Reservations (954-523-6511) to link both reservations, join the waitlist to extend the 2BR suite to Sat 3/20, and confirm exact kitchenette appliances.' },
+        { id: 't-l4', cat: 'lodging', done: false, text: 'Confirm Lago Mar’s deposit & cancellation deadline before applying Capital One rewards ("Cover Travel Purchases" within 90 days).' },
+
+        // Flights (Dec 2026 – Late Jan 2027)
+        { id: 't-f1', cat: 'flights', done: false, text: 'Monitor Google Flights alerts for Delta Main Classic nonstops (Primary: 12:35 PM DL1148 / 6:15 PM DL1148 at $2,511 for 3; Backup: 8:20 AM DL2028 at $2,781 for 3).' },
+        { id: 't-f2', cat: 'flights', done: false, text: 'Buy trigger: Book immediately if 12:35 PM pairing dips to $2,100–$2,250 for 3 ($4,200–$4,500 for 6), or lock in by mid-to-late January.' },
+        { id: 't-f3', cat: 'flights', done: false, text: 'Check 6-passenger vs. two 3-passenger reservations before checkout to avoid fare-bucket jumps (and call Delta to link if split).' },
+
+        // Car Rental & Protection (Dec 2026 – Feb 2027)
+        { id: 't-c1', cat: 'car', done: false, text: 'Book a refundable "Pay at Counter" minivan at FLL On-Airport Rental Car Center (Costco Travel for free 2nd driver, or Alamo/Enterprise/National).' },
+        { id: 't-c2', cat: 'car', done: false, text: 'Plug rental confirmation into AutoSlash to track drops 2–6 weeks before pickup.' },
+        { id: 't-c3', cat: 'car', done: false, text: 'Decide on Trip Cancellation/Delay protection (standalone travel insurance policy vs. opening a $95 travel card, since current cards lack trip cancellation).' },
+
+        // Meals, Outings & Pre-Trip (Feb – Mar 2027)
+        { id: 't-m1', cat: 'meals', done: false, text: 'Decide on Everglades Airboat & Wildlife Adventure (Sawgrass ~$166+tax or Holiday Park ~$228+tax) — ideal for Sunday’s 11 AM–4 PM room-move gap.' },
+        { id: 't-m2', cat: 'meals', done: false, text: 'Plan Sunday afternoon Publix grocery run at The Harbor Shops (1940 Cordova Rd, 5 min away) for breakfasts, snacks, and Pub Subs.' },
+        { id: 't-m3', cat: 'meals', done: false, text: 'Pack flat collapsible soft cooler for beach drinks/lunches.' }
       ];
 
-      const PINK_SLIDES = [
-        {
-          tag: 'Slide 1 of 5 • All 6 Together',
-          title: 'Two Bedroom White Sands Villa (1,131 sq ft)',
-          mesh: 'coastal-mesh-teal',
-          stat: '1,131 sq ft • Everyone Under One Roof',
-          body: 'A spacious, beachfront 2-bedroom villa right above the Octopool that keeps all 6 of us together with a full kitchen, laundry, and screened Gulf-view balcony.',
-          bullets: ['1 King bed + 2 Double beds + 1 Sofa bed (2 full bathrooms)', 'Full-size kitchen & in-unit washer/dryer', 'Open-air screened balcony overlooking the Gulf of Mexico']
-        },
-        {
-          tag: 'Slide 2 of 5 • Water & Pools',
-          title: 'Calm Gulf Water & Octopool Lagoon',
-          mesh: 'coastal-mesh-navy',
-          stat: 'Gentle Shore + 17+ Quiet Pool',
-          body: 'Calm, shallow Gulf water perfect for our 6-year-old and shelling, backed by Pink Shell’s signature zero-entry Octopool lagoon.',
-          bullets: ['Gentle, kid-friendly Gulf wading & prime shelling', 'Massive Octopool lagoon with waterfall & underwater music', '17+ Sanibel View Pool for quieter adult/older-teen lounging']
-        },
-        {
-          tag: 'Slide 3 of 5 • Bundled Value & Policy',
-          title: 'Bundled Value & 17-Year-Old Policy',
-          mesh: 'coastal-mesh-coral',
-          stat: '$14,000.82 Sub (~$16,006 Est. All-In)',
-          body: 'Daily breakfast buffet for all 6, beach chairs/umbrellas, and valet are bundled into the $59/nt resort fee—though peak Spring Break villa pricing is steep.',
-          bullets: ['Daily breakfast buffet for all 6, beach chairs/umbrellas & valet bundled', '17yo Policy: Classified as an adult (3 adults + 3 kids), which also unlocks 17+ Sanibel View Pool access', 'Winter Special (12% Off): $14,000.82 subtotal → ~$16,006 est. all-in w/ 11.5% tax & resort fee']
-        },
-        {
-          tag: 'Slide 4 of 5 • Marina & Gulf Fun',
-          title: 'Marina, Watersports & Nearby Nature',
-          mesh: 'coastal-mesh-teal',
-          stat: 'Kayaks, SUPs & Matanzas Pass',
-          body: 'Marine-focused fun right on property plus easy access to quiet local nature trails, with one safety watch-out to keep in mind.',
-          bullets: ['On-site marina with kayaks, paddleboards & boat rentals', 'Matanzas Pass Preserve nearby for shaded mangrove walks', 'Watch-out: Direct open beach & active marina require a closer eye on our 6yo near water']
-        },
-        {
-          tag: 'Slide 5 of 5 • Optional Signature Day Trip',
-          title: 'Audubon’s Corkscrew Swamp Sanctuary',
-          mesh: 'coastal-mesh-forest',
-          stat: 'Naples • ~45–55 Min • $69.00 Total',
-          body: 'Peaceful, awe-inspiring “old Florida” immersion on a 2.25-mile shaded elevated boardwalk (with a 0.7-mile shortcut loop) through ancient bald cypress forest.',
-          bullets: ['$69.00 total for all 6 (3 Adults [15+] @ $17 + 3 Youth [6–14] @ $6)', 'Spot wild gators, otters, wood storks, turtles & wild orchids without getting wet', 'Rooney Café (open in March 10am–4:30pm) & Blair Visitor Center • Last entry 3:00 PM']
-        }
-      ];
-
-      const DECISIONS = [
-        {
-          id: 'lago',
-          bedMode: 'lago',
-          badge: 'Best Value + Club Games',
-          title: 'Team Lago Mar (Atlantic Activity & Value)',
-          desc: 'Save ~$7,500+, enjoy the 15-min airport transfer and gated club games; accept Atlantic surf & 2 rooms if waitlist doesn’t clear.'
-        },
-        {
-          id: 'pink',
-          bedMode: 'pink',
-          badge: 'Calm Gulf + One Villa',
-          title: 'Team Pink Shell (Gulf Calm & One Villa)',
-          desc: 'Splurge on ~$16k all-in for calm Gulf water, all 6 in the 1,131 sq ft villa, full kitchen/laundry, and daily breakfast included.'
-        },
-        {
-          id: 'smartGulf',
-          bedMode: 'pink',
-          badge: 'Smart Pivot',
-          title: 'Love Gulf Calm — Let’s Price a Smarter Gulf Option',
-          desc: 'Want calm Gulf water & 1 unit, but $16k is too steep; let’s explore another Gulf resort or condo option.'
-        },
-        {
-          id: 'undecided',
-          bedMode: 'lago',
-          badge: 'Let’s Talk',
-          title: 'Undecided — Let’s Talk It Over',
-          desc: 'Let’s weigh budget, water safety, and room layout together before locking anything in.'
-        }
-      ];
-
-      const OUTING_INTERESTS = [
-        { id: 'everglades', label: 'Yes to Everglades Airboat', sub: 'Sawgrass (~$166) or Holiday Park (~$228)' },
-        { id: 'corkscrew',  label: 'Yes to Corkscrew Sanctuary', sub: 'Shaded boardwalk in Naples ($69 total)' },
-        { id: 'maybe',      label: 'Maybe / Play it by ear',     sub: 'Decide once we see the weather & energy' },
-        { id: 'skip',       label: 'Skip off-site outings — pure beach/pool', sub: 'Stay 100% on resort property all week' }
-      ];
-
-      const PRIORITIES = [
-        'Calm Water',
-        'Everyone in 1 Unit',
-        'Structured Kid Games',
-        'Shorter Airport Drive',
-        'Budget Discipline',
-        'Nature Day Trip'
-      ];
-
-      const FAMILY = [
-        { id: 'parents', label: 'Chris & Heather', cls: 'bg-navy text-white' },
-        { id: 'k17',     label: '17yo',            cls: 'bg-teal text-white' },
-        { id: 'k13',     label: '13yo',            cls: 'bg-teal text-white' },
-        { id: 'k11',     label: '11yo',            cls: 'bg-gold text-navy' },
-        { id: 'k6',      label: '6yo',             cls: 'bg-coral text-white' }
-      ];
-
-      const DEFAULT_BEDS = {
-        lago: { r1b1: ['parents'], r1b2: ['k6'], r2b1: ['k17'], r2b2: ['k13', 'k11'] },
-        pink: { king: ['parents'], d1: ['k17', 'k13'], d2: ['k11', 'k6'], sofa: [] }
+      const DEFAULT_BUDGET = {
+        lodging: '6nt',        // '6nt' (7163) | '5nt' (5961)
+        flights: 'delta1235',  // 'delta1235' (5022) | 'target' (4350) | 'delta820' (5562)
+        car: 550,
+        food: 1050,
+        everglades: true,
+        evergladesTier: 'sawgrass', // 'sawgrass' (180) | 'holiday' (245)
+        insurance: false
       };
 
-      // ===================================================================
-      // STATE
-      // ===================================================================
-      const state = {
-        waterTab: 'water',
-        pinkRateMode: 'winter', // 'winter' | 'bar'
-        includeLagoOuting: true,
-        evergladesTier: 'sawgrass', // 'sawgrass' ($166) | 'holiday' ($228)
-        includePinkOuting: true,
-        decisionId: 'lago',
-        outingInterestId: 'everglades',
-        bedMode: 'lago',
-        beds: {
-          lago: JSON.parse(JSON.stringify(DEFAULT_BEDS.lago)),
-          pink: JSON.parse(JSON.stringify(DEFAULT_BEDS.pink))
-        },
-        selectedPerson: null,
-        priorities: new Set(['Budget Discipline', 'Structured Kid Games', 'Nature Day Trip'])
-      };
+      const LODGING_OPTS = [
+        { id: '6nt', label: '6 Nights w/ Room Move', sub: '5nt 2BR Suite + 1nt arrival', price: 7163 },
+        { id: '5nt', label: '5 Nights Suite Only',   sub: 'Sun 3/21 – Fri 3/26',         price: 5961 }
+      ];
+
+      const FLIGHT_OPTS = [
+        { id: 'delta1235', label: 'Current Delta 12:35 PM', sub: 'DL1148 Main Classic', price: 5022 },
+        { id: 'target',    label: 'Target Buy Trigger',     sub: 'If Jan alert dips',   price: 4350 },
+        { id: 'delta820',  label: 'Delta 8:20 AM',          sub: 'DL2028 Main Classic', price: 5562 }
+      ];
 
       // ===================================================================
-      // STEP 1: WATER & ARRIVAL TABS
+      // STATE & PERSISTENCE
       // ===================================================================
-      function renderWaterTab() {
-        const data = WATER_TABS[state.waterTab];
-        const container = document.getElementById('water-tab-content');
-        container.innerHTML = `
-          <div class="grid md:grid-cols-2 gap-4">
-            <div class="rounded-2xl bg-sand p-5 border border-navy/15">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-navy bg-white px-2.5 py-0.5 rounded-full border border-navy/15">Option 1 • Atlantic</span>
-                <span class="text-xs font-bold text-navy">${data.atlantic.badge}</span>
-              </div>
-              <h3 class="font-serif text-lg font-bold text-navy mb-2.5">${data.atlantic.heading}</h3>
-              <ul class="space-y-2 text-xs sm:text-sm text-ink/85 leading-relaxed list-disc pl-4">
-                ${data.atlantic.points.map(p => `<li>${p}</li>`).join('')}
-              </ul>
-            </div>
+      let state = loadState();
+      let activeFilter = 'all';
 
-            <div class="rounded-2xl bg-tealSoft/50 p-5 border-2 border-teal/30">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-teal bg-white px-2.5 py-0.5 rounded-full border border-teal/25">Option 2 • Gulf</span>
-                <span class="text-xs font-bold text-teal">${data.gulf.badge}</span>
-              </div>
-              <h3 class="font-serif text-lg font-bold text-navy mb-2.5">${data.gulf.heading}</h3>
-              <ul class="space-y-2 text-xs sm:text-sm text-ink/85 leading-relaxed list-disc pl-4">
-                ${data.gulf.points.map(p => `<li>${p}</li>`).join('')}
-              </ul>
-            </div>
-          </div>
-        `;
-
-        document.querySelectorAll('.water-tab-btn').forEach(btn => {
-          const active = btn.dataset.tab === state.waterTab;
-          btn.setAttribute('aria-selected', String(active));
-          btn.className = active
-            ? 'water-tab-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-navy text-white shadow-sm transition-all'
-            : 'water-tab-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-navy border border-navy/15 hover:border-teal transition-all';
-        });
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.tasks) && parsed.budget) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          // Fallback to defaults if storage is unavailable
+        }
+        return {
+          tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
+          budget: Object.assign({}, DEFAULT_BUDGET)
+        };
       }
 
-      // ===================================================================
-      // STEPS 2 & 3: 5-SLIDE INTERACTIVE CAROUSELS
-      // ===================================================================
-      function initCarousel(containerId, slides) {
-        const root = document.getElementById(containerId);
-        let idx = 0;
-
-        function render() {
-          const s = slides[idx];
-          root.innerHTML = `
-            <div class="${s.mesh} text-white p-6 sm:p-8 min-h-[260px] flex flex-col justify-between transition-all">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <span class="px-3 py-1 rounded-full bg-black/25 border border-white/20 text-[11px] font-bold uppercase tracking-wider text-goldSoft">${s.tag}</span>
-                <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold text-white">${s.stat}</span>
-              </div>
-              <div class="max-w-3xl">
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-snug mb-2.5">${s.title}</h3>
-                <p class="text-sm sm:text-base text-white/90 leading-relaxed mb-4">${s.body}</p>
-                <ul class="space-y-1.5 text-xs sm:text-sm text-white/95">
-                  ${s.bullets.map(b => `<li class="flex items-start gap-2"><span class="text-gold font-bold mt-0.5">&#10003;</span><span>${b}</span></li>`).join('')}
-                </ul>
-              </div>
-            </div>
-            <div class="bg-white px-5 py-3.5 border-t border-navy/10 flex items-center justify-between gap-3">
-              <button type="button" class="c-prev px-3.5 py-2 rounded-full bg-sandDeep hover:bg-navy hover:text-white text-navy text-xs font-bold transition-colors" aria-label="Previous slide">&larr; Prev</button>
-              <div class="flex items-center gap-2" role="tablist">
-                ${slides.map((_, i) => `
-                  <button type="button" data-dot="${i}" aria-label="Slide ${i + 1}" class="c-dot h-2.5 rounded-full transition-all ${i === idx ? 'w-7 bg-navy' : 'w-2.5 bg-navy/25 hover:bg-navy/50'}"></button>
-                `).join('')}
-              </div>
-              <button type="button" class="c-next px-3.5 py-2 rounded-full bg-sandDeep hover:bg-navy hover:text-white text-navy text-xs font-bold transition-colors" aria-label="Next slide">Next &rarr;</button>
-            </div>
-          `;
-
-          root.querySelector('.c-prev').addEventListener('click', () => {
-            idx = (idx - 1 + slides.length) % slides.length;
-            render();
-          });
-          root.querySelector('.c-next').addEventListener('click', () => {
-            idx = (idx + 1) % slides.length;
-            render();
-          });
-          root.querySelectorAll('.c-dot').forEach(d => {
-            d.addEventListener('click', () => {
-              idx = Number(d.dataset.dot);
-              render();
-            });
-          });
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore quota/private-mode storage errors
         }
-
-        // Touch swipe support
-        let startX = 0;
-        root.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
-        root.addEventListener('touchend', e => {
-          const dx = e.changedTouches[0].screenX - startX;
-          if (Math.abs(dx) > 40) {
-            idx = dx < 0 ? (idx + 1) % slides.length : (idx - 1 + slides.length) % slides.length;
-            render();
-          }
-        }, { passive: true });
-
-        render();
       }
 
-      // ===================================================================
-      // STEP 4: INTERACTIVE TRUE COST LEDGER
-      // ===================================================================
       function fmt(n) {
         return '$' + Math.round(n).toLocaleString('en-US');
       }
 
-      function renderLedger() {
-        const isWinter = state.pinkRateMode === 'winter';
-        document.getElementById('rate-winter-btn').className = isWinter
-          ? 'px-3.5 py-2 rounded-full text-xs font-bold bg-gold text-navy shadow-sm transition-all'
-          : 'px-3.5 py-2 rounded-full text-xs font-bold text-white/85 hover:text-white transition-all';
-        document.getElementById('rate-bar-btn').className = !isWinter
-          ? 'px-3.5 py-2 rounded-full text-xs font-bold bg-gold text-navy shadow-sm transition-all'
-          : 'px-3.5 py-2 rounded-full text-xs font-bold text-white/85 hover:text-white transition-all';
-
-        // Everglades tier buttons
-        const isSawgrass = state.evergladesTier === 'sawgrass';
-        const lagoOutingCost = state.includeLagoOuting ? (isSawgrass ? 166 : 228) : 0;
-        const pinkOutingCost = state.includePinkOuting ? 69 : 0;
-
-        document.getElementById('lago-outing-price-tag').textContent = isSawgrass ? '(+$166)' : '(+$228)';
-        document.getElementById('everglades-tier-wrap').style.opacity = state.includeLagoOuting ? '1' : '0.45';
-        document.getElementById('ev-sawgrass-btn').className = isSawgrass
-          ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-navy text-white transition-all'
-          : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-navy border border-navy/20 hover:border-navy transition-all';
-        document.getElementById('ev-holiday-btn').className = !isSawgrass
-          ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-navy text-white transition-all'
-          : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-navy border border-navy/20 hover:border-navy transition-all';
-
-        // Totals calculation
-        const pinkSub = isWinter ? 14000.82 : 15910.02;
-        const pinkTax = pinkSub * 0.115;
-        const pinkFee = 394.74; // $59/nt × 6 + 11.5% tax
-        const pinkTotal = pinkSub + pinkTax + pinkFee + pinkOutingCost;
-
-        const lagoLodging = 7209.40;
-        const lagoBkfst = 660;
-        const lagoChairs = 420;
-        const lagoTotal = lagoLodging + lagoBkfst + lagoChairs + lagoOutingCost;
-
-        const netDelta = pinkTotal - lagoTotal;
-
-        const rows = [
-          {
-            label: '6-Night Lodging Subtotal',
-            lago: '$7,209.40 (incl. tax)',
-            pink: isWinter ? '$14,000.82 (12% Off)' : '$15,910.02 (BAR)'
-          },
-          {
-            label: 'Est. Occupancy Taxes (11.5%)',
-            lago: 'Included above',
-            pink: fmt(pinkTax)
-          },
-          {
-            label: 'Mandatory Resort Fee (6 Nights w/ Tax)',
-            lago: '$0',
-            pink: '$395 ($59/nt + tax)'
-          },
-          {
-            label: 'Est. Daily Breakfast for 6 (6 Mornings)',
-            lago: '~$660 ($600–$720)',
-            pink: '$0 (Included)'
-          },
-          {
-            label: 'Daily Beach Chairs & Umbrellas + Parking',
-            lago: '~$420 (Free parking)',
-            pink: '$0 (Chairs & valet included)'
-          },
-          {
-            label: 'Optional Signature Nature Outing',
-            lago: state.includeLagoOuting
-              ? (isSawgrass ? '+$166 (Sawgrass Airboat)' : '+$228 (Holiday Park Airboat)')
-              : '$0 (Not included)',
-            pink: state.includePinkOuting
-              ? '+$69 (Corkscrew Sanctuary)'
-              : '$0 (Not included)'
-          }
-        ];
-
-        document.getElementById('ledger-rows').innerHTML = rows.map(r => `
-          <tr>
-            <td class="py-3 pr-3 font-medium text-ink">${r.label}</td>
-            <td class="py-3 px-2 text-right font-semibold text-navy whitespace-nowrap">${r.lago}</td>
-            <td class="py-3 text-right font-semibold text-coral whitespace-nowrap">${r.pink}</td>
-          </tr>
-        `).join('') + `
-          <tr class="bg-sand font-bold text-sm sm:text-base">
-            <td class="py-3.5 pr-3 text-navy">Estimated All-In Apples-to-Apples Total</td>
-            <td class="py-3.5 px-2 text-right text-navy whitespace-nowrap">~${fmt(lagoTotal)}</td>
-            <td class="py-3.5 text-right text-coral whitespace-nowrap">~${fmt(pinkTotal)}</td>
-          </tr>
-        `;
-
-        document.getElementById('ledger-delta-box').innerHTML = `
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-coral">${isWinter ? 'Winter Special Net Difference' : 'Best Available Rate Net Difference'}</span>
-            <p class="font-serif text-xl sm:text-2xl font-bold text-navy mt-0.5">Pink Shell is +${fmt(netDelta)} more net</p>
-            <p class="text-xs text-ink/80 mt-0.5">Updates live as you toggle Pink Shell&rsquo;s rate or optional nature day trips above.</p>
-          </div>
-          <span class="px-4 py-2 rounded-full bg-white border border-coral/35 text-coral font-bold text-xs shrink-0 self-start sm:self-center">
-            ${isWinter ? '~$16,006 Est. All-In Lodging' : '~$18,134 Est. All-In Lodging'}
-          </span>
-        `;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2800);
       }
 
       // ===================================================================
-      // STEP 5: DECISION CARDS, OUTING INTEREST, BEDS, PRIORITIES & VERDICT
+      // RENDER: DASHBOARD PROGRESS & STATUS PILLS
       // ===================================================================
-      function renderDecisions() {
-        const grid = document.getElementById('decision-cards');
-        grid.innerHTML = DECISIONS.map(d => {
-          const active = state.decisionId === d.id;
-          return `
-            <button type="button" role="radio" aria-checked="${active}" data-dec="${d.id}" class="text-left rounded-2xl p-4 sm:p-5 border-2 transition-all flex flex-col justify-between ${
-              active ? 'bg-tealSoft/60 border-teal ring-1 ring-teal/35 shadow-card' : 'bg-sand/60 border-navy/12 hover:border-navy/35'
-            }">
-              <div>
-                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2 ${
-                  active ? 'bg-teal text-white' : 'bg-white text-navy border border-navy/15'
-                }">${d.badge}</span>
-                <h4 class="font-serif text-base sm:text-lg font-bold text-navy leading-snug mb-1">${d.title}</h4>
-                <p class="text-xs text-ink/80 leading-relaxed">${d.desc}</p>
-              </div>
-              <span class="mt-3 pt-2 border-t border-navy/10 text-xs font-bold ${active ? 'text-teal' : 'text-ink/45'}">
-                ${active ? '&#10003; Selected' : 'Tap to choose'}
-              </span>
-            </button>
-          `;
-        }).join('');
+      function renderProgress() {
+        const total = state.tasks.length;
+        const done = state.tasks.filter(t => t.done).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
 
-        grid.querySelectorAll('[data-dec]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const dec = DECISIONS.find(x => x.id === btn.dataset.dec);
-            state.decisionId = dec.id;
-            state.bedMode = dec.bedMode;
-            state.selectedPerson = null;
-            renderDecisions();
-            renderBedAssigner();
-            renderVerdict();
-          });
-        });
-      }
+        document.getElementById('overall-pct').textContent = pct + '%';
+        document.getElementById('overall-count').textContent = `${done} of ${total} tasks done`;
+        document.getElementById('overall-bar').style.width = pct + '%';
 
-      function renderOutingInterest() {
-        const grid = document.getElementById('outing-interest-grid');
-        grid.innerHTML = OUTING_INTERESTS.map(o => {
-          const active = state.outingInterestId === o.id;
+        const pillKeys = ['lodging', 'flights', 'car', 'meals'];
+        document.getElementById('status-pills').innerHTML = pillKeys.map(k => {
+          const items = state.tasks.filter(t => t.cat === k);
+          const cDone = items.filter(t => t.done).length;
+          const allDone = items.length > 0 && cDone === items.length;
           return `
-            <button type="button" role="radio" aria-checked="${active}" data-out="${o.id}" class="text-left rounded-2xl p-4 border-2 transition-all ${
-              active ? 'bg-forestSoft border-forest shadow-sm' : 'bg-sand/60 border-navy/12 hover:border-forest/40'
+            <button type="button" data-pill-cat="${k}" class="text-left rounded-2xl p-3.5 border transition-all ${
+              allDone ? 'bg-seafoam border-ocean/30' : 'bg-sand border-ocean/12 hover:border-ocean/35'
             }">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-sm text-navy">${o.label}</span>
-                <span class="text-xs font-bold ${active ? 'text-forest' : 'text-ink/35'}">${active ? '&#10003;' : ''}</span>
+                <span class="text-xs font-bold text-ocean">${CATEGORIES[k].short}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
+                  allDone ? 'bg-ocean text-white' : 'bg-white text-ocean border border-ocean/15'
+                }">${cDone}/${items.length}</span>
               </div>
-              <p class="text-xs text-ink/70 mt-0.5">${o.sub}</p>
+              <p class="text-[11px] text-ink/60 mt-1 truncate">${CATEGORIES[k].timeline}</p>
             </button>
           `;
         }).join('');
 
-        grid.querySelectorAll('[data-out]').forEach(btn => {
+        document.querySelectorAll('[data-pill-cat]').forEach(btn => {
           btn.addEventListener('click', () => {
-            state.outingInterestId = btn.dataset.out;
-            renderOutingInterest();
-            renderVerdict();
+            activeFilter = btn.dataset.pillCat;
+            renderTracker();
+            document.getElementById('tracker').scrollIntoView({ behavior: 'smooth' });
           });
         });
       }
 
-      function renderBedAssigner() {
-        const isLago = state.bedMode === 'lago';
-        document.getElementById('bed-mode-lago').className = isLago
-          ? 'px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-navy text-white'
-          : 'px-3.5 py-1.5 rounded-full text-xs font-bold transition-all text-navy/75 hover:text-navy';
-        document.getElementById('bed-mode-pink').className = !isLago
-          ? 'px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-teal text-white'
-          : 'px-3.5 py-1.5 rounded-full text-xs font-bold transition-all text-navy/75 hover:text-navy';
+      // ===================================================================
+      // RENDER: TO-DO TRACKER
+      // ===================================================================
+      function renderTracker() {
+        const filterOpts = [
+          { id: 'all', label: 'All' },
+          { id: 'lodging', label: 'Lodging' },
+          { id: 'flights', label: 'Flights' },
+          { id: 'car', label: 'Car & Insurance' },
+          { id: 'meals', label: 'Meals & Fun' }
+        ];
 
-        const currentBeds = state.beds[state.bedMode];
-
-        const roster = document.getElementById('family-roster');
-        roster.innerHTML = FAMILY.map(f => {
-          const sel = state.selectedPerson === f.id;
-          return `<button type="button" data-person="${f.id}" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${f.cls} ${
-            sel ? 'ring-2 ring-offset-2 ring-coral scale-105 shadow-md' : 'opacity-90 hover:opacity-100'
-          }">${f.label}</button>`;
+        const tabsEl = document.getElementById('filter-tabs');
+        tabsEl.innerHTML = filterOpts.map(f => {
+          const active = activeFilter === f.id;
+          return `
+            <button type="button" role="tab" aria-selected="${active}" data-filter="${f.id}" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+              active ? 'bg-ocean text-white shadow-sm' : 'bg-white text-ocean border border-ocean/15 hover:border-ocean'
+            }">${f.label}</button>
+          `;
         }).join('');
 
-        roster.querySelectorAll('[data-person]').forEach(btn => {
+        tabsEl.querySelectorAll('[data-filter]').forEach(btn => {
           btn.addEventListener('click', () => {
-            state.selectedPerson = state.selectedPerson === btn.dataset.person ? null : btn.dataset.person;
-            renderBedAssigner();
+            activeFilter = btn.dataset.filter;
+            renderTracker();
           });
         });
 
-        document.getElementById('bed-hint').innerHTML = state.selectedPerson
-          ? `Moving <strong class="text-coral">${FAMILY.find(x => x.id === state.selectedPerson).label}</strong> &rarr; tap a bed below`
-          : 'Select someone above, then tap a bed below';
+        const visible = activeFilter === 'all'
+          ? state.tasks
+          : state.tasks.filter(t => t.cat === activeFilter);
 
-        const rooms = isLago
-          ? [
-              { title: 'Room 1 (Separate Room)', beds: [{ id: 'r1b1', label: 'Bed 1' }, { id: 'r1b2', label: 'Bed 2' }] },
-              { title: 'Room 2 (Separate Room)', beds: [{ id: 'r2b1', label: 'Bed 1' }, { id: 'r2b2', label: 'Bed 2' }] }
-            ]
-          : [
-              { title: 'Primary Bedroom & Living Room', beds: [{ id: 'king', label: 'Primary King Bed' }, { id: 'sofa', label: 'Living Room Sofa Bed' }] },
-              { title: '2nd Bedroom (Two Doubles)', beds: [{ id: 'd1', label: 'Double Bed A' }, { id: 'd2', label: 'Double Bed B' }] }
-            ];
+        const doneVisible = visible.filter(t => t.done).length;
+        document.getElementById('visible-count').textContent = `${doneVisible} of ${visible.length} completed`;
 
-        const bedsGrid = document.getElementById('beds-grid');
-        bedsGrid.innerHTML = rooms.map(r => `
-          <div class="rounded-2xl bg-sand/80 border border-navy/15 p-4">
-            <h4 class="font-serif font-bold text-base text-navy mb-2.5">${r.title}</h4>
-            <div class="grid grid-cols-2 gap-2.5">
-              ${r.beds.map(b => {
-                const occ = currentBeds[b.id] || [];
-                const canDrop = state.selectedPerson && !occ.includes(state.selectedPerson);
-                return `
-                  <button type="button" data-bed="${b.id}" class="text-left bg-white rounded-xl border-2 p-3 transition-all ${
-                    canDrop ? 'border-teal ring-2 ring-teal/25' : 'border-navy/12 hover:border-gold'
+        const groupsToShow = activeFilter === 'all'
+          ? ['lodging', 'flights', 'car', 'meals']
+          : [activeFilter];
+
+        const listEl = document.getElementById('task-list');
+        listEl.innerHTML = groupsToShow.map(catKey => {
+          const catTasks = visible.filter(t => t.cat === catKey);
+          if (!catTasks.length) return '';
+          const meta = CATEGORIES[catKey];
+          return `
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-ocean/10">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${meta.badge}">${meta.label}</span>
+                  <span class="text-xs font-semibold text-ink/55">${meta.timeline}</span>
+                </div>
+                <span class="text-[11px] font-bold text-ocean/75">${catTasks.filter(t => t.done).length}/${catTasks.length} done</span>
+              </div>
+              <ul class="space-y-2">
+                ${catTasks.map(task => `
+                  <li class="flex items-start gap-3 p-3.5 rounded-2xl border transition-all ${
+                    task.done ? 'bg-seafoam/35 border-ocean/15' : 'bg-white border-ocean/12 hover:border-ocean/30'
                   }">
-                    <span class="text-[11px] font-bold text-navy block mb-1.5">${b.label}</span>
-                    <div class="flex flex-wrap gap-1 min-h-[34px] items-start">
-                      ${occ.length
-                        ? occ.map(pid => {
-                            const p = FAMILY.find(x => x.id === pid);
-                            return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${p.cls}">${p.label}</span>`;
-                          }).join('')
-                        : '<span class="text-[11px] italic text-ink/40">Open</span>'}
-                    </div>
-                  </button>
-                `;
-              }).join('')}
+                    <input
+                      type="checkbox"
+                      id="chk-${task.id}"
+                      data-toggle="${task.id}"
+                      ${task.done ? 'checked' : ''}
+                      class="mt-0.5 w-5 h-5 rounded accent-ocean cursor-pointer shrink-0"
+                    />
+                    <label for="chk-${task.id}" class="flex-1 text-xs sm:text-sm leading-relaxed cursor-pointer ${
+                      task.done ? 'line-through text-ink/50' : 'text-ink font-medium'
+                    }">${escapeHtml(task.text)}</label>
+                    ${task.custom ? `
+                      <button type="button" data-del="${task.id}" aria-label="Delete custom task" class="text-xs font-bold text-ink/40 hover:text-coral px-1.5 py-0.5 rounded-lg transition-colors">&times;</button>
+                    ` : ''}
+                  </li>
+                `).join('')}
+              </ul>
             </div>
-          </div>
-        `).join('');
-
-        bedsGrid.querySelectorAll('[data-bed]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            if (!state.selectedPerson) return;
-            const target = btn.dataset.bed;
-            Object.keys(currentBeds).forEach(k => {
-              currentBeds[k] = currentBeds[k].filter(id => id !== state.selectedPerson);
-            });
-            currentBeds[target].push(state.selectedPerson);
-            state.selectedPerson = null;
-            renderBedAssigner();
-            renderVerdict();
-          });
-        });
-      }
-
-      function renderPriorities() {
-        const box = document.getElementById('priority-chips');
-        box.innerHTML = PRIORITIES.map(p => {
-          const on = state.priorities.has(p);
-          return `<button type="button" data-prio="${p}" class="px-3.5 py-2 rounded-full text-xs font-bold border transition-all ${
-            on ? 'bg-navy text-white border-navy shadow-sm' : 'bg-sand text-navy border-navy/15 hover:border-teal'
-          }">${on ? '&#10003; ' : '+ '}${p}</button>`;
+          `;
         }).join('');
 
-        box.querySelectorAll('[data-prio]').forEach(btn => {
+        // Bind checkbox toggles
+        listEl.querySelectorAll('[data-toggle]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const item = state.tasks.find(t => t.id === cb.dataset.toggle);
+            if (item) {
+              item.done = cb.checked;
+              saveState();
+              renderProgress();
+              renderTracker();
+            }
+          });
+        });
+
+        // Bind custom task deletions
+        listEl.querySelectorAll('[data-del]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const p = btn.dataset.prio;
-            if (state.priorities.has(p)) state.priorities.delete(p);
-            else state.priorities.add(p);
-            renderPriorities();
-            renderVerdict();
+            state.tasks = state.tasks.filter(t => t.id !== btn.dataset.del);
+            saveState();
+            renderProgress();
+            renderTracker();
           });
         });
       }
 
-      function renderVerdict() {
-        const dec = DECISIONS.find(d => d.id === state.decisionId);
-        const out = OUTING_INTERESTS.find(o => o.id === state.outingInterestId);
-        const notes = document.getElementById('heather-comments').value.trim();
-        const prios = Array.from(state.priorities);
-        const fmtOcc = arr => arr.length ? arr.map(id => FAMILY.find(x => x.id === id).label).join(' + ') : 'Open';
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
 
-        const bedText = state.bedMode === 'lago'
-          ? `Lago Mar (2 Rooms): Room 1 [${fmtOcc(state.beds.lago.r1b1)} | ${fmtOcc(state.beds.lago.r1b2)}] • Room 2 [${fmtOcc(state.beds.lago.r2b1)} | ${fmtOcc(state.beds.lago.r2b2)}]`
-          : `Pink Shell (2BR Villa): King [${fmtOcc(state.beds.pink.king)}] • 2nd BR [${fmtOcc(state.beds.pink.d1)} | ${fmtOcc(state.beds.pink.d2)}] • Sofa [${fmtOcc(state.beds.pink.sofa)}]`;
+      // ===================================================================
+      // RENDER: LIVE BUDGET ESTIMATOR
+      // ===================================================================
+      function calculateBudget() {
+        const b = state.budget;
+        const lodgingCost = (LODGING_OPTS.find(x => x.id === b.lodging) || LODGING_OPTS[0]).price;
+        const flightCost = (FLIGHT_OPTS.find(x => x.id === b.flights) || FLIGHT_OPTS[0]).price;
+        const carCost = Number(b.car) || 0;
+        const foodCost = Number(b.food) || 0;
+        const evCost = b.everglades ? (b.evergladesTier === 'holiday' ? 245 : 180) : 0;
+        const insCost = b.insurance ? 450 : 0;
+        const total = lodgingCost + flightCost + carCost + foodCost + evCost + insCost;
+        return { lodgingCost, flightCost, carCost, foodCost, evCost, insCost, total };
+      }
+
+      function renderBudget() {
+        const b = state.budget;
+        const calc = calculateBudget();
+
+        document.getElementById('budget-total').textContent = fmt(calc.total);
+        document.getElementById('budget-per-person').textContent = fmt(calc.total / 6);
+        document.getElementById('budget-per-night').textContent = fmt(calc.total / (b.lodging === '5nt' ? 5 : 6));
+
+        document.getElementById('val-lodging').textContent = fmt(calc.lodgingCost);
+        document.getElementById('val-flights').textContent = fmt(calc.flightCost);
+        document.getElementById('val-car').textContent = fmt(calc.carCost);
+        document.getElementById('val-food').textContent = fmt(calc.foodCost);
+
+        // Lodging buttons
+        const lBox = document.getElementById('lodging-options');
+        lBox.innerHTML = LODGING_OPTS.map(opt => {
+          const active = b.lodging === opt.id;
+          return `
+            <button type="button" data-lodging="${opt.id}" class="text-left p-3.5 rounded-2xl border-2 transition-all ${
+              active ? 'bg-seafoam/65 border-ocean shadow-card' : 'bg-sand/70 border-ocean/12 hover:border-ocean/35'
+            }">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-bold text-ocean">${opt.label}</span>
+                <span class="text-xs sm:text-sm font-extrabold ${active ? 'text-coral' : 'text-ocean'}">${fmt(opt.price)}</span>
+              </div>
+              <span class="text-[11px] text-ink/65 block mt-0.5">${opt.sub}</span>
+            </button>
+          `;
+        }).join('');
+
+        lBox.querySelectorAll('[data-lodging]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.budget.lodging = btn.dataset.lodging;
+            saveState();
+            renderBudget();
+          });
+        });
+
+        // Flight buttons
+        const fBox = document.getElementById('flight-options');
+        fBox.innerHTML = FLIGHT_OPTS.map(opt => {
+          const active = b.flights === opt.id;
+          return `
+            <button type="button" data-flight="${opt.id}" class="text-left p-3.5 rounded-2xl border-2 transition-all ${
+              active ? 'bg-seafoam/65 border-ocean shadow-card' : 'bg-sand/70 border-ocean/12 hover:border-ocean/35'
+            }">
+              <span class="text-xs font-bold text-ocean block">${opt.label}</span>
+              <span class="text-sm font-extrabold ${active ? 'text-coral' : 'text-ocean'} block mt-0.5">${fmt(opt.price)}</span>
+              <span class="text-[11px] text-ink/60 block mt-0.5">${opt.sub}</span>
+            </button>
+          `;
+        }).join('');
+
+        fBox.querySelectorAll('[data-flight]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.budget.flights = btn.dataset.flight;
+            saveState();
+            renderBudget();
+          });
+        });
+
+        // Sync sliders & checkboxes
+        document.getElementById('slider-car').value = b.car;
+        document.getElementById('slider-food').value = b.food;
+        document.getElementById('chk-everglades').checked = b.everglades;
+        document.getElementById('chk-insurance').checked = b.insurance;
+
+        const isHoliday = b.evergladesTier === 'holiday';
+        document.getElementById('everglades-price-label').textContent = isHoliday ? '(+$245)' : '(+$180)';
+        document.getElementById('everglades-tier-btns').style.opacity = b.everglades ? '1' : '0.45';
+        document.querySelectorAll('.ev-btn').forEach(btn => {
+          const active = btn.dataset.ev === b.evergladesTier;
+          btn.className = active
+            ? 'ev-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-ocean text-white transition-all'
+            : 'ev-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-ocean border border-ocean/20 hover:border-ocean transition-all';
+        });
+      }
+
+      // ===================================================================
+      // COPY PROGRESS SUMMARY (FOR TEXTING CHRIS / HEATHER)
+      // ===================================================================
+      function copyProgressSummary() {
+        const total = state.tasks.length;
+        const done = state.tasks.filter(t => t.done).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        const calc = calculateBudget();
+        const nextTasks = state.tasks.filter(t => !t.done).slice(0, 3);
 
         const lines = [
-          `SPRING BREAK 2027 — HEATHER'S VERDICT`,
-          `Dates: March 20–26, 2027 (6 Nights, Family of 6)`,
+          `LAGO MAR 2027 PLANNING UPDATE (Mar 20–26)`,
+          `Progress: ${done}/${total} tasks done (${pct}%)`,
+          `Est. All-In Budget: ${fmt(calc.total)} (${fmt(calc.total / 6)}/person)`,
+          `  • Lodging: ${fmt(calc.lodgingCost)}`,
+          `  • Flights (6): ${fmt(calc.flightCost)}`,
+          `  • Car + Food: ${fmt(calc.carCost + calc.foodCost)}`,
+          `  • Add-ons: ${fmt(calc.evCost + calc.insCost)}`,
           ``,
-          `Resort Pick: ${dec.title}`,
-          `Nature Outing: ${out.label}`,
-          `Top Priorities: ${prios.length ? prios.join(', ') : 'None selected'}`,
-          `Bed Setup: ${bedText}`
+          nextTasks.length ? `Next Up:` : `All tasks complete!`
         ];
-        if (notes) lines.push(``, `Notes: "${notes}"`);
+        nextTasks.forEach(t => lines.push(`- ${t.text}`));
 
-        document.getElementById('verdict-preview').value = lines.join('\n');
-      }
-
-      function copyVerdict() {
-        const preview = document.getElementById('verdict-preview');
-        const btn = document.getElementById('copy-verdict-btn');
-        const btnText = document.getElementById('copy-btn-text');
-        const status = document.getElementById('copy-status');
+        const buf = document.getElementById('clipboard-buffer');
+        buf.value = lines.join('\n');
+        buf.select();
+        buf.setSelectionRange(0, buf.value.length);
 
         try {
-          preview.select();
-          preview.setSelectionRange(0, preview.value.length);
-          const ok = document.execCommand('copy');
-          if (ok) {
-            btn.classList.remove('bg-navy', 'hover:bg-teal');
-            btn.classList.add('bg-teal');
-            btnText.textContent = 'Copied!';
-            status.classList.remove('hidden');
-            setTimeout(() => {
-              btn.classList.remove('bg-teal');
-              btn.classList.add('bg-navy', 'hover:bg-teal');
-              btnText.textContent = 'Copy Verdict to Text Chris';
-              status.classList.add('hidden');
-            }, 3000);
-          }
+          document.execCommand('copy');
+          showToast('Progress summary copied — ready to paste in Texts!');
         } catch (err) {
-          preview.select();
+          showToast('Could not copy automatically — please try again.');
         }
       }
 
       // ===================================================================
-      // INITIALIZATION
+      // INITIALIZE EVENTS
       // ===================================================================
       function init() {
-        // Step 1
-        document.querySelectorAll('.water-tab-btn').forEach(btn => {
+        // Add custom task form
+        document.getElementById('add-task-form').addEventListener('submit', e => {
+          e.preventDefault();
+          const input = document.getElementById('new-task-input');
+          const cat = document.getElementById('new-task-cat').value;
+          const text = input.value.trim();
+          if (!text) return;
+
+          state.tasks.push({
+            id: 'custom-' + Date.now(),
+            cat: cat,
+            done: false,
+            custom: true,
+            text: text
+          });
+          input.value = '';
+          saveState();
+          renderProgress();
+          renderTracker();
+          showToast('Custom task added!');
+        });
+
+        // Budget sliders & checkboxes
+        document.getElementById('slider-car').addEventListener('input', e => {
+          state.budget.car = Number(e.target.value);
+          saveState();
+          renderBudget();
+        });
+        document.getElementById('slider-food').addEventListener('input', e => {
+          state.budget.food = Number(e.target.value);
+          saveState();
+          renderBudget();
+        });
+        document.getElementById('chk-everglades').addEventListener('change', e => {
+          state.budget.everglades = e.target.checked;
+          saveState();
+          renderBudget();
+        });
+        document.querySelectorAll('.ev-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            state.waterTab = btn.dataset.tab;
-            renderWaterTab();
+            state.budget.evergladesTier = btn.dataset.ev;
+            state.budget.everglades = true;
+            saveState();
+            renderBudget();
           });
         });
-        renderWaterTab();
+        document.getElementById('chk-insurance').addEventListener('change', e => {
+          state.budget.insurance = e.target.checked;
+          saveState();
+          renderBudget();
+        });
 
-        // Steps 2 & 3
-        initCarousel('lago-carousel', LAGO_SLIDES);
-        initCarousel('pink-carousel', PINK_SLIDES);
+        // Copy buttons
+        document.getElementById('nav-copy-btn').addEventListener('click', copyProgressSummary);
+        document.getElementById('hero-copy-btn').addEventListener('click', copyProgressSummary);
 
-        // Step 4 ledger controls
-        document.getElementById('rate-winter-btn').addEventListener('click', () => {
-          state.pinkRateMode = 'winter';
-          renderLedger();
+        // Reset defaults
+        document.getElementById('reset-all-btn').addEventListener('click', () => {
+          state = {
+            tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
+            budget: Object.assign({}, DEFAULT_BUDGET)
+          };
+          saveState();
+          renderProgress();
+          renderTracker();
+          renderBudget();
+          showToast('Dashboard reset to default tasks and budget.');
         });
-        document.getElementById('rate-bar-btn').addEventListener('click', () => {
-          state.pinkRateMode = 'bar';
-          renderLedger();
-        });
-        document.getElementById('chk-lago-outing').addEventListener('change', e => {
-          state.includeLagoOuting = e.target.checked;
-          renderLedger();
-        });
-        document.getElementById('ev-sawgrass-btn').addEventListener('click', () => {
-          state.evergladesTier = 'sawgrass';
-          state.includeLagoOuting = true;
-          document.getElementById('chk-lago-outing').checked = true;
-          renderLedger();
-        });
-        document.getElementById('ev-holiday-btn').addEventListener('click', () => {
-          state.evergladesTier = 'holiday';
-          state.includeLagoOuting = true;
-          document.getElementById('chk-lago-outing').checked = true;
-          renderLedger();
-        });
-        document.getElementById('chk-pink-outing').addEventListener('change', e => {
-          state.includePinkOuting = e.target.checked;
-          renderLedger();
-        });
-        renderLedger();
 
-        // Step 5 interactive planner
-        document.getElementById('bed-mode-lago').addEventListener('click', () => {
-          state.bedMode = 'lago';
-          state.selectedPerson = null;
-          renderBedAssigner();
-          renderVerdict();
-        });
-        document.getElementById('bed-mode-pink').addEventListener('click', () => {
-          state.bedMode = 'pink';
-          state.selectedPerson = null;
-          renderBedAssigner();
-          renderVerdict();
-        });
-        document.getElementById('reset-beds-btn').addEventListener('click', () => {
-          state.beds[state.bedMode] = JSON.parse(JSON.stringify(DEFAULT_BEDS[state.bedMode]));
-          state.selectedPerson = null;
-          renderBedAssigner();
-          renderVerdict();
-        });
-        document.getElementById('heather-comments').addEventListener('input', renderVerdict);
-        document.getElementById('copy-verdict-btn').addEventListener('click', copyVerdict);
-
-        renderDecisions();
-        renderOutingInterest();
-        renderBedAssigner();
-        renderPriorities();
-        renderVerdict();
+        renderProgress();
+        renderTracker();
+        renderBudget();
       }
 
       window.addEventListener('DOMContentLoaded', init);
