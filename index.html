@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#072a40" />
-  <title>Spring Break 2027 — Lago Mar Flight Guide</title>
+  <title>Spring Break 2027 — Lago Mar Family Itinerary</title>
   <style>
     :root {
       --ocean-deep: #0b3954;
@@ -27,7 +27,8 @@
       --shadow-sm: 0 2px 8px rgba(11, 57, 84, 0.06);
       --shadow-md: 0 8px 24px rgba(11, 57, 84, 0.11);
       --radius: 16px;
-      --nav-height: 66px;
+      --top-nav-h: 58px;
+      --bottom-nav-h: 66px;
     }
 
     * {
@@ -39,7 +40,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 16px;
+      scroll-padding-top: calc(var(--top-nav-h) + 16px);
     }
 
     body {
@@ -48,15 +49,111 @@
       color: var(--slate);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 18px);
+      padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 18px);
       overflow-x: hidden;
+    }
+
+    /* Sticky Top Navigation UI */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(7, 42, 64, 0.92);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: env(safe-area-inset-top);
+    }
+    .top-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      height: var(--top-nav-h);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-brand {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .nav-brand .brand-sub {
+      display: none;
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    @media (min-width: 640px) {
+      .nav-brand .brand-sub { display: inline; }
+    }
+
+    .nav-pages {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.10);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .nav-page-link {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-page-link:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+    }
+    .nav-page-link.active {
+      background: var(--white);
+      color: var(--ocean-deep);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    .nav-sections {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+    @media (min-width: 820px) {
+      .nav-sections { display: inline-flex; }
+    }
+    .nav-sec-link {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-sec-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
     }
 
     /* Hero */
     .hero {
       background: linear-gradient(150deg, #072a40 0%, #0b4f6c 58%, #087e8b 100%);
       color: var(--white);
-      padding: calc(26px + env(safe-area-inset-top)) 16px 32px;
+      padding: 24px 16px 34px;
       position: relative;
       overflow: hidden;
     }
@@ -99,7 +196,7 @@
     .hero-sub {
       font-size: 0.92rem;
       color: rgba(255,255,255,0.9);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .hero-chips {
       display: flex;
@@ -119,85 +216,14 @@
       border-color: rgba(134, 239, 172, 0.5);
     }
 
-    /* Main Container */
+    /* Container */
     .container {
       max-width: 960px;
-      margin: -16px auto 0;
+      margin: -18px auto 0;
       padding: 0 14px;
       position: relative;
       z-index: 2;
     }
-
-    /* At-a-Glance Mobile Side-by-Side Winner Strip */
-    .at-a-glance {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .mini-winner {
-      background: var(--white);
-      border-radius: 16px;
-      padding: 14px 12px;
-      box-shadow: var(--shadow-sm);
-      border: 2px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .mini-winner.united { border-color: var(--green); }
-    .mini-winner.delta { border-color: var(--ocean-deep); }
-    .mini-tag {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding: 3px 8px;
-      border-radius: 999px;
-      align-self: flex-start;
-      margin-bottom: 6px;
-    }
-    .mini-tag.green { background: var(--green-light); color: var(--green); }
-    .mini-tag.blue { background: var(--ocean-light); color: var(--ocean-deep); }
-    .mini-price {
-      font-size: clamp(1.35rem, 5.2vw, 1.85rem);
-      font-weight: 800;
-      color: var(--ocean-deep);
-      line-height: 1.05;
-    }
-    .mini-pp {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .mini-title {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--slate);
-      line-height: 1.25;
-      margin-bottom: 4px;
-    }
-    .mini-note {
-      font-size: 0.75rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    /* Hopper Alert Strip */
-    .hopper-bar {
-      background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
-      border: 1px solid #fcd34d;
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.83rem;
-      color: #78350f;
-    }
-    .hopper-bar strong { color: #451a03; }
 
     /* Cards */
     .card {
@@ -208,11 +234,19 @@
       padding: 18px 16px;
       margin-bottom: 16px;
     }
+    @media (min-width: 820px) {
+      .card { padding: 24px; }
+    }
     .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
       margin-bottom: 14px;
     }
     .card-title {
-      font-size: 1.12rem;
+      font-size: 1.14rem;
       font-weight: 800;
       color: var(--ocean-deep);
       letter-spacing: -0.01em;
@@ -240,433 +274,341 @@
     .badge-gold { background: var(--gold-light); color: #9a6700; }
     .badge-coral { background: var(--coral-light); color: #b84226; }
 
-    /* Horizontal Snap Pill Selector */
-    .pill-scroller {
+    /* Interactive Flight Mode Toggle */
+    .flight-switcher-card {
+      border: 2px solid var(--ocean-mid);
+      background: linear-gradient(180deg, #ffffff 0%, #f5fbfc 100%);
+    }
+    .flight-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ft-btn {
+      min-height: 76px;
+      border: 2px solid var(--border);
+      background: var(--white);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+    .ft-btn .ft-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .ft-btn .ft-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ocean-deep);
+      line-height: 1.1;
+    }
+    .ft-btn .ft-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate);
+      line-height: 1.2;
+    }
+    .ft-btn .ft-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .ft-btn.active-united {
+      border-color: var(--green);
+      background: var(--green-light);
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.14);
+    }
+    .ft-btn.active-delta {
+      border-color: var(--ocean-deep);
+      background: var(--ocean-light);
+      box-shadow: 0 4px 12px rgba(11, 57, 84, 0.14);
+    }
+
+    .flight-impact-bar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.82rem;
+      display: grid;
+      gap: 6px;
+    }
+    .impact-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .impact-row span { color: var(--muted); }
+    .impact-row strong { text-align: right; color: var(--ocean-deep); }
+
+    .cta-flight-link {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--ocean-deep);
+      color: var(--white);
+      text-decoration: none;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      min-height: 46px;
+      transition: background 0.15s ease;
+    }
+    .cta-flight-link:hover { background: #0f4c6e; }
+    .cta-flight-link small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.73rem;
+      opacity: 0.85;
+    }
+
+    .hopper-note {
+      margin-top: 10px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+      color: #78350f;
+    }
+
+    /* Day Pill Scroller */
+    .day-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .view-all-btn {
+      border: 1.5px solid var(--ocean-mid);
+      background: var(--white);
+      color: var(--ocean-deep);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 34px;
+      white-space: nowrap;
+    }
+    .view-all-btn.active {
+      background: var(--ocean-deep);
+      color: var(--white);
+      border-color: var(--ocean-deep);
+    }
+
+    .day-scroller {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scroll-snap-type: x mandatory;
-      padding-bottom: 6px;
+      padding-bottom: 8px;
       margin-bottom: 12px;
       scrollbar-width: none;
     }
-    .pill-scroller::-webkit-scrollbar { display: none; }
-    .opt-btn {
+    .day-scroller::-webkit-scrollbar { display: none; }
+    .day-pill {
       flex: 0 0 auto;
       scroll-snap-align: start;
-      min-height: 44px;
-      padding: 8px 14px;
-      border-radius: 12px;
+      min-width: 72px;
+      min-height: 52px;
       border: 1.5px solid var(--border);
       background: var(--white);
-      color: var(--slate);
-      font-size: 0.82rem;
-      font-weight: 700;
+      border-radius: 13px;
+      padding: 7px 11px;
+      text-align: center;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
-      line-height: 1.2;
       transition: all 0.15s ease;
     }
-    .opt-btn small {
-      font-size: 0.71rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .opt-btn.active {
-      background: var(--ocean-deep);
-      border-color: var(--ocean-deep);
-      color: var(--white);
-    }
-    .opt-btn.active small { color: rgba(255,255,255,0.8); }
-
-    /* Responsive Quadrant Chart (Zero Horizontal Scroll on iPhone!) */
-    .chart-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 820px) {
-      .chart-layout { grid-template-columns: 1.35fr 1fr; align-items: start; }
-      .card { padding: 24px; }
-    }
-    .svg-wrap {
-      background: #fcfdfd;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 6px 4px;
-    }
-    svg.quadrant-chart {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .flight-dot {
-      cursor: pointer;
-      transition: transform 0.18s ease;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    .flight-dot.active {
-      transform: scale(1.14);
-      filter: drop-shadow(0 4px 10px rgba(11, 57, 84, 0.3));
-    }
-
-    /* Inspector Panel */
-    .inspector {
-      background: var(--sand);
-      border: 1px solid var(--sand-dark);
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .inspector-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--sand-dark);
-    }
-    .inspector-kicker {
-      font-size: 0.7rem;
+    .day-pill .dp-dow {
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ocean-mid);
-      margin-bottom: 3px;
-    }
-    .inspector h3 {
-      font-size: 1.05rem;
-      color: var(--ocean-deep);
-      line-height: 1.25;
-    }
-    .inspector-price {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--ocean-deep);
-      text-align: right;
-      line-height: 1.1;
-    }
-    .score-pill {
-      display: inline-block;
-      margin-top: 4px;
-      background: var(--ocean-deep);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .stat-list {
-      list-style: none;
-      display: grid;
-      gap: 7px;
-      font-size: 0.84rem;
-      margin-bottom: 12px;
-    }
-    .stat-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .stat-list .lbl { color: var(--muted); }
-    .stat-list strong { text-align: right; color: var(--slate); }
-
-    .meter-group { display: grid; gap: 8px; }
-    .meter-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.77rem;
-      font-weight: 600;
       color: var(--muted);
-      margin-bottom: 3px;
     }
-    .meter-track {
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
+    .day-pill .dp-num {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ocean-deep);
+      line-height: 1.2;
     }
-    .meter-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--ocean-mid);
-      transition: width 0.25s ease;
+    .day-pill .dp-tag {
+      font-size: 0.64rem;
+      color: var(--ocean-mid);
+      font-weight: 600;
     }
-    .verdict-box {
-      margin-top: 12px;
+    .day-pill.active {
+      background: var(--ocean-deep);
+      border-color: var(--ocean-deep);
+    }
+    .day-pill.active .dp-dow,
+    .day-pill.active .dp-num,
+    .day-pill.active .dp-tag {
+      color: var(--white);
+    }
+
+    /* Day Cards */
+    .days-wrap {
+      display: grid;
+      gap: 14px;
+    }
+    .day-card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-      line-height: 1.4;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .day-card.hidden { display: none; }
+    .day-banner {
+      background: linear-gradient(90deg, #0b3954 0%, #0f5c78 100%);
+      color: var(--white);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .day-banner.beach { background: linear-gradient(90deg, #087e8b 0%, #1098a6 100%); }
+    .day-banner.adventure { background: linear-gradient(90deg, #156547 0%, #1b8a5a 100%); }
+    .day-banner.depart { background: linear-gradient(90deg, #7c2d12 0%, #c2410c 100%); }
+    .day-banner h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .day-banner small {
+      display: block;
+      font-size: 0.76rem;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+    .day-vibe {
+      background: rgba(255,255,255,0.18);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
-    /* Head-to-Head Trade-Off Bars */
-    .gap-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--coral-light);
-      color: #b84226;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+    .day-body {
+      padding: 14px 16px 16px;
     }
-    .tradeoff-list {
+    .slot-list {
+      list-style: none;
       display: grid;
       gap: 12px;
     }
-    .tb-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 13px;
-    }
-    .tb-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .tb-head span { font-size: 0.85rem; font-weight: 700; color: var(--ocean-deep); }
-    .tb-head small { font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
-    .tb-pair { display: grid; gap: 8px; }
-    @media (min-width: 640px) { .tb-pair { grid-template-columns: 1fr 1fr; gap: 14px; } }
-    .tb-lbl {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      margin-bottom: 3px;
-    }
-    .tb-track {
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .fill-ua { height: 100%; background: var(--green); border-radius: 999px; }
-    .fill-dl { height: 100%; background: var(--ocean-deep); border-radius: 999px; }
-
-    /* Door-to-Door Timeline */
-    .seg-tabs {
+    .slot {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--sand-dark);
-      padding: 4px;
-      border-radius: 12px;
-      gap: 4px;
-      margin-bottom: 14px;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding-bottom: 11px;
+      border-bottom: 1px dashed var(--border);
     }
-    .tl-tab {
-      min-height: 40px;
-      border: none;
-      background: transparent;
-      border-radius: 9px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
+    .slot:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
     }
-    .tl-tab.active {
-      background: var(--white);
-      color: var(--ocean-deep);
-      box-shadow: var(--shadow-sm);
-    }
-    .timeline-list { display: grid; gap: 12px; }
-    .tl-item {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .tl-item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 6px;
-      font-size: 0.84rem;
-    }
-    .tl-item-top strong { color: var(--ocean-deep); }
-    .tl-axis {
-      position: relative;
-      height: 30px;
-      background: #e9eef4;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    .tl-seg {
-      position: absolute;
-      top: 3px;
-      bottom: 3px;
-      border-radius: 5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      padding: 0 3px;
-    }
-    .seg-fly { background: #0b4f6c; }
-    .seg-lay { background: #eab308; color: #3b2600; }
-    .seg-drv { background: #15803d; }
-    .seg-late { background: #e76f51; }
-    .tl-axis-scale {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.68rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .tl-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      margin-top: 12px;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-    .tl-legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
-
-    /* Interactive Priority Slider (iOS Thumb) */
-    .slider-panel {
-      background: linear-gradient(155deg, #f1f8f9 0%, #faf7f2 100%);
-      border: 1px solid #d5e6ea;
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .slider-ends {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--ocean-deep);
-      margin-bottom: 10px;
-    }
-    .slider-rec {
-      text-align: center;
-      font-size: 0.92rem;
+    .slot-time {
+      font-size: 0.74rem;
       font-weight: 800;
-      margin-bottom: 12px;
-      padding: 8px 10px;
-      background: var(--white);
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      color: var(--ocean-mid);
+      text-transform: uppercase;
+      padding-top: 2px;
+      line-height: 1.25;
     }
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #15803d 0%, #0b3954 100%);
-      outline: none;
-      margin: 6px 0 16px;
+    .slot-content strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--ocean-deep);
+      margin-bottom: 2px;
     }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 3px solid var(--ocean-deep);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
-      cursor: pointer;
+    .slot-content p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.45;
     }
-    .budget-grid {
+
+    .day-tip {
+      margin-top: 12px;
+      background: var(--sand);
+      border-left: 3px solid var(--ocean-mid);
+      padding: 9px 11px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.8rem;
+      color: var(--slate);
+    }
+
+    /* Resort Amenities Grid */
+    .amenity-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
-    @media (min-width: 640px) { .budget-grid { grid-template-columns: repeat(4, 1fr); } }
-    .b-tile {
-      background: var(--white);
-      border: 1px solid var(--border);
+    @media (min-width: 640px) {
+      .amenity-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .amenity {
+      background: var(--sand);
+      border: 1px solid var(--sand-dark);
       border-radius: 12px;
       padding: 12px;
+      font-size: 0.81rem;
     }
-    .b-tile.total {
-      background: var(--ocean-deep);
-      color: #fff;
-      border-color: var(--ocean-deep);
+    .amenity strong {
+      display: block;
+      color: var(--ocean-deep);
+      font-size: 0.86rem;
+      margin-bottom: 3px;
     }
-    .b-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.03em; opacity: 0.78; }
-    .b-val { font-size: 1.22rem; font-weight: 800; margin-top: 2px; }
+    .amenity span { color: var(--muted); }
 
-    /* Mobile Stacked Flight Cards (Replaces Wide Table on iPhone) */
-    .mobile-cards { display: grid; gap: 10px; }
-    .f-card {
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      background: var(--white);
+    /* Weather / Cool-Water Backups */
+    .backup-grid {
+      display: grid;
+      gap: 10px;
     }
-    .f-card.best { background: #f2fbf7; border-color: #86efac; }
-    .f-card-top {
+    @media (min-width: 680px) {
+      .backup-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .backup-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+    }
+    .backup-card-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 5px;
     }
-    .f-card-price { font-size: 1.15rem; font-weight: 800; color: var(--ocean-deep); text-align: right; }
-    .f-card-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 10px;
-      font-size: 0.79rem;
-    }
-    .f-card-grid span { color: var(--muted); display: block; font-size: 0.7rem; }
+    .backup-card strong { color: var(--ocean-deep); font-size: 0.92rem; }
+    .backup-card p { font-size: 0.81rem; color: var(--muted); line-height: 1.4; }
 
-    .desktop-table { display: none; }
-    @media (min-width: 760px) {
-      .mobile-cards { display: none; }
-      .desktop-table { display: block; overflow-x: auto; }
-      table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-      th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
-      th { background: #f8fafc; color: var(--ocean-deep); font-size: 0.74rem; text-transform: uppercase; }
-      tr.best-row { background: #f2fbf7; }
-    }
-
-    /* Checklist + Heather's Vote */
-    .vote-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .vote-btn {
-      min-height: 52px;
-      border: 1.5px solid var(--border);
-      background: var(--sand);
-      border-radius: 12px;
-      padding: 8px 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--slate);
-      cursor: pointer;
-      text-align: center;
-      line-height: 1.2;
-    }
-    .vote-btn.picked {
-      background: var(--green);
-      border-color: var(--green);
-      color: #fff;
-    }
-
+    /* Checklist */
     .check-list { list-style: none; display: grid; gap: 9px; }
     .check-item {
       display: flex;
@@ -688,13 +630,13 @@
     }
     .check-item.done span { text-decoration: line-through; color: var(--muted); }
 
-    /* Sticky iOS Bottom Tab Bar */
+    /* Sticky iPhone Bottom Nav */
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       -webkit-backdrop-filter: blur(14px);
       backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
@@ -718,6 +660,7 @@
     }
     .nav-link .ico { font-size: 1.15rem; line-height: 1; }
     .nav-link.active, .nav-link:active { color: var(--ocean-deep); background: var(--ocean-light); }
+    .nav-link.flight-tab { color: var(--ocean-mid); }
     @media (min-width: 820px) {
       .bottom-nav { display: none; }
       body { padding-bottom: 36px; }
@@ -733,773 +676,602 @@
 </head>
 <body>
 
+  <!-- STICKY TOP NAV UI -->
+  <nav class="top-nav" aria-label="Primary navigation">
+    <div class="top-nav-inner">
+      <a class="nav-brand" href="#top">
+        <span>🌴 Lago Mar 2027</span>
+        <span class="brand-sub">• Mar 20–26</span>
+      </a>
+
+      <div class="nav-pages" role="tablist" aria-label="Trip hub pages">
+        <a class="nav-page-link active" href="#top" aria-current="page">🗓️ Itinerary</a>
+        <a class="nav-page-link" href="https://scsuitguy.github.io/spring-break-2027/flight-decision.html">✈️ Flight Decision</a>
+      </div>
+
+      <div class="nav-sections" aria-label="Page sections">
+        <a class="nav-sec-link" href="#days">Days</a>
+        <a class="nav-sec-link" href="#resort">Resort</a>
+        <a class="nav-sec-link" href="#backups">Backups</a>
+        <a class="nav-sec-link" href="#list">Checklist</a>
+      </div>
+    </div>
+  </nav>
+
   <!-- HERO -->
   <header class="hero" id="top">
     <div class="hero-inner">
-      <div class="hero-eyebrow">☀️ Spring Break 2027 • Family of 6</div>
-      <h1>Lago Mar Flight Guide</h1>
-      <p class="hero-sub">Fort Lauderdale • Sat, Mar 20 – Fri, Mar 26, 2027 (6 Nights)</p>
+      <div class="hero-eyebrow">🌴 Spring Break 2027 • Family of 6</div>
+      <h1>Lago Mar Beach Resort Itinerary</h1>
+      <p class="hero-sub">Fort Lauderdale, FL • Saturday, March 20 – Friday, March 26, 2027 (6 Nights)</p>
       <div class="hero-chips">
-        <div class="chip booked">✅ <strong>Room &amp; Suite Booked</strong></div>
-        <div class="chip">🛫 <strong>MSP</strong> Departure</div>
-        <div class="chip">👥 2 Adults, 4 Kids</div>
+        <div class="chip booked">✅ <strong>Booked:</strong> Lago Mar Oceanfront Suite</div>
+        <div class="chip">🛫 <strong>MSP → FLL</strong> (15 min to resort)</div>
+        <div class="chip">👨‍👩‍👧‍👦 Ages 6 to 17 • Low-Stress Pace</div>
       </div>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- AT-A-GLANCE SIDE-BY-SIDE (Fits side-by-side on iPhone!) -->
-    <section class="at-a-glance" aria-label="Top two flight finalists">
-      <div class="mini-winner united">
+    <!-- FLIGHT MODE SWITCHER (Updates Day 1 & Day 7 Live!) -->
+    <section class="card flight-switcher-card" id="flights">
+      <div class="card-header">
         <div>
-          <span class="mini-tag green">Best Value</span>
-          <div class="mini-price">$3,793</div>
-          <div class="mini-pp">$632/pp • 6 Seats</div>
-          <div class="mini-title">United 1-Stop → FLL</div>
+          <h2 class="card-title">✈️ Preview Itinerary by Flight Choice</h2>
+          <p class="card-subtitle">Tap United or Delta to see how Day 1 arrival &amp; Day 7 beach time change.</p>
         </div>
-        <div class="mini-note">Saves <strong>$1,230</strong>. Safe 1h 39m Houston stop. At resort ~5:15 PM Sat.</div>
+        <span class="badge badge-blue">6 Travelers Total</span>
       </div>
 
-      <div class="mini-winner delta">
+      <div class="flight-toggle">
+        <button class="ft-btn active-united" id="btn-united" type="button">
+          <div class="ft-top">
+            <span class="badge badge-green">Best Value</span>
+          </div>
+          <div class="ft-price">$3,793</div>
+          <div class="ft-name">United 1-Stop → FLL</div>
+          <div class="ft-meta">$632/pp • Saves $1,230</div>
+        </button>
+
+        <button class="ft-btn" id="btn-delta" type="button">
+          <div class="ft-top">
+            <span class="badge badge-blue">Best Comfort</span>
+          </div>
+          <div class="ft-price">$5,022</div>
+          <div class="ft-name">Delta Nonstop → FLL</div>
+          <div class="ft-meta">$837/pp • +7h Fri Beach</div>
+        </button>
+      </div>
+
+      <div class="flight-impact-bar" id="flightImpact">
+        <div class="impact-row"><span>Sat 3/20 Resort Arrival</span><strong id="imp-arr">~5:15 PM (7:30a–3:47p via IAH, 1h 39m)</strong></div>
+        <div class="impact-row"><span>Fri 3/26 Resort Checkout</span><strong id="imp-dep">~8:30 AM (11:06a–5:17p • Home ~7 PM)</strong></div>
+        <div class="impact-row"><span>Fare Protection</span><strong id="imp-fare">United Economy Standard ($0 change fee)</strong></div>
+      </div>
+
+      <a class="cta-flight-link" href="https://scsuitguy.github.io/spring-break-2027/flight-decision.html">
         <div>
-          <span class="mini-tag blue">Best Comfort</span>
-          <div class="mini-price">$5,022</div>
-          <div class="mini-pp">$837/pp • 6 Seats</div>
-          <div class="mini-title">Delta Nonstop → FLL</div>
+          Compare Cost vs. Convenience (Full Flight Guide)
+          <small>Interactive quadrant map, $1,230 trade-off bars &amp; vote</small>
         </div>
-        <div class="mini-note">Nonstop both ways + 6:15 PM Fri flight keeps a <strong>full last beach day</strong>.</div>
+        <span style="font-size:1.15rem;">→</span>
+      </a>
+
+      <div class="hopper-note">
+        ⏳ <strong>Booking Tip:</strong> Hopper advises booking before <strong>Feb 18</strong>. Both United Standard &amp; Delta Main Classic include free carry-ons, seats together, and $0-fee repricing for credits if fares drop in January. <em>(Southwest &amp; Frontier dropped.)</em>
       </div>
     </section>
 
-    <div class="hopper-bar">
-      <span style="font-size:1.1rem; line-height:1.2;">⏳</span>
-      <div><strong>Hopper Tip:</strong> Wait &amp; book before <strong>Feb 18</strong> (up to $267/ticket savings). Both United Standard &amp; Delta Main Classic have <strong>$0 change fees</strong> for repricing if fares dip.</div>
-    </div>
-
-    <!-- SECTION 1: INTERACTIVE COST VS CONVENIENCE MAP -->
-    <section class="card" id="map">
-      <div class="card-header">
-        <h2 class="card-title">1. Cost vs. Convenience Map</h2>
-        <p class="card-subtitle">Farther left = cheaper. Higher = easier. Tap any chip or bubble to inspect.</p>
+    <!-- DAY-BY-DAY ITINERARY -->
+    <section id="days" style="margin-bottom:16px;">
+      <div class="day-controls">
+        <div>
+          <h2 class="card-title">🗓️ Day-by-Day Plan</h2>
+          <p class="card-subtitle">Beach-first when warm, with easy swaps if breezy or rainy.</p>
+        </div>
+        <button class="view-all-btn" id="toggleAllBtn" type="button">Show All 7 Days</button>
       </div>
 
-      <!-- Swipeable Option Selector -->
-      <div class="pill-scroller" id="optionPills">
-        <button class="opt-btn active" data-id="united-fll">United → FLL<small>$3,793 • 1-Stop</small></button>
-        <button class="opt-btn" data-id="delta-fll">Delta → FLL<small>$5,022 • Nonstop</small></button>
-        <button class="opt-btn" data-id="delta-mia">Delta → MIA*<small>$4,458 • Low Opt</small></button>
-        <button class="opt-btn" data-id="delta-djt">Delta → West Palm<small>$5,442 • Nonstop</small></button>
-        <button class="opt-btn" data-id="aa-mia">American → MIA<small>$4,026 • Late</small></button>
+      <!-- Swipeable Day Pills -->
+      <div class="day-scroller" id="dayPills">
+        <button class="day-pill active" data-day="1"><span class="dp-dow">Sat</span><span class="dp-num">Mar 20</span><span class="dp-tag">Arrive</span></button>
+        <button class="day-pill" data-day="2"><span class="dp-dow">Sun</span><span class="dp-num">Mar 21</span><span class="dp-tag">Resort</span></button>
+        <button class="day-pill" data-day="3"><span class="dp-dow">Mon</span><span class="dp-num">Mar 22</span><span class="dp-tag">Water Taxi</span></button>
+        <button class="day-pill" data-day="4"><span class="dp-dow">Tue</span><span class="dp-num">Mar 23</span><span class="dp-tag">Everglades</span></button>
+        <button class="day-pill" data-day="5"><span class="dp-dow">Wed</span><span class="dp-num">Mar 24</span><span class="dp-tag">State Park</span></button>
+        <button class="day-pill" data-day="6"><span class="dp-dow">Thu</span><span class="dp-num">Mar 25</span><span class="dp-tag">Flex Day</span></button>
+        <button class="day-pill" data-day="7"><span class="dp-dow">Fri</span><span class="dp-num">Mar 26</span><span class="dp-tag">Home</span></button>
       </div>
 
-      <div class="chart-layout">
-        <div class="svg-wrap">
-          <!-- Compact iPhone-friendly viewBox (380x320) so labels stay crisp without scrolling -->
-          <svg class="quadrant-chart" viewBox="0 0 380 315" role="img" aria-label="Total cost vs family convenience scatter chart">
-            <defs>
-              <linearGradient id="sweetSpot" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#15803d" stop-opacity="0.16"/>
-                <stop offset="100%" stop-color="#15803d" stop-opacity="0.03"/>
-              </linearGradient>
-              <linearGradient id="comfortZone" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#0b3954" stop-opacity="0.11"/>
-                <stop offset="100%" stop-color="#087e8b" stop-opacity="0.02"/>
-              </linearGradient>
-            </defs>
+      <div class="days-wrap" id="daysWrap">
 
-            <!-- Plot box: x=46..364 (width 318 => $3,500..$5,700), y=24..264 (height 240 => score 4..10) -->
-            <!-- Midlines: $4,500 => x=190.5; score 7.5 => y=124 -->
-            <rect x="46" y="24" width="144.5" height="100" rx="6" fill="url(#sweetSpot)" />
-            <rect x="190.5" y="24" width="173.5" height="100" rx="6" fill="url(#comfortZone)" />
-            <rect x="46" y="124" width="144.5" height="140" rx="6" fill="#fef7e6" fill-opacity="0.55" />
-            <rect x="190.5" y="124" width="173.5" height="140" rx="6" fill="#fdf0ec" fill-opacity="0.45" />
-
-            <!-- Zone Titles -->
-            <text x="53" y="38" font-size="9.5" font-weight="800" fill="#15803d">★ BEST VALUE</text>
-            <text x="357" y="38" text-anchor="end" font-size="9.5" font-weight="800" fill="#0b3954">TOP COMFORT</text>
-            <text x="53" y="256" font-size="8.5" font-weight="700" fill="#9a6700">LATE / HASSLE</text>
-            <text x="357" y="256" text-anchor="end" font-size="8.5" font-weight="700" fill="#b84226">PRICEY + LOWER SCORE</text>
-
-            <!-- Gridlines -->
-            <g stroke="#cbd5e1" stroke-dasharray="2,3" stroke-width="0.9">
-              <line x1="46" y1="64" x2="364" y2="64" />
-              <line x1="46" y1="104" x2="364" y2="104" />
-              <line x1="46" y1="144" x2="364" y2="144" />
-              <line x1="46" y1="184" x2="364" y2="184" />
-              <line x1="46" y1="224" x2="364" y2="224" />
-              <line x1="118.3" y1="24" x2="118.3" y2="264" />
-              <line x1="190.5" y1="24" x2="190.5" y2="264" />
-              <line x1="262.8" y1="24" x2="262.8" y2="264" />
-              <line x1="335.1" y1="24" x2="335.1" y2="264" />
-            </g>
-
-            <!-- Axes -->
-            <line x1="46" y1="264" x2="364" y2="264" stroke="#475569" stroke-width="1.3" />
-            <line x1="46" y1="24" x2="46" y2="264" stroke="#475569" stroke-width="1.3" />
-
-            <!-- Y Labels -->
-            <g font-size="9.5" fill="#475569" text-anchor="end">
-              <text x="40" y="28">10</text>
-              <text x="40" y="68">9</text>
-              <text x="40" y="108">8</text>
-              <text x="40" y="148">7</text>
-              <text x="40" y="188">6</text>
-              <text x="40" y="228">5</text>
-              <text x="40" y="268">4</text>
-            </g>
-            <text x="13" y="144" transform="rotate(-90 13 144)" text-anchor="middle" font-size="10" font-weight="700" fill="#0b3954">Convenience Score ↑</text>
-
-            <!-- X Labels -->
-            <g font-size="9.5" fill="#475569" text-anchor="middle">
-              <text x="46" y="280">$3.5k</text>
-              <text x="118.3" y="280">$4.0k</text>
-              <text x="190.5" y="280">$4.5k</text>
-              <text x="262.8" y="280">$5.0k</text>
-              <text x="335.1" y="280">$5.5k</text>
-            </g>
-            <text x="205" y="302" text-anchor="middle" font-size="10" font-weight="700" fill="#0b3954">Total Flight Cost for 6 Travelers →</text>
-
-            <!-- Connector United (88.4, 112) to Delta FLL (266, 44) -->
-            <line x1="106" y1="105" x2="246" y2="51" stroke="#e76f51" stroke-width="1.8" stroke-dasharray="5,3" />
-            <rect x="132" y="65" width="90" height="20" rx="10" fill="#e76f51" />
-            <text x="177" y="78.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">+$1,230 gap</text>
-
-            <!-- 1. United FLL ($3,793, 7.8) => x=88.4, y=112 -->
-            <g class="flight-dot active" data-id="united-fll" tabindex="0">
-              <circle cx="88.4" cy="112" r="20" fill="#15803d" stroke="#ffffff" stroke-width="2.5" />
-              <text x="88.4" y="110" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">UA</text>
-              <text x="88.4" y="121" text-anchor="middle" font-size="8" font-weight="700" fill="#dcfce7">$3.79k</text>
-              <text x="88.4" y="143" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">United FLL</text>
-            </g>
-
-            <!-- 2. Delta FLL ($5,022, 9.5) => x=266, y=44 -->
-            <g class="flight-dot" data-id="delta-fll" tabindex="0">
-              <circle cx="266" cy="48" r="21" fill="#0b3954" stroke="#ffffff" stroke-width="2.5" />
-              <text x="266" y="46" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">DL</text>
-              <text x="266" y="57" text-anchor="middle" font-size="8" font-weight="700" fill="#bae6fd">$5.02k</text>
-              <text x="266" y="80" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0b3954">Delta FLL</text>
-            </g>
-
-            <!-- 3. Delta DJT ($5,442, 8.6) => x=326.7, y=88 -->
-            <g class="flight-dot" data-id="delta-djt" tabindex="0">
-              <circle cx="326.7" cy="92" r="17" fill="#087e8b" stroke="#ffffff" stroke-width="2.5" />
-              <text x="326.7" y="90" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">DJT</text>
-              <text x="326.7" y="100" text-anchor="middle" font-size="7.5" font-weight="700" fill="#cffafe">$5.44k</text>
-              <text x="326.7" y="120" text-anchor="middle" font-size="8.5" font-weight="700" fill="#087e8b">West Palm</text>
-            </g>
-
-            <!-- 4. Delta MIA Low ($4,458, 6.8) => x=184.5, y=152 -->
-            <g class="flight-dot" data-id="delta-mia" tabindex="0">
-              <circle cx="184.5" cy="152" r="17" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
-              <text x="184.5" y="150" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">DL*</text>
-              <text x="184.5" y="160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fef3c7">$4.46k</text>
-              <text x="184.5" y="180" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a6700">Delta MIA*</text>
-            </g>
-
-            <!-- 5. American MIA ($4,026, 5.5) => x=122, y=204 -->
-            <g class="flight-dot" data-id="aa-mia" tabindex="0">
-              <circle cx="122" cy="204" r="17" fill="#e76f51" stroke="#ffffff" stroke-width="2.5" />
-              <text x="122" y="202" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">AA</text>
-              <text x="122" y="212" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ffedd5">$4.03k</text>
-              <text x="122" y="232" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b84226">AA MIA (Late)</text>
-            </g>
-          </svg>
-        </div>
-
-        <!-- Inspector -->
-        <aside class="inspector" id="inspector">
-          <div class="inspector-top">
+        <!-- DAY 1 -->
+        <article class="day-card" data-day="1">
+          <div class="day-banner">
             <div>
-              <div class="inspector-kicker" id="ins-tag">★ Best Value Sweet Spot</div>
-              <h3 id="ins-title">United 1-Stop → FLL</h3>
-              <small id="ins-pp" style="color:var(--muted); font-size:0.76rem;">$632/pp • Economy Standard</small>
+              <h3>Day 1 • Sat, Mar 20 — Travel &amp; First Sunset</h3>
+              <small id="d1-sub">United 1-Stop → FLL • Est. Resort Arrival ~5:15 PM</small>
             </div>
+            <span class="day-vibe">Arrival Day</span>
+          </div>
+          <div class="day-body">
+            <ul class="slot-list">
+              <li class="slot">
+                <div class="slot-time" id="d1-t1">7:30 AM – 3:47 PM</div>
+                <div class="slot-content">
+                  <strong id="d1-flight-title">Fly MSP → FLL (1h 39m Houston Layover)</strong>
+                  <p id="d1-flight-desc">Grab lunch at IAH between flights; United's Skyway train connects terminals inside security every 2 minutes.</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time" id="d1-t2">4:00 – 5:15 PM</div>
+                <div class="slot-content">
+                  <strong>Minivan Pickup + Quick Publix Stop</strong>
+                  <p>Skip the FLL rental counter with a free loyalty lane, then swing by <strong>Publix at Harbor Shops</strong> (on 17th St, 5 min from Lago Mar) for breakfast items, snacks, fruit, and drinks for the suite.</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time" id="d1-t3">5:30 PM+</div>
+                <div class="slot-content">
+                  <strong>Check In, Easy Dinner &amp; Sand Walk</strong>
+                  <p>Drop bags in the 2-BR Oceanfront Suite, grab casual burgers/sandwiches at Lago Mar's <strong>Ocean Grill</strong> or <strong>Soda Shop</strong>, and let the kids run onto the 500-ft private beach before bed.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="day-tip">💡 <strong>Arrival Tip:</strong> Order Publix curbside pickup while boarding your flight so you're in and out in 5 minutes.</div>
+          </div>
+        </article>
+
+        <!-- DAY 2 -->
+        <article class="day-card hidden" data-day="2">
+          <div class="day-banner beach">
             <div>
-              <div class="inspector-price" id="ins-price">$3,793</div>
-              <div style="text-align:right;"><span class="score-pill" id="ins-score">7.8 / 10</span></div>
+              <h3>Day 2 • Sun, Mar 21 — Zero-Drive Resort Day</h3>
+              <small>Lago Mar Private Beach, Lagoon Pool &amp; Games</small>
             </div>
+            <span class="day-vibe">100% On-Site</span>
           </div>
+          <div class="day-body">
+            <ul class="slot-list">
+              <li class="slot">
+                <div class="slot-time">Morning</div>
+                <div class="slot-content">
+                  <strong>Slow Breakfast &amp; Private Beach Morning</strong>
+                  <p>Coffee on the oceanfront balcony (or buffet at <strong>Palm Garden Dining Room</strong>), then claim your spot on Lago Mar's uncrowded 500-ft Atlantic beach while waves and sun are gentlest.</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time">Midday</div>
+                <div class="slot-content">
+                  <strong>Lagoon Pool + Poolside Lunch</strong>
+                  <p>Switch to the family lagoon pool for swimming and floating. Grab casual lunch and ice cream cones from the on-site <strong>Soda Shop</strong> or <strong>Ocean Grill</strong>.</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time">Late Afternoon</div>
+                <div class="slot-content">
+                  <strong>Family Resort Olympics</strong>
+                  <p>Hit Lago Mar's on-site <strong>putting course (mini golf)</strong>, beach volleyball court, shuffleboard, table tennis, and playground—something fun for both the 6-year-old and the 17-year-old.</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time">Evening</div>
+                <div class="slot-content">
+                  <strong>Dinner at Acquario or Balcony Pizza Night</strong>
+                  <p>Dress up slightly for on-site dinner at <strong>Acquario</strong>, or keep it effortless with local pizza takeout on the suite balcony after a full sun day.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="day-tip">💡 <strong>Heads-Up:</strong> Lago Mar charges daily fees for beach loungers/umbrellas—bring or grab a couple of inexpensive beach mats/towels if you mostly rotate between the water and free pool chairs.</div>
+          </div>
+        </article>
 
-          <ul class="stat-list">
-            <li><span class="lbl">Sat 3/20 Outbound</span><strong id="ins-out">7:30a–3:47p (1h 39m IAH)</strong></li>
-            <li><span class="lbl">Est. Lago Mar Arrival</span><strong id="ins-arr">5:00 – 5:30 PM</strong></li>
-            <li><span class="lbl">Fri 3/26 Return</span><strong id="ins-ret">11:06a–5:17p (1 stop)</strong></li>
-            <li><span class="lbl">Airport → Resort</span><strong id="ins-drive">~15 min (FLL)</strong></li>
-          </ul>
-
-          <div class="meter-group">
+        <!-- DAY 3 -->
+        <article class="day-card hidden" data-day="3">
+          <div class="day-banner">
             <div>
-              <div class="meter-label"><span>Cost Efficiency</span><span id="m-cost-txt">95%</span></div>
-              <div class="meter-track"><div class="meter-fill" id="m-cost" style="width:95%; background:#15803d;"></div></div>
+              <h3>Day 3 • Mon, Mar 22 — Water Taxi &amp; Las Olas</h3>
+              <small>Fort Lauderdale's "Venice of America" by Boat</small>
             </div>
+            <span class="day-vibe">City + Water</span>
+          </div>
+          <div class="day-body">
+            <ul class="slot-list">
+              <li class="slot">
+                <div class="slot-time">Morning</div>
+                <div class="slot-content">
+                  <strong>Beach &amp; Pool Warm-Up</strong>
+                  <p>Enjoy a relaxed morning swim at Lago Mar before heading out around 11:00 AM (avoids rush hour and lets everyone take it easy).</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time">11:30 AM – 4:00 PM</div>
+                <div class="slot-content">
+                  <strong>Hop-On, Hop-Off Yellow Water Taxi</strong>
+                  <p>Drive 5–10 min to <strong>Stop F5 (Pier Sixty-Six)</strong> or <strong>Stop F6 (Marina Village &amp; Bahia Mar)</strong>. Cruise past megayachts on Millionaire's Row, hop off at <strong>Stop F2 (Las Olas Blvd)</strong> for lunch, shops, and gelato, and stop at <strong>15th Street Fisheries (F3)</strong> to feed the giant tarpon right off the dock.</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time">Evening</div>
+                <div class="slot-content">
+                  <strong>Twilight Pool Dip &amp; Casual Dinner</strong>
+                  <p>Head back to Lago Mar before dinner traffic, rinse off in the lagoon pool, and grab an easy dinner at <strong>Marina Village</strong> or back near 17th Street.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="day-tip">💡 <strong>Pro Tip:</strong> Buy Water Taxi passes online in advance for priority boarding and pull up their live <strong>Boat Tracker</strong> on your phone so you never wait long at a dock.</div>
+          </div>
+        </article>
+
+        <!-- DAY 4 -->
+        <article class="day-card hidden" data-day="4">
+          <div class="day-banner adventure">
             <div>
-              <div class="meter-label"><span>Travel Simplicity</span><span id="m-simple-txt">72%</span></div>
-              <div class="meter-track"><div class="meter-fill" id="m-simple" style="width:72%;"></div></div>
+              <h3>Day 4 • Tue, Mar 23 — Everglades &amp; Flamingos</h3>
+              <small>Half-Day Wildlife Adventure (~30–35 min West)</small>
             </div>
+            <span class="day-vibe">Wild Florida</span>
+          </div>
+          <div class="day-body">
+            <ul class="slot-list">
+              <li class="slot">
+                <div class="slot-time">8:45 AM</div>
+                <div class="slot-content">
+                  <strong>Everglades Holiday Park Airboat Ride</strong>
+                  <p>Head ~35 min west for a morning <strong>60-minute narrated airboat tour</strong> through the River of Grass (cooler temps + active wildlife), followed by the live gator presentation. Huge hit across all kid ages.</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time">12:00 – 2:30 PM</div>
+                <div class="slot-content">
+                  <strong>Flamingo Gardens (Davie)</strong>
+                  <p>Just 15 min back toward the coast: feed the flamingos, take the shaded narrated tram ride through tropical gardens, and see rescued Florida panthers, eagles, and otters.</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time">3:00 PM+</div>
+                <div class="slot-content">
+                  <strong>Back to Lago Mar for Pool Recovery</strong>
+                  <p>Return mid-afternoon for a well-earned swim, Soda Shop milkshakes, and an easy dinner close to the resort.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="day-tip">💡 <strong>Comfort Tip:</strong> Bring ear protection (airboats provide earplugs, too) and sunglasses—and plan this for whichever midweek morning looks slightly cooler or breezier at the beach.</div>
+          </div>
+        </article>
+
+        <!-- DAY 5 -->
+        <article class="day-card hidden" data-day="5">
+          <div class="day-banner beach">
             <div>
-              <div class="meter-label"><span>Beach Time Preserved</span><span id="m-beach-txt">75%</span></div>
-              <div class="meter-track"><div class="meter-fill" id="m-beach" style="width:75%;"></div></div>
+              <h3>Day 5 • Wed, Mar 24 — Birch State Park &amp; Chill</h3>
+              <small>Shaded Nature + Optional Calm-Water Paddle</small>
             </div>
+            <span class="day-vibe">Low-Stress</span>
           </div>
-
-          <div class="verdict-box" id="ins-verdict">
-            <strong>Takeaway:</strong> Best value. Saves $1,230 while still landing at Lago Mar by ~5:15 PM with a safe Houston layover, free carry-ons, and $0 change fees.
+          <div class="day-body">
+            <ul class="slot-list">
+              <li class="slot">
+                <div class="slot-time">9:30 AM – 12:30 PM</div>
+                <div class="slot-content">
+                  <strong>Hugh Taylor Birch State Park</strong>
+                  <p>A peaceful 10-minute drive north. Walk the shaded coastal hammock trails, spot gopher tortoises, and (only if the kids feel up to it) rent a super low-effort tandem kayak or paddleboard on the calm freshwater lagoon.</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time">Afternoon</div>
+                <div class="slot-content">
+                  <strong>Lago Mar Beach, Boogie Boards &amp; Pool</strong>
+                  <p>Spend the whole afternoon right at the resort—sandcastles, ocean waves, and reading by the pool with zero schedule pressure.</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time">Evening</div>
+                <div class="slot-content">
+                  <strong>Suite Game Night &amp; Watch Cruise Ships</strong>
+                  <p>Lago Mar sits right next to Port Everglades—walk to the south end of the beach around 4:30–5:30 PM to watch massive cruise ships sail out, then do takeout &amp; card games in the suite.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="day-tip">💡 <strong>Why This Day Works:</strong> Keeps midweek energy high by avoiding long drives and letting everyone recharge.</div>
           </div>
-        </aside>
-      </div>
-    </section>
+        </article>
 
-    <!-- SECTION 2: WHAT DOES +$1,230 BUY? -->
-    <section class="card" id="compare">
-      <div class="card-header">
-        <h2 class="card-title">2. What Does the Extra $1,230 Buy?</h2>
-        <p class="card-subtitle">United ($3,793) vs. Delta ($5,022) — the exact trade-offs side-by-side.</p>
-      </div>
-
-      <div class="gap-pill">⚖️ $1,230 Upgrade Gap ($205 per person)</div>
-
-      <div class="tradeoff-list">
-        <div class="tb-card">
-          <div class="tb-head">
-            <span>⏱️ Round-Trip Travel Time</span>
-            <small style="color:var(--ocean-deep);">Delta saves 6h 53m</small>
-          </div>
-          <div class="tb-pair">
+        <!-- DAY 6 -->
+        <article class="day-card hidden" data-day="6">
+          <div class="day-banner">
             <div>
-              <div class="tb-lbl"><span>United (1-stop each way)</span><strong>14h 28m</strong></div>
-              <div class="tb-track"><div class="fill-ua" style="width:92%;"></div></div>
+              <h3>Day 6 • Thu, Mar 25 — Favorite Repeat &amp; Farewell</h3>
+              <small>Unscheduled Beach Day + Waterfront Finale</small>
             </div>
+            <span class="day-vibe">Family Choice</span>
+          </div>
+          <div class="day-body">
+            <ul class="slot-list">
+              <li class="slot">
+                <div class="slot-time">Morning &amp; Afternoon</div>
+                <div class="slot-content">
+                  <strong>Kids' Choice Beach &amp; Pool Day</strong>
+                  <p>Keep Thursday wide open to repeat everyone's favorite—extra ocean time, lagoon pool cannonballs, a mini-golf tournament rematch, or a quick trip up to Lauderdale-By-The-Sea's charming beach pier &amp; ice cream shops.</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time">5:30 PM</div>
+                <div class="slot-content">
+                  <strong>Farewell Waterfront Dinner</strong>
+                  <p>Celebrate the last night on the water at <strong>15th Street Fisheries</strong> (downstairs dockside is lively and kid-friendly) or <strong>Coconuts</strong> on the Intracoastal. Reserve ahead for a table of 6!</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time">Evening</div>
+                <div class="slot-content">
+                  <strong>Final Sunset Walk &amp; Pre-Pack</strong>
+                  <p>One last walk on the beach at dusk, then pack suitcases tonight so Friday morning is calm.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- DAY 7 (DYNAMICALLY UPDATED BY FLIGHT CHOICE) -->
+        <article class="day-card hidden" data-day="7">
+          <div class="day-banner depart">
             <div>
-              <div class="tb-lbl"><span>Delta (Nonstop both ways)</span><strong>7h 35m</strong></div>
-              <div class="tb-track"><div class="fill-dl" style="width:48%;"></div></div>
+              <h3>Day 7 • Fri, Mar 26 — Heading Home</h3>
+              <small id="d7-sub">United 1-Stop → MSP • Home by ~7:00 PM</small>
             </div>
+            <span class="day-vibe" id="d7-vibe">Early Checkout</span>
           </div>
-        </div>
-
-        <div class="tb-card">
-          <div class="tb-head">
-            <span>🌴 Bonus Beach Time on Friday</span>
-            <small style="color:var(--ocean-deep);">Delta adds +7 hrs</small>
+          <div class="day-body">
+            <ul class="slot-list">
+              <li class="slot">
+                <div class="slot-time" id="d7-t1">7:30 – 8:30 AM</div>
+                <div class="slot-content">
+                  <strong id="d7-s1-title">Quick Breakfast &amp; Check Out</strong>
+                  <p id="d7-s1-desc">Finish up suite breakfast, load the minivan, and pull out of Lago Mar by 8:30 AM for the 15-minute ride to FLL.</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time" id="d7-t2">9:00 – 11:06 AM</div>
+                <div class="slot-content">
+                  <strong id="d7-s2-title">Return Minivan &amp; Board at FLL</strong>
+                  <p id="d7-s2-desc">Drop the van at the FLL Rental Car Center, clear security, and grab airport snacks before the 11:06 AM flight.</p>
+                </div>
+              </li>
+              <li class="slot">
+                <div class="slot-time" id="d7-t3">11:06 AM – 5:17 PM</div>
+                <div class="slot-content">
+                  <strong id="d7-s3-title">Fly FLL → MSP (1 Stop) → Home ~7:00 PM</strong>
+                  <p id="d7-s3-desc">Land at MSP in the late afternoon—plenty of time to drive back home and sleep in your own beds at a normal hour.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="day-tip" id="d7-tip">💡 <strong>Trade-Off Note:</strong> Toggle <strong>Delta ($5,022)</strong> at the top to see how the 6:15 PM nonstop turns Friday into a full bonus beach day!</div>
           </div>
-          <div class="tb-pair">
-            <div>
-              <div class="tb-lbl"><span>United (leave ~8:30 AM)</span><strong>~0 hrs</strong></div>
-              <div class="tb-track"><div class="fill-ua" style="width:8%;"></div></div>
-            </div>
-            <div>
-              <div class="tb-lbl"><span>Delta (leave ~3:45 PM)</span><strong>~7 hrs</strong></div>
-              <div class="tb-track"><div class="fill-dl" style="width:95%;"></div></div>
-            </div>
-          </div>
-        </div>
+        </article>
 
-        <div class="tb-card">
-          <div class="tb-head">
-            <span>🌅 Saturday Check-In Arrival</span>
-            <small style="color:var(--green);">United ~1.5h earlier</small>
-          </div>
-          <div class="tb-pair">
-            <div>
-              <div class="tb-lbl"><span>United (7:30 AM start)</span><strong>~5:15 PM</strong></div>
-              <div class="tb-track"><div class="fill-ua" style="width:88%;"></div></div>
-            </div>
-            <div>
-              <div class="tb-lbl"><span>Delta (12:35 PM start)</span><strong>~6:40 PM</strong></div>
-              <div class="tb-track"><div class="fill-dl" style="width:74%;"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tb-card">
-          <div class="tb-head">
-            <span>💵 What Else $1,230 Pays For</span>
-            <small style="color:var(--green);">Kept in budget</small>
-          </div>
-          <p style="font-size:0.83rem; color:var(--muted);">
-            United's savings cover your <strong>entire minivan rental (~$650)</strong> + <strong>3rd-party trip insurance (~$350–$450)</strong> + family dinners, while still giving you free carry-ons, seats together, and $0 change fees.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: DOOR-TO-DOOR TIMELINE -->
-    <section class="card" id="timeline">
-      <div class="card-header">
-        <h2 class="card-title">3. Door-to-Door Travel Day</h2>
-        <p class="card-subtitle">Includes flights, layovers, rental car pickup, and drive to Lago Mar.</p>
-      </div>
-
-      <div class="seg-tabs">
-        <button class="tl-tab active" data-day="sat">Sat 3/20 (To Resort)</button>
-        <button class="tl-tab" data-day="fri">Fri 3/26 (Home)</button>
-      </div>
-
-      <!-- Saturday -->
-      <div class="timeline-list" id="tl-sat">
-        <div class="tl-item">
-          <div class="tl-item-top"><strong>United → FLL ($3,793)</strong><span style="color:var(--green); font-weight:800;">Resort ~5:15 PM</span></div>
-          <div class="tl-axis">
-            <div class="tl-seg seg-fly" style="left:8%; width:16%;">MSP→IAH</div>
-            <div class="tl-seg seg-lay" style="left:24%; width:9%;">1h39</div>
-            <div class="tl-seg seg-fly" style="left:33%; width:16%;">IAH→FLL</div>
-            <div class="tl-seg seg-drv" style="left:49%; width:9%;">Car</div>
-          </div>
-          <div class="tl-axis-scale"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-item-top"><strong>Delta → FLL ($5,022)</strong><span style="color:var(--ocean-deep); font-weight:800;">Resort ~6:40 PM</span></div>
-          <div class="tl-axis">
-            <div class="tl-seg seg-fly" style="left:36%; width:20%;">Nonstop 3h35m</div>
-            <div class="tl-seg seg-drv" style="left:56%; width:9%;">Car</div>
-          </div>
-          <div class="tl-axis-scale"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-item-top"><strong>Delta → West Palm ($5,442)</strong><span style="color:var(--ocean-mid); font-weight:800;">Resort ~4:35 PM</span></div>
-          <div class="tl-axis">
-            <div class="tl-seg seg-fly" style="left:23%; width:20%;">Nonstop 3h36m</div>
-            <div class="tl-seg seg-drv" style="left:43%; width:11%;">Car+1h</div>
-          </div>
-          <div class="tl-axis-scale"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-item-top"><strong>Delta → MIA Low* ($4,458)</strong><span style="color:#9a6700; font-weight:800;">Resort ~7:15 PM</span></div>
-          <div class="tl-axis">
-            <div class="tl-seg seg-fly" style="left:36%; width:20%;">Nonstop 3h35m</div>
-            <div class="tl-seg seg-drv" style="left:56%; width:12%;">Car+50m</div>
-          </div>
-          <div class="tl-axis-scale"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-item-top"><strong>American → MIA ($4,026)</strong><span style="color:var(--coral); font-weight:800;">Resort ~9:10 PM</span></div>
-          <div class="tl-axis">
-            <div class="tl-seg seg-fly" style="left:46%; width:21%;">Nonstop 3h49m</div>
-            <div class="tl-seg seg-late" style="left:67%; width:13%;">Car+50m</div>
-          </div>
-          <div class="tl-axis-scale"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
-        </div>
-      </div>
-
-      <!-- Friday -->
-      <div class="timeline-list" id="tl-fri" style="display:none;">
-        <div class="tl-item">
-          <div class="tl-item-top"><strong>United → FLL ($3,793)</strong><span style="color:var(--green); font-weight:800;">Home ~7:00 PM</span></div>
-          <div class="tl-axis">
-            <div class="tl-seg seg-drv" style="left:3%; width:13%;">FLL</div>
-            <div class="tl-seg seg-fly" style="left:16%; width:35%;">1-Stop → MSP (5:17p)</div>
-            <div class="tl-seg seg-drv" style="left:51%; width:9%;">Home</div>
-          </div>
-          <div class="tl-axis-scale"><span>8 AM</span><span>2 PM</span><span>8 PM</span><span>2 AM</span></div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-item-top"><strong>Delta → FLL ($5,022)</strong><span style="color:var(--ocean-deep); font-weight:800;">Home ~11:00 PM</span></div>
-          <div class="tl-axis">
-            <div class="tl-seg seg-drv" style="left:43%; width:14%;">Beach→FLL</div>
-            <div class="tl-seg seg-fly" style="left:57%; width:22%;">Nonstop (9:15p)</div>
-            <div class="tl-seg seg-drv" style="left:79%; width:9%;">Home</div>
-          </div>
-          <div class="tl-axis-scale"><span>8 AM</span><span>2 PM</span><span>8 PM</span><span>2 AM</span></div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-item-top"><strong>Delta → West Palm ($5,442)</strong><span style="color:var(--ocean-mid); font-weight:800;">Home ~8:30 PM</span></div>
-          <div class="tl-axis">
-            <div class="tl-seg seg-drv" style="left:25%; width:19%;">1h+DJT</div>
-            <div class="tl-seg seg-fly" style="left:44%; width:22%;">Nonstop (6:52p)</div>
-            <div class="tl-seg seg-drv" style="left:66%; width:9%;">Home</div>
-          </div>
-          <div class="tl-axis-scale"><span>8 AM</span><span>2 PM</span><span>8 PM</span><span>2 AM</span></div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-item-top"><strong>Delta → MIA Low* ($4,458)</strong><span style="color:#9a6700; font-weight:800;">Home ~5:15 PM</span></div>
-          <div class="tl-axis">
-            <div class="tl-seg seg-drv" style="left:0%; width:14%;">Exit</div>
-            <div class="tl-seg seg-fly" style="left:14%; width:33%;">1-Stop → MSP (3:31p)</div>
-            <div class="tl-seg seg-drv" style="left:47%; width:9%;">Home</div>
-          </div>
-          <div class="tl-axis-scale"><span>8 AM</span><span>2 PM</span><span>8 PM</span><span>2 AM</span></div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-item-top"><strong>American → MIA ($4,026)</strong><span style="color:var(--coral); font-weight:800;">Home ~2:00 AM</span></div>
-          <div class="tl-axis">
-            <div class="tl-seg seg-drv" style="left:58%; width:16%;">I-95+MIA</div>
-            <div class="tl-seg seg-late" style="left:74%; width:24%;">Lands 12:30 AM</div>
-          </div>
-          <div class="tl-axis-scale"><span>8 AM</span><span>2 PM</span><span>8 PM</span><span>2 AM</span></div>
-        </div>
-      </div>
-
-      <div class="tl-legend">
-        <span><i class="swatch" style="background:#0b4f6c;"></i> Flight</span>
-        <span><i class="swatch" style="background:#eab308;"></i> Layover</span>
-        <span><i class="swatch" style="background:#15803d;"></i> Car/Drive</span>
-        <span><i class="swatch" style="background:#e76f51;"></i> Late Night</span>
       </div>
     </section>
 
-    <!-- SECTION 4: PRIORITY SLIDER & BUDGET -->
-    <section class="card" id="budget">
+    <!-- LAGO MAR ON-SITE QUICK GUIDE -->
+    <section class="card" id="resort">
       <div class="card-header">
-        <h2 class="card-title">4. Priority Slider &amp; Trip Budget</h2>
-        <p class="card-subtitle">Drag with your thumb to see how flight choice impacts the full trip.</p>
-      </div>
-
-      <div class="slider-panel">
-        <div class="slider-rec" id="sliderRec" style="color:var(--green);">Pick: United 1-Stop → FLL (Best Value)</div>
-        <div class="slider-ends">
-          <span>💰 Save $1,230</span>
-          <span>✈️ Nonstop + Beach Day</span>
+        <div>
+          <h2 class="card-title">🏖️ Right at Lago Mar (No Car Needed)</h2>
+          <p class="card-subtitle">1700 S. Ocean Lane • 10 secluded acres on a 500-ft private beach.</p>
         </div>
-        <input type="range" id="prioritySlider" min="0" max="100" value="35" aria-label="Budget vs comfort priority slider" />
+      </div>
+      <div class="amenity-grid">
+        <div class="amenity"><strong>🌊 2 Outdoor Pools</strong><span>Huge family lagoon pool + quieter adult pool.</span></div>
+        <div class="amenity"><strong>⛳ Mini Golf &amp; Games</strong><span>Putting course, beach volleyball, shuffleboard, ping-pong &amp; playground.</span></div>
+        <div class="amenity"><strong>🍦 The Soda Shop</strong><span>Coffee, pastries, sandwiches, and hand-dipped ice cream right on property.</span></div>
+        <div class="amenity"><strong>🍔 Ocean Grill</strong><span>Poolside &amp; beachfront casual lunches and drinks.</span></div>
+        <div class="amenity"><strong>🍽️ Acquario &amp; Palm</strong><span>Breakfast buffet at Palm Garden; sit-down dinner at Acquario.</span></div>
+        <div class="amenity"><strong>🚢 Ship Watching</strong><span>Walk to the south beach jetty around 5 PM to see cruise ships depart Port Everglades.</span></div>
+      </div>
+    </section>
 
-        <div class="budget-grid">
-          <div class="b-tile">
-            <div class="b-lbl">Flights (6)</div>
-            <div class="b-val" id="b-flights">$3,793</div>
-          </div>
-          <div class="b-tile">
-            <div class="b-lbl">Lago Mar (Booked)</div>
-            <div class="b-val">~$6,600</div>
-          </div>
-          <div class="b-tile">
-            <div class="b-lbl">Van + Insurance</div>
-            <div class="b-val">~$1,050</div>
-          </div>
-          <div class="b-tile total">
-            <div class="b-lbl">All-In Trip Core</div>
-            <div class="b-val" id="b-total">$11,443</div>
-          </div>
+    <!-- RAINY / COOL-WEATHER BACKUPS -->
+    <section class="card" id="backups">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">🌦️ Cool-Water or Rainy-Day Swaps</h2>
+          <p class="card-subtitle">Drop any of these into a beach block if a March front rolls through.</p>
+        </div>
+        <span class="badge badge-gold">All-Ages Tested</span>
+      </div>
+      <div class="backup-grid">
+        <div class="backup-card">
+          <div class="backup-card-top"><strong>🔬 Museum of Discovery &amp; Science</strong><span class="badge badge-blue">15 min</span></div>
+          <p>Downtown Fort Lauderdale. Two floors of hands-on exhibits, live otters, flight simulators, and a giant-screen IMAX theater. Great for ages 6 through 17.</p>
+        </div>
+        <div class="backup-card">
+          <div class="backup-card-top"><strong>🦋 Butterfly World</strong><span class="badge badge-green">30 min</span></div>
+          <p>Tradewinds Park (Coconut Creek). Walk-through tropical aviaries with thousands of butterflies and lorikeets—mostly sheltered and awesome on breezy/cool mornings.</p>
+        </div>
+        <div class="backup-card">
+          <div class="backup-card-top"><strong>🏎️ Xtreme Action Park</strong><span class="badge badge-coral">20 min</span></div>
+          <p>Massive indoor entertainment center with go-karts, arcade, bowling, ropes course, and roller skating. Instant rain-day hero for teens and tweens.</p>
+        </div>
+        <div class="backup-card">
+          <div class="backup-card-top"><strong>🏊 Resort Heated Pool + Spa</strong><span class="badge badge-gold">On-Site</span></div>
+          <p>If the Atlantic is choppy or cool, stick to Lago Mar's warm lagoon pool, mini golf, table tennis, and Soda Shop treats without ever getting in the car.</p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: ALL OPTIONS (Mobile Cards on iPhone, Table on Desktop) -->
-    <section class="card">
+    <!-- ACTION CHECKLIST -->
+    <section class="card" id="list">
       <div class="card-header">
-        <h2 class="card-title">5. All 5 Contenders (SW &amp; Frontier Cut)</h2>
-        <p class="card-subtitle">6 travelers round-trip from MSP • Mar 20–26, 2027.</p>
-      </div>
-
-      <!-- Mobile Stacked Cards -->
-      <div class="mobile-cards">
-        <div class="f-card best">
-          <div class="f-card-top">
-            <div><span class="badge badge-green">Best Value</span><div style="font-weight:800; color:var(--ocean-deep); margin-top:4px;">United → FLL (1-Stop)</div></div>
-            <div class="f-card-price">$3,793<div style="font-size:0.72rem; color:var(--muted); font-weight:600;">$632/pp • 7.8/10</div></div>
-          </div>
-          <div class="f-card-grid">
-            <div><span>Sat Outbound</span>7:30a–3:47p (1h39 IAH)</div>
-            <div><span>Resort Arrival</span><strong>~5:15 PM</strong></div>
-            <div><span>Fri Return</span>11:06a–5:17p (1 stop)</div>
-            <div><span>Fare Class</span>Economy Standard</div>
-          </div>
-        </div>
-
-        <div class="f-card">
-          <div class="f-card-top">
-            <div><span class="badge badge-blue">Best Comfort</span><div style="font-weight:800; color:var(--ocean-deep); margin-top:4px;">Delta → FLL (Nonstop)</div></div>
-            <div class="f-card-price">$5,022<div style="font-size:0.72rem; color:var(--muted); font-weight:600;">$837/pp • 9.5/10</div></div>
-          </div>
-          <div class="f-card-grid">
-            <div><span>Sat Outbound</span>12:35p–5:10p (Nonstop)</div>
-            <div><span>Resort Arrival</span><strong>~6:40 PM</strong></div>
-            <div><span>Fri Return</span>6:15p–9:15p (Nonstop)</div>
-            <div><span>Fare Class</span>Main Classic</div>
-          </div>
-        </div>
-
-        <div class="f-card">
-          <div class="f-card-top">
-            <div><span class="badge badge-gold">Low Option*</span><div style="font-weight:800; color:var(--ocean-deep); margin-top:4px;">Delta → MIA (Mixed)</div></div>
-            <div class="f-card-price">$4,458<div style="font-size:0.72rem; color:var(--muted); font-weight:600;">$743/pp* • 6.8/10</div></div>
-          </div>
-          <div class="f-card-grid">
-            <div><span>Sat Outbound</span>12:35p–5:10p (Nonstop)</div>
-            <div><span>Resort Arrival</span>~7:15 PM</div>
-            <div><span>Fri Return</span>10:35a–3:31p (1 stop)</div>
-            <div><span>Watch-Out</span>Likely Basic Economy</div>
-          </div>
-        </div>
-
-        <div class="f-card">
-          <div class="f-card-top">
-            <div><span class="badge badge-blue">Calm Airport</span><div style="font-weight:800; color:var(--ocean-deep); margin-top:4px;">Delta → West Palm (DJT)</div></div>
-            <div class="f-card-price">$5,442<div style="font-size:0.72rem; color:var(--muted); font-weight:600;">$907/pp • 8.6/10</div></div>
-          </div>
-          <div class="f-card-grid">
-            <div><span>Sat Outbound</span>10:10a–2:46p (Nonstop)</div>
-            <div><span>Resort Arrival</span>~4:35 PM (+1h drive)</div>
-            <div><span>Fri Return</span>3:51p–6:52p (Nonstop)</div>
-            <div><span>Watch-Out</span>+$420 over FLL</div>
-          </div>
-        </div>
-
-        <div class="f-card">
-          <div class="f-card-top">
-            <div><span class="badge badge-coral">Late Hours</span><div style="font-weight:800; color:var(--ocean-deep); margin-top:4px;">American → MIA (Nonstop)</div></div>
-            <div class="f-card-price">$4,026<div style="font-size:0.72rem; color:var(--muted); font-weight:600;">$671/pp • 5.5/10</div></div>
-          </div>
-          <div class="f-card-grid">
-            <div><span>Sat Outbound</span>2:15p–7:04p (Nonstop)</div>
-            <div><span>Resort Arrival</span>~9:10 PM</div>
-            <div><span>Fri Return</span>9:25p–12:30a+1</div>
-            <div><span>Watch-Out</span>Home ~2 AM Fri</div>
-          </div>
+        <div>
+          <h2 class="card-title">✅ Trip Readiness Checklist</h2>
+          <p class="card-subtitle">Tap to check off — saves automatically on your phone.</p>
         </div>
       </div>
-
-      <!-- Desktop Table -->
-      <div class="desktop-table">
-        <table>
-          <thead>
-            <tr>
-              <th>Option</th><th>Total (6)</th><th>Sat Outbound</th><th>Resort Arrival</th><th>Fri Return</th><th>Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="best-row">
-              <td><strong>United → FLL</strong> <span class="badge badge-green">Best Value</span></td>
-              <td><strong>$3,793</strong> ($632)</td><td>7:30a–3:47p (1h39 IAH)</td><td><strong>~5:15 PM</strong></td><td>11:06a–5:17p (1 stop)</td><td><strong>7.8</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Delta → FLL</strong> <span class="badge badge-blue">Best Comfort</span></td>
-              <td><strong>$5,022</strong> ($837)</td><td>12:35p–5:10p (Nonstop)</td><td><strong>~6:40 PM</strong></td><td>6:15p–9:15p (Nonstop)</td><td><strong>9.5</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Delta → MIA*</strong> <span class="badge badge-gold">Low Opt</span></td>
-              <td><strong>$4,458</strong> ($743*)</td><td>12:35p–5:10p (Nonstop)</td><td>~7:15 PM</td><td>10:35a–3:31p (1 stop)</td><td>6.8</td>
-            </tr>
-            <tr>
-              <td><strong>Delta → West Palm</strong></td>
-              <td><strong>$5,442</strong> ($907)</td><td>10:10a–2:46p (Nonstop)</td><td>~4:35 PM</td><td>3:51p–6:52p (Nonstop)</td><td>8.6</td>
-            </tr>
-            <tr>
-              <td><strong>American → MIA</strong></td>
-              <td><strong>$4,026</strong> ($671)</td><td>2:15p–7:04p (Nonstop)</td><td>~9:10 PM</td><td>9:25p–12:30a+1</td><td>5.5</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="font-size:0.74rem; color:var(--muted); margin-top:10px;">
-        *Delta's $743/pp MIA option from third-party apps is likely Basic Economy (no free seat selection; $99 cancel fee).
-      </p>
-    </section>
-
-    <!-- SECTION 6: HEATHER'S PICK + CHECKLIST -->
-    <section class="card" id="checklist-sec">
-      <div class="card-header">
-        <h2 class="card-title">💬 Quick Vote &amp; Next Steps</h2>
-        <p class="card-subtitle">Tap your preference below — saved right on your phone.</p>
-      </div>
-
-      <div class="vote-grid" id="voteGrid">
-        <button class="vote-btn" data-vote="united">💚 United FLL<br/>Save $1,230</button>
-        <button class="vote-btn" data-vote="delta">💙 Delta FLL<br/>Nonstop + Fri</button>
-        <button class="vote-btn" data-vote="wait">⏳ Wait for Jan<br/>Watch Alerts</button>
-      </div>
-
-      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
-
       <ul class="check-list" id="checklist">
-        <li class="check-item"><input type="checkbox" id="c1" checked /><span><strong>Lago Mar Booked:</strong> Standard room &amp; 2-BR Oceanfront Suite secured on Discover.</span></li>
-        <li class="check-item"><input type="checkbox" id="c2" /><span><strong>Pick Flight Track:</strong> Book direct on United.com or Delta.com (skip Basic Economy &amp; airline checkout insurance).</span></li>
-        <li class="check-item"><input type="checkbox" id="c3" /><span><strong>Target Feb 18:</strong> Keep Google Flights alerts on; $0-fee repricing protects against January drops.</span></li>
-        <li class="check-item"><input type="checkbox" id="c4" /><span><strong>3rd-Party Insurance:</strong> Quote Squaremouth / Travel Insured / Allianz (Discover has no trip protection).</span></li>
-        <li class="check-item"><input type="checkbox" id="c5" /><span><strong>Reserve Minivan:</strong> Refundable FLL minivan + free loyalty lane (Alamo/National/Hertz).</span></li>
+        <li class="check-item"><input type="checkbox" id="i1" checked /><span><strong>Lago Mar Booked:</strong> Oceanfront suite secured on Discover.</span></li>
+        <li class="check-item"><input type="checkbox" id="i2" /><span><strong>Book Flights Direct (Before Feb 18):</strong> United Economy Standard ($3,793) or Delta Main Classic ($5,022) on Amazon Prime Chase Visa.</span></li>
+        <li class="check-item"><input type="checkbox" id="i3" /><span><strong>3rd-Party Travel Insurance:</strong> Quote Squaremouth / Travel Insured / Allianz (Discover has no trip protection).</span></li>
+        <li class="check-item"><input type="checkbox" id="i4" /><span><strong>Reserve Refundable Minivan at FLL:</strong> Join free loyalty lane (Alamo/National/Hertz) to bypass Spring Break lines.</span></li>
+        <li class="check-item"><input type="checkbox" id="i5" /><span><strong>Book Key Dinners &amp; Water Taxi:</strong> Reserve Thursday farewell dinner for 6 + grab Water Taxi passes online.</span></li>
       </ul>
     </section>
 
   </main>
 
   <footer>
-    Spring Break 2027 • Lago Mar Beach Resort (v4 iPhone Edition)
+    Spring Break 2027 • Lago Mar Planning Hub • <a href="https://scsuitguy.github.io/spring-break-2027/flight-decision.html" style="color:var(--ocean-mid); font-weight:600; text-decoration:none;">Flight Decision Guide →</a>
   </footer>
 
   <!-- STICKY iPHONE BOTTOM NAV -->
   <nav class="bottom-nav" aria-label="Quick sections">
-    <a class="nav-link active" href="#top"><span class="ico">🏖️</span><span>Top</span></a>
-    <a class="nav-link" href="#map"><span class="ico">📍</span><span>Map</span></a>
-    <a class="nav-link" href="#compare"><span class="ico">⚖️</span><span>$1,230</span></a>
-    <a class="nav-link" href="#timeline"><span class="ico">🕒</span><span>Times</span></a>
-    <a class="nav-link" href="#budget"><span class="ico">💰</span><span>Budget</span></a>
+    <a class="nav-link active" href="#days"><span class="ico">🗓️</span><span>Days</span></a>
+    <a class="nav-link flight-tab" href="https://scsuitguy.github.io/spring-break-2027/flight-decision.html"><span class="ico">✈️</span><span>Flights</span></a>
+    <a class="nav-link" href="#resort"><span class="ico">🏖️</span><span>Resort</span></a>
+    <a class="nav-link" href="#backups"><span class="ico">🌦️</span><span>Backups</span></a>
+    <a class="nav-link" href="#list"><span class="ico">✅</span><span>List</span></a>
   </nav>
 
   <script>
-    const flights = {
-      "united-fll": {
-        tag: "★ Best Value Sweet Spot",
-        title: "United 1-Stop → FLL",
-        price: "$3,793",
-        pp: "$632/pp • Economy Standard",
-        score: "7.8 / 10",
-        out: "7:30a–3:47p (1h 39m IAH)",
-        arr: "5:00 – 5:30 PM",
-        ret: "11:06a–5:17p (1 stop)",
-        drive: "~15 min (FLL)",
-        costPct: 95, simplePct: 72, beachPct: 75,
-        verdict: "<strong>Takeaway:</strong> Best value. Saves $1,230 while still landing at Lago Mar by ~5:15 PM with a safe Houston layover, free carry-ons, and $0 change fees."
+    // 1. Flight Mode Switcher (Updates Day 1, Day 7, and Flight Summary)
+    const flightModes = {
+      united: {
+        impArr: "~5:15 PM (7:30a–3:47p via IAH, 1h 39m)",
+        impDep: "~8:30 AM (11:06a–5:17p • Home ~7 PM)",
+        impFare: "United Economy Standard ($0 change fee)",
+        d1Sub: "United 1-Stop → FLL • Est. Resort Arrival ~5:15 PM",
+        d1T1: "7:30 AM – 3:47 PM",
+        d1FTitle: "Fly MSP → FLL (1h 39m Houston Layover)",
+        d1FDesc: "Grab lunch at IAH between flights; United's Skyway train connects terminals inside security every 2 minutes.",
+        d1T2: "4:00 – 5:15 PM",
+        d1T3: "5:30 PM+",
+        d7Sub: "United 1-Stop → MSP • Home by ~7:00 PM",
+        d7Vibe: "Early Checkout",
+        d7T1: "7:30 – 8:30 AM",
+        d7S1Title: "Quick Breakfast & Check Out",
+        d7S1Desc: "Finish up suite breakfast, load the minivan, and pull out of Lago Mar by 8:30 AM for the 15-minute ride to FLL.",
+        d7T2: "9:00 – 11:06 AM",
+        d7S2Title: "Return Minivan & Board at FLL",
+        d7S2Desc: "Drop the van at the FLL Rental Car Center, clear security, and grab airport snacks before the 11:06 AM flight.",
+        d7T3: "11:06 AM – 5:17 PM",
+        d7S3Title: "Fly FLL → MSP (1 Stop) → Home ~7:00 PM",
+        d7S3Desc: "Land at MSP in the late afternoon—plenty of time to drive back home and sleep in your own beds at a normal hour.",
+        d7Tip: "💡 <strong>Trade-Off Note:</strong> Toggle <strong>Delta ($5,022)</strong> at the top to see how the 6:15 PM nonstop turns Friday into a full bonus beach day!"
       },
-      "delta-fll": {
-        tag: "★ Best Overall Comfort",
-        title: "Delta Nonstop → FLL",
-        price: "$5,022",
-        pp: "$837/pp • Main Classic",
-        score: "9.5 / 10",
-        out: "12:35p–5:10p (Nonstop)",
-        arr: "6:25 – 6:55 PM",
-        ret: "6:15p–9:15p (Nonstop)",
-        drive: "~15 min (FLL)",
-        costPct: 52, simplePct: 98, beachPct: 96,
-        verdict: "<strong>Takeaway:</strong> Zero-compromise comfort. No early wake-up, no stops, 15 min from Lago Mar, and a full bonus Friday at the beach for +$1,230."
-      },
-      "delta-mia": {
-        tag: "Delta Low Option (Watch Basic)",
-        title: "Delta → Miami (MIA)",
-        price: "$4,458",
-        pp: "$743/pp • Likely Basic*",
-        score: "6.8 / 10",
-        out: "12:35p–5:10p (Nonstop)",
-        arr: "6:55 – 7:35 PM",
-        ret: "10:35a–3:31p (1 stop)",
-        drive: "~45–55 min (MIA)",
-        costPct: 72, simplePct: 65, beachPct: 60,
-        verdict: "<strong>Takeaway:</strong> Looks cheaper than Delta FLL, but adds a 1-stop early Friday return and likely Basic Economy limits. United saves $665+ with better terms."
-      },
-      "delta-djt": {
-        tag: "Best Flight Hours, Extra Drive",
-        title: "Delta → West Palm (DJT)",
-        price: "$5,442",
-        pp: "$907/pp • Main Classic",
-        score: "8.6 / 10",
-        out: "10:10a–2:46p (Nonstop)",
-        arr: "4:20 – 4:55 PM",
-        ret: "3:51p–6:52p (Nonstop)",
-        drive: "~55–75 min (I-95)",
-        costPct: 35, simplePct: 84, beachPct: 88,
-        verdict: "<strong>Takeaway:</strong> Dream flight hours and calm airport, but costs $420 more than Delta FLL, adds an hour on I-95 each way, and has only 1 daily flight."
-      },
-      "aa-mia": {
-        tag: "Nonstop Budget (Late Hours)",
-        title: "American → Miami (MIA)",
-        price: "$4,026",
-        pp: "$671/pp • Main Cabin",
-        score: "5.5 / 10",
-        out: "2:15p–7:04p (Nonstop)",
-        arr: "8:50 – 9:30 PM",
-        ret: "9:25p–12:30a+1 (Nonstop)",
-        drive: "~45–55 min (MIA)",
-        costPct: 86, simplePct: 62, beachPct: 45,
-        verdict: "<strong>Takeaway:</strong> Saves ~$1,000 for nonstop flights, but late Saturday arrival (~9 PM) and landing after midnight Friday make it rough with four kids."
+      delta: {
+        impArr: "~6:40 PM (12:35p–5:10p Nonstop)",
+        impDep: "~3:45 PM (6:15p–9:15p • Home ~11 PM)",
+        impFare: "Delta Main Classic ($0 change fee)",
+        d1Sub: "Delta Nonstop → FLL • Est. Resort Arrival ~6:40 PM",
+        d1T1: "12:35 PM – 5:10 PM",
+        d1FTitle: "Fly MSP → FLL Nonstop (3h 35m)",
+        d1FDesc: "No brutal early wake-up and zero layovers—land fresh at Fort Lauderdale-Hollywood International.",
+        d1T2: "5:25 – 6:40 PM",
+        d1T3: "6:50 PM+",
+        d7Sub: "Delta Nonstop → MSP • Bonus Beach Day!",
+        d7Vibe: "+7h Bonus Beach",
+        d7T1: "8:30 – 11:00 AM",
+        d7S1Title: "Relaxed Breakfast & Store Bags",
+        d7S1Desc: "Enjoy a slow final morning, check out of the suite by 11:00 AM, and stash suitcases with the bell desk (or in the minivan).",
+        d7T2: "11:00 AM – 3:30 PM",
+        d7S2Title: "Bonus Pool & Beach Day at Lago Mar",
+        d7S2Desc: "Squeeze in 4+ extra hours of sunshine, poolside lunch at Ocean Grill, and rinse off at the resort showers before leaving at 3:45 PM.",
+        d7T3: "6:15 PM – 9:15 PM",
+        d7S3Title: "Fly FLL → MSP Nonstop → Home ~11:00 PM",
+        d7S3Desc: "Direct 4-hour flight back to Minneapolis; later bedtime Friday night, but you get a full extra day of vacation.",
+        d7Tip: "💡 <strong>Trade-Off Note:</strong> Toggle <strong>United ($3,793)</strong> at the top to see how saving $1,230 shifts Day 1 earlier and gets you home by 7:00 PM Friday."
       }
     };
 
-    function selectFlight(id) {
-      const f = flights[id];
-      if (!f) return;
-      document.getElementById("ins-tag").textContent = f.tag;
-      document.getElementById("ins-title").textContent = f.title;
-      document.getElementById("ins-price").textContent = f.price;
-      document.getElementById("ins-pp").textContent = f.pp;
-      document.getElementById("ins-score").textContent = f.score;
-      document.getElementById("ins-out").textContent = f.out;
-      document.getElementById("ins-arr").textContent = f.arr;
-      document.getElementById("ins-ret").textContent = f.ret;
-      document.getElementById("ins-drive").textContent = f.drive;
+    function setFlightMode(mode) {
+      const m = flightModes[mode];
+      if (!m) return;
+      document.getElementById("btn-united").className = "ft-btn" + (mode === "united" ? " active-united" : "");
+      document.getElementById("btn-delta").className = "ft-btn" + (mode === "delta" ? " active-delta" : "");
 
-      document.getElementById("m-cost").style.width = f.costPct + "%";
-      document.getElementById("m-cost-txt").textContent = f.costPct + "%";
-      document.getElementById("m-simple").style.width = f.simplePct + "%";
-      document.getElementById("m-simple-txt").textContent = f.simplePct + "%";
-      document.getElementById("m-beach").style.width = f.beachPct + "%";
-      document.getElementById("m-beach-txt").textContent = f.beachPct + "%";
-      document.getElementById("ins-verdict").innerHTML = f.verdict;
+      document.getElementById("imp-arr").textContent = m.impArr;
+      document.getElementById("imp-dep").textContent = m.impDep;
+      document.getElementById("imp-fare").textContent = m.impFare;
 
-      document.querySelectorAll(".flight-dot").forEach(el => el.classList.toggle("active", el.dataset.id === id));
-      document.querySelectorAll(".opt-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.id === id));
+      document.getElementById("d1-sub").textContent = m.d1Sub;
+      document.getElementById("d1-t1").textContent = m.d1T1;
+      document.getElementById("d1-flight-title").textContent = m.d1FTitle;
+      document.getElementById("d1-flight-desc").textContent = m.d1FDesc;
+      document.getElementById("d1-t2").textContent = m.d1T2;
+      document.getElementById("d1-t3").textContent = m.d1T3;
+
+      document.getElementById("d7-sub").textContent = m.d7Sub;
+      document.getElementById("d7-vibe").textContent = m.d7Vibe;
+      document.getElementById("d7-t1").textContent = m.d7T1;
+      document.getElementById("d7-s1-title").textContent = m.d7S1Title;
+      document.getElementById("d7-s1-desc").textContent = m.d7S1Desc;
+      document.getElementById("d7-t2").textContent = m.d7T2;
+      document.getElementById("d7-s2-title").textContent = m.d7S2Title;
+      document.getElementById("d7-s2-desc").textContent = m.d7S2Desc;
+      document.getElementById("d7-t3").textContent = m.d7T3;
+      document.getElementById("d7-s3-title").textContent = m.d7S3Title;
+      document.getElementById("d7-s3-desc").textContent = m.d7S3Desc;
+      document.getElementById("d7-tip").innerHTML = m.d7Tip;
+
+      localStorage.setItem("lagomar_idx_flight", mode);
     }
 
-    document.querySelectorAll(".flight-dot, .opt-btn").forEach(el => {
-      el.addEventListener("click", () => selectFlight(el.dataset.id));
-    });
+    document.getElementById("btn-united").addEventListener("click", () => setFlightMode("united"));
+    document.getElementById("btn-delta").addEventListener("click", () => setFlightMode("delta"));
+    setFlightMode(localStorage.getItem("lagomar_idx_flight") || "united");
 
-    // Timeline Tabs
-    document.querySelectorAll(".tl-tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".tl-tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        const day = tab.dataset.day;
-        document.getElementById("tl-sat").style.display = day === "sat" ? "grid" : "none";
-        document.getElementById("tl-fri").style.display = day === "fri" ? "grid" : "none";
+    // 2. Day Selector + Show All Toggle
+    let showAll = false;
+    let activeDay = "1";
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+
+    function renderDays() {
+      document.querySelectorAll(".day-card").forEach(card => {
+        const shouldShow = showAll || card.dataset.day === activeDay;
+        card.classList.toggle("hidden", !shouldShow);
+      });
+      document.querySelectorAll(".day-pill").forEach(pill => {
+        pill.classList.toggle("active", !showAll && pill.dataset.day === activeDay);
+      });
+      toggleAllBtn.classList.toggle("active", showAll);
+      toggleAllBtn.textContent = showAll ? "Single-Day View" : "Show All 7 Days";
+    }
+
+    document.querySelectorAll(".day-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        showAll = false;
+        activeDay = pill.dataset.day;
+        renderDays();
       });
     });
 
-    // Priority Slider
-    const slider = document.getElementById("prioritySlider");
-    const recEl = document.getElementById("sliderRec");
-    const bFlights = document.getElementById("b-flights");
-    const bTotal = document.getElementById("b-total");
-    const baseOther = 6600 + 1050;
-
-    function updateSlider() {
-      const v = Number(slider.value);
-      let flightCost = 3793;
-      let label = "Pick: United 1-Stop → FLL (Best Value)";
-      let color = "#15803d";
-
-      if (v >= 60) {
-        flightCost = 5022;
-        label = "Pick: Delta Nonstop → FLL (Best Comfort)";
-        color = "#0b3954";
-      } else if (v >= 45) {
-        flightCost = 3793;
-        label = "Toss-Up: Watch Alerts for a January Dip";
-        color = "#9a6700";
-      }
-      recEl.textContent = label;
-      recEl.style.color = color;
-      bFlights.textContent = "$" + flightCost.toLocaleString();
-      bTotal.textContent = "$" + (flightCost + baseOther).toLocaleString();
-    }
-    slider.addEventListener("input", updateSlider);
-    updateSlider();
-
-    // Quick Vote persistence
-    const savedVote = localStorage.getItem("lagomar_v4_vote");
-    document.querySelectorAll(".vote-btn").forEach(btn => {
-      if (btn.dataset.vote === savedVote) btn.classList.add("picked");
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".vote-btn").forEach(b => b.classList.remove("picked"));
-        btn.classList.add("picked");
-        localStorage.setItem("lagomar_v4_vote", btn.dataset.vote);
-      });
+    toggleAllBtn.addEventListener("click", () => {
+      showAll = !showAll;
+      renderDays();
     });
+    renderDays();
 
-    // Checklist persistence
+    // 3. Checklist persistence
     document.querySelectorAll("#checklist input[type='checkbox']").forEach(cb => {
-      const saved = localStorage.getItem("lagomar_v4_" + cb.id);
+      const saved = localStorage.getItem("lagomar_idx_" + cb.id);
       if (saved !== null) cb.checked = saved === "true";
       const sync = () => {
         cb.closest(".check-item").classList.toggle("done", cb.checked);
-        localStorage.setItem("lagomar_v4_" + cb.id, cb.checked);
+        localStorage.setItem("lagomar_idx_" + cb.id, cb.checked);
       };
       cb.addEventListener("change", sync);
       sync();
     });
 
-    // Bottom nav active highlight
-    document.querySelectorAll(".nav-link").forEach(link => {
-      link.addEventListener("click", () => {
-        document.querySelectorAll(".nav-link").forEach(l => l.classList.remove("active"));
-        link.classList.add("active");
-      });
+    // 4. Bottom nav active highlight (only for in-page links)
+    document.querySelectorAll(".bottom-nav .nav-link").forEach(link => {
+      if (link.getAttribute("href").startsWith("#")) {
+        link.addEventListener("click", () => {
+          document.querySelectorAll(".bottom-nav .nav-link").forEach(l => l.classList.remove("active"));
+          link.classList.add("active");
+        });
+      }
     });
   </script>
 </body>
