@@ -210,6 +210,80 @@
       color: var(--slate);
     }
 
+
+    /* Baggage Comparison Box */
+    .bag-box {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 15px 14px;
+    }
+    .bag-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .bag-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ocean-deep);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bag-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .bag-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .bag-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .bag-col {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+    .bag-col.ua { border-top: 3px solid var(--green); }
+    .bag-col.dl { border-top: 3px solid var(--ocean-deep); }
+    .bag-col-title {
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--ocean-deep);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bag-list {
+      list-style: none;
+      display: grid;
+      gap: 5px;
+      color: var(--slate);
+    }
+    .bag-note {
+      margin-top: 10px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      color: #78350f;
+      line-height: 1.38;
+    }
+
     /* Hero */
     .hero {
       background: linear-gradient(150deg, #072a40 0%, #0b4f6c 58%, #087e8b 100%);
@@ -340,6 +414,136 @@
       font-size: 0.75rem;
       color: var(--muted);
       line-height: 1.35;
+    }
+
+
+    /* Buy Now / Wait Signal Badges */
+    .signal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+    .signal-buy {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+    .signal-wait {
+      background: #fef3c7;
+      color: #78350f;
+      border: 1px solid #fcd34d;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot-green { background: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22); }
+    .dot-amber { background: #d97706; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22); }
+
+    /* Timing & Decision Deadline Card */
+    .timing-card {
+      background: var(--white);
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 820px) {
+      .timing-card { padding: 22px 24px; }
+    }
+    .deadline-bar-wrap {
+      margin: 12px 0 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px 10px;
+    }
+    .deadline-bar {
+      display: grid;
+      grid-template-columns: 1.1fr 1.35fr 0.95fr;
+      gap: 4px;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .db-seg-now { background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%); }
+    .db-seg-dip { background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%); }
+    .db-seg-spike { background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%); }
+    .deadline-milestones {
+      display: grid;
+      grid-template-columns: 1.1fr 1.35fr 0.95fr;
+      gap: 6px;
+      font-size: 0.72rem;
+      line-height: 1.25;
+    }
+    .dm-item strong { display: block; color: var(--ocean-deep); font-size: 0.74rem; }
+    .dm-item span { color: var(--muted); }
+    .dm-item.mid { text-align: center; }
+    .dm-item.end { text-align: right; }
+
+    .timing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .timing-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    }
+    .timing-box {
+      border-radius: 13px;
+      padding: 13px;
+      border: 1.5px solid var(--border);
+    }
+    .timing-box.buy-box {
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+      border-color: #86efac;
+    }
+    .timing-box.wait-box {
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+      border-color: #fcd34d;
+    }
+    .timing-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .timing-box-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ocean-deep);
+    }
+    .timing-points {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--slate);
+      line-height: 1.38;
+    }
+    .timing-points li strong { color: var(--ocean-deep); }
+    .reprice-strip {
+      margin-top: 10px;
+      background: var(--ocean-light);
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.79rem;
+      color: var(--ocean-deep);
+      line-height: 1.38;
     }
 
     /* Hopper Alert Strip */
@@ -905,6 +1109,7 @@
       </div>
 
       <div class="nav-sections" aria-label="Page sections">
+        <a class="nav-sec-link" href="#timing">When to Buy</a>
         <a class="nav-sec-link" href="#map">Map</a>
         <a class="nav-sec-link" href="#compare">$1,230 Gap</a>
         <a class="nav-sec-link" href="#layover-safety">Layover</a>
@@ -940,6 +1145,7 @@
           <div class="mini-title">United 1-Stop → FLL</div>
         </div>
         <div class="mini-note">Saves <strong>$1,230</strong>. Safe 1h 39m Houston stop. At resort ~5:15 PM Sat.</div>
+        <div class="signal-pill signal-buy"><span class="pulse-dot dot-green"></span>BUY NOW • Good Price</div>
       </div>
 
       <div class="mini-winner delta">
@@ -950,13 +1156,62 @@
           <div class="mini-title">Delta Nonstop → FLL</div>
         </div>
         <div class="mini-note">Nonstop both ways + 6:15 PM Fri flight keeps a <strong>full last beach day</strong>.</div>
+        <div class="signal-pill signal-wait"><span class="pulse-dot dot-amber"></span>WAIT A BIT • By Feb 18</div>
       </div>
     </section>
 
-    <div class="hopper-bar">
-      <span style="font-size:1.1rem; line-height:1.2;">⏳</span>
-      <div><strong>Hopper Tip:</strong> Wait &amp; book before <strong>Feb 18</strong> (up to $267/ticket savings). Both United Standard &amp; Delta Main Classic have <strong>$0 change fees</strong> for repricing if fares dip.</div>
-    </div>
+    <!-- DECISION TIMING & BUY/WAIT INDICATORS -->
+    <section class="timing-card" id="timing" aria-label="When to buy and decision deadlines">
+      <div class="card-header" style="margin-bottom:8px;">
+        <h2 class="card-title">⏱️ Is There a Deadline? Buy Now vs. Wait</h2>
+        <p class="card-subtitle">No panic today—here is what the price trackers say for each option so we don't overpay.</p>
+      </div>
+
+      <!-- Visual Deadline Bar -->
+      <div class="deadline-bar-wrap">
+        <div class="deadline-bar" role="img" aria-label="Booking timeline from December through March 20">
+          <div class="db-seg-now" title="Now (Dec): Great time to lock in United"></div>
+          <div class="db-seg-dip" title="Jan to Feb 18: Best window to watch for a Delta dip"></div>
+          <div class="db-seg-spike" title="After Feb 18: Spring Break fares typically spike"></div>
+        </div>
+        <div class="deadline-milestones">
+          <div class="dm-item"><strong>Dec (Now)</strong><span>United is a good deal</span></div>
+          <div class="dm-item mid"><strong>Jan – Feb 18</strong><span>Delta dip window</span></div>
+          <div class="dm-item end"><strong>After Feb 18</strong><span>Prices spike (Mar 20 trip)</span></div>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Signal Boxes -->
+      <div class="timing-grid">
+        <div class="timing-box buy-box">
+          <div class="timing-box-head">
+            <span class="timing-box-title">United ($3,793)</span>
+            <span class="badge badge-green">🟢 OK to Buy Now</span>
+          </div>
+          <ul class="timing-points">
+            <li><strong>Tracker Signal:</strong> Priced well right now ($632/pp all-in for Standard Economy).</li>
+            <li><strong>Why lock it in:</strong> Getting <strong>6 seats together</strong> in a lower fare bucket is fragile—once those seats sell, prices jump.</li>
+            <li><strong>No-Regret Rule:</strong> If it drops in January, we reprice online or in chat for <strong>$0 fee</strong> and keep the difference as a 1-year flight credit.</li>
+          </ul>
+        </div>
+
+        <div class="timing-box wait-box">
+          <div class="timing-box-head">
+            <span class="timing-box-title">Delta ($5,022)</span>
+            <span class="badge badge-gold">🟡 OK to Wait a Bit</span>
+          </div>
+          <ul class="timing-points">
+            <li><strong>Tracker Signal:</strong> Currently elevated ($837/pp). Hopper predicts a drop before <strong>Feb 18</strong> (up to ~$267/ticket savings).</li>
+            <li><strong>Target Deadline:</strong> Watch alerts through <strong>mid-January</strong>, and lock in <strong>no later than Feb 18</strong> (~30 days before Spring Break).</li>
+            <li><strong>No-Regret Rule:</strong> Main Classic also has <strong>$0 change fees</strong>—if we buy on a dip and it drops again, Delta issues an eCredit for the difference.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reprice-strip">
+        🛡️ <strong>Zero-Trap Guarantee:</strong> Because we are booking direct in <strong>United Economy Standard</strong> or <strong>Delta Main Classic</strong> (not Basic), both airlines let us reprice for free if fares fall later—so buying United today won't leave money on the table, and waiting a few weeks on Delta won't miss the boat.
+      </div>
+    </section>
 
     <!-- SECTION 1: INTERACTIVE COST VS CONVENIENCE MAP -->
     <section class="card" id="map">
@@ -1226,6 +1481,41 @@
           <strong>Zero-Stress Fallbacks:</strong> Want zero rush in Houston? Switch to the <strong>3h 44m layover</strong> (virtually unmissable, sit-down lunch, and saves another <strong>$216</strong>)—or pick <strong>Delta Nonstop ($5,022)</strong> if removing layover stress is worth $1,230.
         </div>
       </div>
+
+      <!-- BAGGAGE COMPARISON CALLOUT -->
+      <div class="bag-box" id="baggage">
+        <div class="bag-header">
+          <div class="bag-title">🧳 Baggage Check: United vs. Delta</div>
+          <span class="badge badge-blue">Virtually Identical</span>
+        </div>
+        <p class="bag-sub">
+          Because we are booking <strong>United Economy Standard</strong> (not Basic) and <strong>Delta Main Classic</strong>, neither airline hits us with surprise carry-on fees—the costs match as long as we prepay any checked bags on United.
+        </p>
+        <div class="bag-grid">
+          <div class="bag-col ua">
+            <div class="bag-col-title"><span>United Economy Standard</span><span class="badge badge-green">$3,793</span></div>
+            <ul class="bag-list">
+              <li>✅ <strong>Carry-On + Personal Item:</strong> Free for all 6 (22"×14"×9").</li>
+              <li>💵 <strong>1st Checked Bag (50 lb):</strong> <strong>$45</strong> each way if prepaid 24+ hrs online (<strong>$50</strong> at airport).</li>
+              <li>💵 <strong>2nd Checked Bag:</strong> $55 prepaid ($60 at airport).</li>
+              <li>🔄 <strong>Transfer:</strong> Checked bags transfer automatically through Houston (tracked in app).</li>
+            </ul>
+          </div>
+          <div class="bag-col dl">
+            <div class="bag-col-title"><span>Delta Main Classic</span><span class="badge badge-blue">$5,022</span></div>
+            <ul class="bag-list">
+              <li>✅ <strong>Carry-On + Personal Item:</strong> Free for all 6 (22"×14"×9").</li>
+              <li>💵 <strong>1st Checked Bag (50 lb):</strong> Flat <strong>$45</strong> each way (no prepay required).</li>
+              <li>💵 <strong>2nd Checked Bag:</strong> Flat $55 each way.</li>
+              <li>✈️ <strong>Transfer:</strong> Nonstop—zero bag transfers between planes.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bag-note">
+          💡 <strong>Why Basic Economy Matters Here:</strong> Delta still gives a free carry-on in Basic Economy, while <strong>United Basic Economy does NOT</strong> ($50 lobby / $75 gate fee)—that's why our $3,793 United quote is already priced in <strong>Economy Standard</strong>.
+        </div>
+      </div>
+
     </section>
 
     <!-- SECTION 3: DOOR-TO-DOOR TIMELINE -->
