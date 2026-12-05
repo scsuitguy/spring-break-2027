@@ -27,6 +27,7 @@
       --shadow-sm: 0 2px 8px rgba(11, 57, 84, 0.06);
       --shadow-md: 0 8px 24px rgba(11, 57, 84, 0.11);
       --radius: 16px;
+      --top-nav-h: 58px;
       --nav-height: 66px;
     }
 
@@ -39,7 +40,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 16px;
+      scroll-padding-top: calc(var(--top-nav-h) + 16px);
     }
 
     body {
@@ -52,11 +53,168 @@
       overflow-x: hidden;
     }
 
+
+    /* Sticky Top Navigation UI (matches index.html) */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(7, 42, 64, 0.92);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: env(safe-area-inset-top);
+    }
+    .top-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      height: var(--top-nav-h);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-brand {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .nav-brand .brand-sub {
+      display: none;
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    @media (min-width: 640px) {
+      .nav-brand .brand-sub { display: inline; }
+    }
+    .nav-pages {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.10);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .nav-page-link {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-page-link:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+    }
+    .nav-page-link.active {
+      background: var(--white);
+      color: var(--ocean-deep);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+    .nav-sections {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+    @media (min-width: 820px) {
+      .nav-sections { display: inline-flex; }
+    }
+    .nav-sec-link {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-sec-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+    }
+
+    /* Layover Safety Net Callout Box */
+    .safety-net {
+      margin-top: 14px;
+      background: linear-gradient(155deg, #f0fdf4 0%, #f0f9ff 100%);
+      border: 1.5px solid #86efac;
+      border-radius: 14px;
+      padding: 15px 14px;
+    }
+    .safety-net-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .safety-net-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #14532d;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .safety-net-sub {
+      font-size: 0.8rem;
+      color: #334155;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .safety-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .safety-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .safety-item {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #d1fae5;
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 0.8rem;
+      line-height: 1.38;
+      color: var(--slate);
+    }
+    .safety-item strong {
+      display: block;
+      color: var(--ocean-deep);
+      font-size: 0.82rem;
+      margin-bottom: 2px;
+    }
+    .safety-fallback {
+      margin-top: 10px;
+      background: var(--white);
+      border-left: 3px solid var(--ocean-mid);
+      border-radius: 0 10px 10px 0;
+      padding: 9px 11px;
+      font-size: 0.79rem;
+      color: var(--slate);
+    }
+
     /* Hero */
     .hero {
       background: linear-gradient(150deg, #072a40 0%, #0b4f6c 58%, #087e8b 100%);
       color: var(--white);
-      padding: calc(26px + env(safe-area-inset-top)) 16px 32px;
+      padding: 24px 16px 32px;
       position: relative;
       overflow: hidden;
     }
@@ -733,6 +891,29 @@
 </head>
 <body>
 
+  <!-- STICKY TOP NAV UI -->
+  <nav class="top-nav" aria-label="Primary navigation">
+    <div class="top-nav-inner">
+      <a class="nav-brand" href="https://scsuitguy.github.io/spring-break-2027/">
+        <span>🌴 Lago Mar 2027</span>
+        <span class="brand-sub">• Mar 20–26</span>
+      </a>
+
+      <div class="nav-pages" role="tablist" aria-label="Trip hub pages">
+        <a class="nav-page-link" href="https://scsuitguy.github.io/spring-break-2027/">🗓️ Itinerary</a>
+        <a class="nav-page-link active" href="#top" aria-current="page">✈️ Flight Decision</a>
+      </div>
+
+      <div class="nav-sections" aria-label="Page sections">
+        <a class="nav-sec-link" href="#map">Map</a>
+        <a class="nav-sec-link" href="#compare">$1,230 Gap</a>
+        <a class="nav-sec-link" href="#layover-safety">Layover</a>
+        <a class="nav-sec-link" href="#timeline">Times</a>
+        <a class="nav-sec-link" href="#budget">Budget</a>
+      </div>
+    </div>
+  </nav>
+
   <!-- HERO -->
   <header class="hero" id="top">
     <div class="hero-inner">
@@ -1019,6 +1200,38 @@
           <p style="font-size:0.83rem; color:var(--muted);">
             United's savings cover your <strong>entire minivan rental (~$650)</strong> + <strong>3rd-party trip insurance (~$350–$450)</strong> + family dinners, while still giving you free carry-ons, seats together, and $0 change fees.
           </p>
+        </div>
+      </div>
+
+      <!-- LAYOVER SAFETY NET CALLOUT -->
+      <div class="safety-net" id="layover-safety">
+        <div class="safety-net-header">
+          <div class="safety-net-title">🛡️ Houston (IAH) Layover Safety Net</div>
+          <span class="badge badge-green">Protected on 1 Ticket</span>
+        </div>
+        <p class="safety-net-sub">
+          Worried about missing the <strong>1h 39m</strong> connection with four kids? Here is why this United setup is one of the lowest-risk 1-stop routes:
+        </p>
+        <div class="safety-grid">
+          <div class="safety-item">
+            <strong>✈️ 7:30 AM On-Time Advantage</strong>
+            First-wave morning flights have the highest on-time rate of the day—the plane sits overnight at MSP, avoiding afternoon delay dominoes.
+          </div>
+          <div class="safety-item">
+            <strong>🚆 Fast Skyway + ConnectionSaver</strong>
+            IAH's free Skyway train runs every 2 min inside security (no re-clearing TSA). United's <em>ConnectionSaver</em> can even hold the plane a few extra minutes if we're close.
+          </div>
+          <div class="safety-item">
+            <strong>🔄 Free Same-Day Backup Flights</strong>
+            Because Houston is a major United hub, there are multiple later IAH → FLL nonstops that same afternoon. If delayed, United rebooks all 6 of us free right in the app.
+          </div>
+          <div class="safety-item">
+            <strong>🧳 Bags &amp; Delay Coverage</strong>
+            Checked bags follow us automatically in the United app. Mechanical overnight delays get airline vouchers; weather delays are covered by 3rd-party trip insurance.
+          </div>
+        </div>
+        <div class="safety-fallback">
+          <strong>Zero-Stress Fallbacks:</strong> Want zero rush in Houston? Switch to the <strong>3h 44m layover</strong> (virtually unmissable, sit-down lunch, and saves another <strong>$216</strong>)—or pick <strong>Delta Nonstop ($5,022)</strong> if removing layover stress is worth $1,230.
         </div>
       </div>
     </section>
@@ -1320,7 +1533,7 @@
   </main>
 
   <footer>
-    Spring Break 2027 • Lago Mar Beach Resort (v4 iPhone Edition)
+    Spring Break 2027 • Lago Mar Planning Hub • <a href="https://scsuitguy.github.io/spring-break-2027/" style="color:var(--ocean-mid); font-weight:600; text-decoration:none;">← Back to Itinerary</a>
   </footer>
 
   <!-- STICKY iPHONE BOTTOM NAV -->
