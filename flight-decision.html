@@ -969,9 +969,8 @@
       <div class="pill-scroller" id="optionPills">
         <button class="opt-btn active" data-id="united-fll">United → FLL<small>$3,793 • 1-Stop</small></button>
         <button class="opt-btn" data-id="delta-fll">Delta → FLL<small>$5,022 • Nonstop</small></button>
-        <button class="opt-btn" data-id="delta-mia">Delta → MIA*<small>$4,458 • Low Opt</small></button>
+        <button class="opt-btn" data-id="delta-mia">Delta → MIA<small>$4,458 • Main Classic</small></button>
         <button class="opt-btn" data-id="delta-djt">Delta → West Palm<small>$5,442 • Nonstop</small></button>
-        <button class="opt-btn" data-id="aa-mia">American → MIA<small>$4,026 • Late</small></button>
       </div>
 
       <div class="chart-layout">
@@ -1070,21 +1069,14 @@
               <text x="326.7" y="120" text-anchor="middle" font-size="8.5" font-weight="700" fill="#087e8b">West Palm</text>
             </g>
 
-            <!-- 4. Delta MIA Low ($4,458, 6.8) => x=184.5, y=152 -->
+            <!-- 4. Delta MIA ($4,458, 7.2) => x=184.5, y=136 -->
             <g class="flight-dot" data-id="delta-mia" tabindex="0">
-              <circle cx="184.5" cy="152" r="17" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
-              <text x="184.5" y="150" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">DL*</text>
-              <text x="184.5" y="160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fef3c7">$4.46k</text>
-              <text x="184.5" y="180" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a6700">Delta MIA*</text>
+              <circle cx="184.5" cy="136" r="17" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
+              <text x="184.5" y="134" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">DL</text>
+              <text x="184.5" y="144" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fef3c7">$4.46k</text>
+              <text x="184.5" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a6700">Delta MIA</text>
             </g>
 
-            <!-- 5. American MIA ($4,026, 5.5) => x=122, y=204 -->
-            <g class="flight-dot" data-id="aa-mia" tabindex="0">
-              <circle cx="122" cy="204" r="17" fill="#e76f51" stroke="#ffffff" stroke-width="2.5" />
-              <text x="122" y="202" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">AA</text>
-              <text x="122" y="212" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ffedd5">$4.03k</text>
-              <text x="122" y="232" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b84226">AA MIA (Late)</text>
-            </g>
           </svg>
         </div>
 
@@ -1280,7 +1272,7 @@
         </div>
 
         <div class="tl-item">
-          <div class="tl-item-top"><strong>Delta → MIA Low* ($4,458)</strong><span style="color:#9a6700; font-weight:800;">Resort ~7:15 PM</span></div>
+          <div class="tl-item-top"><strong>Delta → MIA ($4,458)</strong><span style="color:#9a6700; font-weight:800;">Resort ~7:15 PM</span></div>
           <div class="tl-axis">
             <div class="tl-seg seg-fly" style="left:36%; width:20%;">Nonstop 3h35m</div>
             <div class="tl-seg seg-drv" style="left:56%; width:12%;">Car+50m</div>
@@ -1288,14 +1280,6 @@
           <div class="tl-axis-scale"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
         </div>
 
-        <div class="tl-item">
-          <div class="tl-item-top"><strong>American → MIA ($4,026)</strong><span style="color:var(--coral); font-weight:800;">Resort ~9:10 PM</span></div>
-          <div class="tl-axis">
-            <div class="tl-seg seg-fly" style="left:46%; width:21%;">Nonstop 3h49m</div>
-            <div class="tl-seg seg-late" style="left:67%; width:13%;">Car+50m</div>
-          </div>
-          <div class="tl-axis-scale"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
-        </div>
       </div>
 
       <!-- Friday -->
@@ -1331,7 +1315,7 @@
         </div>
 
         <div class="tl-item">
-          <div class="tl-item-top"><strong>Delta → MIA Low* ($4,458)</strong><span style="color:#9a6700; font-weight:800;">Home ~5:15 PM</span></div>
+          <div class="tl-item-top"><strong>Delta → MIA ($4,458)</strong><span style="color:#9a6700; font-weight:800;">Home ~5:15 PM</span></div>
           <div class="tl-axis">
             <div class="tl-seg seg-drv" style="left:0%; width:14%;">Exit</div>
             <div class="tl-seg seg-fly" style="left:14%; width:33%;">1-Stop → MSP (3:31p)</div>
@@ -1340,14 +1324,6 @@
           <div class="tl-axis-scale"><span>8 AM</span><span>2 PM</span><span>8 PM</span><span>2 AM</span></div>
         </div>
 
-        <div class="tl-item">
-          <div class="tl-item-top"><strong>American → MIA ($4,026)</strong><span style="color:var(--coral); font-weight:800;">Home ~2:00 AM</span></div>
-          <div class="tl-axis">
-            <div class="tl-seg seg-drv" style="left:58%; width:16%;">I-95+MIA</div>
-            <div class="tl-seg seg-late" style="left:74%; width:24%;">Lands 12:30 AM</div>
-          </div>
-          <div class="tl-axis-scale"><span>8 AM</span><span>2 PM</span><span>8 PM</span><span>2 AM</span></div>
-        </div>
       </div>
 
       <div class="tl-legend">
@@ -1397,7 +1373,7 @@
     <!-- SECTION 5: ALL OPTIONS (Mobile Cards on iPhone, Table on Desktop) -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">5. All 5 Contenders (SW &amp; Frontier Cut)</h2>
+        <h2 class="card-title">5. All 4 Contenders (SW, Frontier &amp; AA Cut)</h2>
         <p class="card-subtitle">6 travelers round-trip from MSP • Mar 20–26, 2027.</p>
       </div>
 
@@ -1431,14 +1407,14 @@
 
         <div class="f-card">
           <div class="f-card-top">
-            <div><span class="badge badge-gold">Low Option*</span><div style="font-weight:800; color:var(--ocean-deep); margin-top:4px;">Delta → MIA (Mixed)</div></div>
-            <div class="f-card-price">$4,458<div style="font-size:0.72rem; color:var(--muted); font-weight:600;">$743/pp* • 6.8/10</div></div>
+            <div><span class="badge badge-gold">Direct on Delta</span><div style="font-weight:800; color:var(--ocean-deep); margin-top:4px;">Delta → MIA (Mixed)</div></div>
+            <div class="f-card-price">$4,458<div style="font-size:0.72rem; color:var(--muted); font-weight:600;">$743/pp • 7.2/10</div></div>
           </div>
           <div class="f-card-grid">
             <div><span>Sat Outbound</span>12:35p–5:10p (Nonstop)</div>
-            <div><span>Resort Arrival</span>~7:15 PM</div>
+            <div><span>Resort Arrival</span>~7:15 PM (+50m drive)</div>
             <div><span>Fri Return</span>10:35a–3:31p (1 stop)</div>
-            <div><span>Watch-Out</span>Likely Basic Economy</div>
+            <div><span>Fare Class</span>Main Classic (Direct)</div>
           </div>
         </div>
 
@@ -1455,18 +1431,6 @@
           </div>
         </div>
 
-        <div class="f-card">
-          <div class="f-card-top">
-            <div><span class="badge badge-coral">Late Hours</span><div style="font-weight:800; color:var(--ocean-deep); margin-top:4px;">American → MIA (Nonstop)</div></div>
-            <div class="f-card-price">$4,026<div style="font-size:0.72rem; color:var(--muted); font-weight:600;">$671/pp • 5.5/10</div></div>
-          </div>
-          <div class="f-card-grid">
-            <div><span>Sat Outbound</span>2:15p–7:04p (Nonstop)</div>
-            <div><span>Resort Arrival</span>~9:10 PM</div>
-            <div><span>Fri Return</span>9:25p–12:30a+1</div>
-            <div><span>Watch-Out</span>Home ~2 AM Fri</div>
-          </div>
-        </div>
       </div>
 
       <!-- Desktop Table -->
@@ -1487,22 +1451,18 @@
               <td><strong>$5,022</strong> ($837)</td><td>12:35p–5:10p (Nonstop)</td><td><strong>~6:40 PM</strong></td><td>6:15p–9:15p (Nonstop)</td><td><strong>9.5</strong></td>
             </tr>
             <tr>
-              <td><strong>Delta → MIA*</strong> <span class="badge badge-gold">Low Opt</span></td>
-              <td><strong>$4,458</strong> ($743*)</td><td>12:35p–5:10p (Nonstop)</td><td>~7:15 PM</td><td>10:35a–3:31p (1 stop)</td><td>6.8</td>
+              <td><strong>Delta → MIA</strong> <span class="badge badge-gold">Main Classic</span></td>
+              <td><strong>$4,458</strong> ($743)</td><td>12:35p–5:10p (Nonstop)</td><td>~7:15 PM</td><td>10:35a–3:31p (1 stop)</td><td>7.2</td>
             </tr>
             <tr>
               <td><strong>Delta → West Palm</strong></td>
               <td><strong>$5,442</strong> ($907)</td><td>10:10a–2:46p (Nonstop)</td><td>~4:35 PM</td><td>3:51p–6:52p (Nonstop)</td><td>8.6</td>
             </tr>
-            <tr>
-              <td><strong>American → MIA</strong></td>
-              <td><strong>$4,026</strong> ($671)</td><td>2:15p–7:04p (Nonstop)</td><td>~9:10 PM</td><td>9:25p–12:30a+1</td><td>5.5</td>
-            </tr>
           </tbody>
         </table>
       </div>
       <p style="font-size:0.74rem; color:var(--muted); margin-top:10px;">
-        *Delta's $743/pp MIA option from third-party apps is likely Basic Economy (no free seat selection; $99 cancel fee).
+        All four contenders reflect direct airline bookings in Standard Economy / Main Classic (free carry-ons, advance seat selection, and $0 change fees).
       </p>
     </section>
 
@@ -1574,17 +1534,17 @@
         verdict: "<strong>Takeaway:</strong> Zero-compromise comfort. No early wake-up, no stops, 15 min from Lago Mar, and a full bonus Friday at the beach for +$1,230."
       },
       "delta-mia": {
-        tag: "Delta Low Option (Watch Basic)",
+        tag: "Delta Direct (Nonstop Out / 1-Stop Back)",
         title: "Delta → Miami (MIA)",
         price: "$4,458",
-        pp: "$743/pp • Likely Basic*",
-        score: "6.8 / 10",
+        pp: "$743/pp • Main Classic (Direct on Delta.com)",
+        score: "7.2 / 10",
         out: "12:35p–5:10p (Nonstop)",
         arr: "6:55 – 7:35 PM",
         ret: "10:35a–3:31p (1 stop)",
         drive: "~45–55 min (MIA)",
-        costPct: 72, simplePct: 65, beachPct: 60,
-        verdict: "<strong>Takeaway:</strong> Looks cheaper than Delta FLL, but adds a 1-stop early Friday return and likely Basic Economy limits. United saves $665+ with better terms."
+        costPct: 72, simplePct: 70, beachPct: 62,
+        verdict: "<strong>Takeaway:</strong> Booked direct in Main Classic (free seats &amp; $0 change fees) with a nonstop flight down, saving $564 vs. Delta FLL—trade-off is the MIA drive and an early 1-stop Friday return."
       },
       "delta-djt": {
         tag: "Best Flight Hours, Extra Drive",
@@ -1598,19 +1558,6 @@
         drive: "~55–75 min (I-95)",
         costPct: 35, simplePct: 84, beachPct: 88,
         verdict: "<strong>Takeaway:</strong> Dream flight hours and calm airport, but costs $420 more than Delta FLL, adds an hour on I-95 each way, and has only 1 daily flight."
-      },
-      "aa-mia": {
-        tag: "Nonstop Budget (Late Hours)",
-        title: "American → Miami (MIA)",
-        price: "$4,026",
-        pp: "$671/pp • Main Cabin",
-        score: "5.5 / 10",
-        out: "2:15p–7:04p (Nonstop)",
-        arr: "8:50 – 9:30 PM",
-        ret: "9:25p–12:30a+1 (Nonstop)",
-        drive: "~45–55 min (MIA)",
-        costPct: 86, simplePct: 62, beachPct: 45,
-        verdict: "<strong>Takeaway:</strong> Saves ~$1,000 for nonstop flights, but late Saturday arrival (~9 PM) and landing after midnight Friday make it rough with four kids."
       }
     };
 
