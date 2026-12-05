@@ -1,913 +1,1506 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spring Break 2027: Lago Mar Planning Hub</title>
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Playfair Display & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ocean: '#0f4c5c',
-            oceanDark: '#0a3540',
-            oceanLight: '#1a687c',
-            seafoam: '#e0f2f1',
-            seafoamDeep: '#c4e6e4',
-            sand: '#faf8f5',
-            sandDeep: '#f0ebe2',
-            coral: '#e07a5f',
-            coralSoft: '#fdf1ed',
-            ink: '#1f2d36'
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
-          },
-          boxShadow: {
-            soft: '0 12px 32px -12px rgba(15, 76, 92, 0.14), 0 4px 12px -4px rgba(15, 76, 92, 0.06)',
-            card: '0 4px 16px -6px rgba(15, 76, 92, 0.08)'
-          }
-        }
-      }
-    };
-  </script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#072a40" />
+  <title>Spring Break 2027 — Lago Mar Flight Guide</title>
   <style>
+    :root {
+      --ocean-deep: #0b3954;
+      --ocean-mid: #087e8b;
+      --ocean-light: #e6f4f6;
+      --sand: #faf7f2;
+      --sand-dark: #efe8dc;
+      --coral: #e76f51;
+      --coral-light: #fdf0ec;
+      --gold: #d98a00;
+      --gold-light: #fef7e6;
+      --green: #15803d;
+      --green-light: #e8f6ef;
+      --slate: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 8px rgba(11, 57, 84, 0.06);
+      --shadow-md: 0 8px 24px rgba(11, 57, 84, 0.11);
+      --radius: 16px;
+      --nav-height: 66px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 16px;
+    }
+
     body {
-      background-color: #faf8f5;
-      color: #1f2d36;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--sand);
+      color: var(--slate);
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 18px);
+      overflow-x: hidden;
     }
 
-    .hero-gradient {
-      background:
-        radial-gradient(circle at 88% 18%, rgba(224, 122, 95, 0.28), transparent 44%),
-        radial-gradient(circle at 12% 85%, rgba(224, 242, 241, 0.16), transparent 42%),
-        linear-gradient(135deg, #0a3540 0%, #0f4c5c 55%, #1a687c 100%);
+    /* Hero */
+    .hero {
+      background: linear-gradient(150deg, #072a40 0%, #0b4f6c 58%, #087e8b 100%);
+      color: var(--white);
+      padding: calc(26px + env(safe-area-inset-top)) 16px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(1.5rem, 5.5vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .hero-sub {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 16px;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      line-height: 1.3;
+    }
+    .chip.booked {
+      background: rgba(21, 128, 61, 0.34);
+      border-color: rgba(134, 239, 172, 0.5);
     }
 
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: -16px auto 0;
+      padding: 0 14px;
+      position: relative;
+      z-index: 2;
+    }
 
-    /* Custom range slider styling */
+    /* At-a-Glance Mobile Side-by-Side Winner Strip */
+    .at-a-glance {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .mini-winner {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px 12px;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mini-winner.united { border-color: var(--green); }
+    .mini-winner.delta { border-color: var(--ocean-deep); }
+    .mini-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      align-self: flex-start;
+      margin-bottom: 6px;
+    }
+    .mini-tag.green { background: var(--green-light); color: var(--green); }
+    .mini-tag.blue { background: var(--ocean-light); color: var(--ocean-deep); }
+    .mini-price {
+      font-size: clamp(1.35rem, 5.2vw, 1.85rem);
+      font-weight: 800;
+      color: var(--ocean-deep);
+      line-height: 1.05;
+    }
+    .mini-pp {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .mini-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--slate);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .mini-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Hopper Alert Strip */
+    .hopper-bar {
+      background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.83rem;
+      color: #78350f;
+    }
+    .hopper-bar strong { color: #451a03; }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+    }
+    .card-header {
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ocean-deep);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    .card-subtitle {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--green-light); color: var(--green); }
+    .badge-blue { background: var(--ocean-light); color: var(--ocean-deep); }
+    .badge-gold { background: var(--gold-light); color: #9a6700; }
+    .badge-coral { background: var(--coral-light); color: #b84226; }
+
+    /* Horizontal Snap Pill Selector */
+    .pill-scroller {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .pill-scroller::-webkit-scrollbar { display: none; }
+    .opt-btn {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--slate);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      line-height: 1.2;
+      transition: all 0.15s ease;
+    }
+    .opt-btn small {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .opt-btn.active {
+      background: var(--ocean-deep);
+      border-color: var(--ocean-deep);
+      color: var(--white);
+    }
+    .opt-btn.active small { color: rgba(255,255,255,0.8); }
+
+    /* Responsive Quadrant Chart (Zero Horizontal Scroll on iPhone!) */
+    .chart-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 820px) {
+      .chart-layout { grid-template-columns: 1.35fr 1fr; align-items: start; }
+      .card { padding: 24px; }
+    }
+    .svg-wrap {
+      background: #fcfdfd;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 6px 4px;
+    }
+    svg.quadrant-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .flight-dot {
+      cursor: pointer;
+      transition: transform 0.18s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .flight-dot.active {
+      transform: scale(1.14);
+      filter: drop-shadow(0 4px 10px rgba(11, 57, 84, 0.3));
+    }
+
+    /* Inspector Panel */
+    .inspector {
+      background: var(--sand);
+      border: 1px solid var(--sand-dark);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .inspector-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--sand-dark);
+    }
+    .inspector-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ocean-mid);
+      margin-bottom: 3px;
+    }
+    .inspector h3 {
+      font-size: 1.05rem;
+      color: var(--ocean-deep);
+      line-height: 1.25;
+    }
+    .inspector-price {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ocean-deep);
+      text-align: right;
+      line-height: 1.1;
+    }
+    .score-pill {
+      display: inline-block;
+      margin-top: 4px;
+      background: var(--ocean-deep);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .stat-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+    .stat-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stat-list .lbl { color: var(--muted); }
+    .stat-list strong { text-align: right; color: var(--slate); }
+
+    .meter-group { display: grid; gap: 8px; }
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .meter-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--ocean-mid);
+      transition: width 0.25s ease;
+    }
+    .verdict-box {
+      margin-top: 12px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    /* Head-to-Head Trade-Off Bars */
+    .gap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--coral-light);
+      color: #b84226;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .tradeoff-list {
+      display: grid;
+      gap: 12px;
+    }
+    .tb-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+    }
+    .tb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tb-head span { font-size: 0.85rem; font-weight: 700; color: var(--ocean-deep); }
+    .tb-head small { font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
+    .tb-pair { display: grid; gap: 8px; }
+    @media (min-width: 640px) { .tb-pair { grid-template-columns: 1fr 1fr; gap: 14px; } }
+    .tb-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 3px;
+    }
+    .tb-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fill-ua { height: 100%; background: var(--green); border-radius: 999px; }
+    .fill-dl { height: 100%; background: var(--ocean-deep); border-radius: 999px; }
+
+    /* Door-to-Door Timeline */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--sand-dark);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .tl-tab {
+      min-height: 40px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tl-tab.active {
+      background: var(--white);
+      color: var(--ocean-deep);
+      box-shadow: var(--shadow-sm);
+    }
+    .timeline-list { display: grid; gap: 12px; }
+    .tl-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .tl-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+    }
+    .tl-item-top strong { color: var(--ocean-deep); }
+    .tl-axis {
+      position: relative;
+      height: 30px;
+      background: #e9eef4;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .tl-seg {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 3px;
+    }
+    .seg-fly { background: #0b4f6c; }
+    .seg-lay { background: #eab308; color: #3b2600; }
+    .seg-drv { background: #15803d; }
+    .seg-late { background: #e76f51; }
+    .tl-axis-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .tl-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .tl-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    /* Interactive Priority Slider (iOS Thumb) */
+    .slider-panel {
+      background: linear-gradient(155deg, #f1f8f9 0%, #faf7f2 100%);
+      border: 1px solid #d5e6ea;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .slider-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      margin-bottom: 10px;
+    }
+    .slider-rec {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      background: var(--white);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
+      width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: #e0f2f1;
+      background: linear-gradient(90deg, #15803d 0%, #0b3954 100%);
       outline: none;
+      margin: 6px 0 16px;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 22px;
-      height: 22px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      background: #0f4c5c;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 76, 92, 0.35);
+      background: #ffffff;
+      border: 3px solid var(--ocean-deep);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
       cursor: pointer;
     }
-    input[type="range"]::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #0f4c5c;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 76, 92, 0.35);
+    .budget-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) { .budget-grid { grid-template-columns: repeat(4, 1fr); } }
+    .b-tile {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .b-tile.total {
+      background: var(--ocean-deep);
+      color: #fff;
+      border-color: var(--ocean-deep);
+    }
+    .b-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.03em; opacity: 0.78; }
+    .b-val { font-size: 1.22rem; font-weight: 800; margin-top: 2px; }
+
+    /* Mobile Stacked Flight Cards (Replaces Wide Table on iPhone) */
+    .mobile-cards { display: grid; gap: 10px; }
+    .f-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      background: var(--white);
+    }
+    .f-card.best { background: #f2fbf7; border-color: #86efac; }
+    .f-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .f-card-price { font-size: 1.15rem; font-weight: 800; color: var(--ocean-deep); text-align: right; }
+    .f-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 0.79rem;
+    }
+    .f-card-grid span { color: var(--muted); display: block; font-size: 0.7rem; }
+
+    .desktop-table { display: none; }
+    @media (min-width: 760px) {
+      .mobile-cards { display: none; }
+      .desktop-table { display: block; overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+      th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+      th { background: #f8fafc; color: var(--ocean-deep); font-size: 0.74rem; text-transform: uppercase; }
+      tr.best-row { background: #f2fbf7; }
+    }
+
+    /* Checklist + Heather's Vote */
+    .vote-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .vote-btn {
+      min-height: 52px;
+      border: 1.5px solid var(--border);
+      background: var(--sand);
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate);
       cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .vote-btn.picked {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .check-list { list-style: none; display: grid; gap: 9px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      background: var(--sand);
+      border-radius: 12px;
+      font-size: 0.85rem;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .check-item input {
+      margin-top: 2px;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      accent-color: var(--green);
+    }
+    .check-item.done span { text-decoration: line-through; color: var(--muted); }
+
+    /* Sticky iOS Bottom Tab Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.92);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 50;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      min-height: 46px;
+      border-radius: 10px;
+    }
+    .nav-link .ico { font-size: 1.15rem; line-height: 1; }
+    .nav-link.active, .nav-link:active { color: var(--ocean-deep); background: var(--ocean-light); }
+    @media (min-width: 820px) {
+      .bottom-nav { display: none; }
+      body { padding-bottom: 36px; }
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding: 8px 16px 20px;
     }
   </style>
 </head>
-<body class="bg-sand text-ink min-h-screen overflow-x-hidden">
+<body>
 
-  <!-- ===================================================================== -->
-  <!-- STICKY TOP NAVIGATION                                                 -->
-  <!-- ===================================================================== -->
-  <nav class="sticky top-0 z-50 bg-sand/95 backdrop-blur-md border-b border-ocean/10" aria-label="Dashboard sections">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2 shrink-0">
-        <span class="w-8 h-8 rounded-full bg-ocean text-seafoam flex items-center justify-center shadow-sm">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            <circle cx="12" cy="12" r="4"></circle>
-          </svg>
-        </span>
-        <span class="font-serif font-bold text-sm sm:text-base text-ocean hidden sm:inline">Lago Mar 2027</span>
-      </a>
-
-      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5">
-        <a href="#tracker" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-ocean/15 text-ocean hover:bg-ocean hover:text-white transition-colors shrink-0">To-Do Tracker</a>
-        <a href="#budget" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-ocean/15 text-ocean hover:bg-ocean hover:text-white transition-colors shrink-0">Live Budget</a>
-        <a href="#cheatsheet" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-ocean/15 text-ocean hover:bg-ocean hover:text-white transition-colors shrink-0">Cheat Sheet</a>
-        <button type="button" id="nav-copy-btn" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-coral text-white hover:bg-ocean transition-colors shrink-0 shadow-sm">
-          Copy Summary
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Toast notification (no alert() used anywhere) -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-oceanDark text-white text-xs sm:text-sm font-semibold shadow-soft border border-seafoam/30">
-    <svg class="w-4 h-4 text-coral shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-      <polyline points="20 6 9 17 4 12"></polyline>
-    </svg>
-    <span id="toast-msg">Progress summary copied!</span>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- SECTION 1: HERO HEADER & LIVE PROGRESS DASHBOARD                      -->
-  <!-- ===================================================================== -->
-  <header id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-9 pb-8">
-    <div class="bg-white rounded-3xl shadow-soft border border-ocean/10 overflow-hidden">
-      <!-- Coastal Hero Banner -->
-      <div class="hero-gradient text-white p-6 sm:p-10">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-seafoam/35 text-seafoam text-[11px] font-bold uppercase tracking-wider">
-            <span class="w-2 h-2 rounded-full bg-coral"></span>
-            Resort Selected &bull; Active Planning Hub
-          </span>
-          <span class="text-xs font-semibold text-seafoam/90">Family of 6 (Chris, Heather &amp; Kids 17, 13, 11, 6)</span>
-        </div>
-
-        <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-tight tracking-tight">
-          Spring Break 2027: <span class="italic text-seafoam font-medium">Lago Mar Planning Hub</span>
-        </h1>
-        <p class="text-sm sm:text-base text-white/90 mt-2.5 font-medium">
-          Lago Mar Beach Resort &amp; Club &bull; Fort Lauderdale, FL &bull; March 20–26, 2027 (6 Nights)
-        </p>
-      </div>
-
-      <!-- Live Progress Dashboard -->
-      <div class="p-5 sm:p-8 bg-white space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-ocean/70">Overall Trip Readiness</span>
-            <div class="flex items-baseline gap-2.5 mt-0.5">
-              <span id="overall-pct" class="font-serif text-3xl sm:text-4xl font-bold text-ocean">0%</span>
-              <span id="overall-count" class="text-xs sm:text-sm font-semibold text-ink/65">0 of 0 tasks done</span>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="hero-copy-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-coral hover:bg-ocean text-white text-xs font-bold shadow-sm transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              Copy Progress Summary
-            </button>
-          </div>
-        </div>
-
-        <!-- Progress Bar -->
-        <div class="w-full h-3.5 rounded-full bg-seafoam overflow-hidden border border-ocean/10">
-          <div id="overall-bar" class="h-full rounded-full bg-gradient-to-r from-ocean via-oceanLight to-coral transition-all duration-300" style="width: 0%;"></div>
-        </div>
-
-        <!-- 4 Status Pill Counters -->
-        <div id="status-pills" class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1"></div>
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">☀️ Spring Break 2027 • Family of 6</div>
+      <h1>Lago Mar Flight Guide</h1>
+      <p class="hero-sub">Fort Lauderdale • Sat, Mar 20 – Fri, Mar 26, 2027 (6 Nights)</p>
+      <div class="hero-chips">
+        <div class="chip booked">✅ <strong>Room &amp; Suite Booked</strong></div>
+        <div class="chip">🛫 <strong>MSP</strong> Departure</div>
+        <div class="chip">👥 2 Adults, 4 Kids</div>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14 pb-20">
+  <main class="container">
 
-    <!-- =================================================================== -->
-    <!-- SECTION 2: INTERACTIVE TO-DO & PLANNING TRACKER                     -->
-    <!-- =================================================================== -->
-    <section id="tracker" class="scroll-mt-20">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+    <!-- AT-A-GLANCE SIDE-BY-SIDE (Fits side-by-side on iPhone!) -->
+    <section class="at-a-glance" aria-label="Top two flight finalists">
+      <div class="mini-winner united">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-coral">Checklist &amp; Milestones</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ocean mt-0.5">Interactive To-Do &amp; Planning Tracker</h2>
-          <p class="text-xs sm:text-sm text-ink/70 mt-1">All checkmarks and custom tasks save automatically on this device.</p>
+          <span class="mini-tag green">Best Value</span>
+          <div class="mini-price">$3,793</div>
+          <div class="mini-pp">$632/pp • 6 Seats</div>
+          <div class="mini-title">United 1-Stop → FLL</div>
         </div>
+        <div class="mini-note">Saves <strong>$1,230</strong>. Safe 1h 39m Houston stop. At resort ~5:15 PM Sat.</div>
       </div>
 
-      <div class="bg-white rounded-3xl shadow-soft border border-ocean/10 overflow-hidden">
-        <!-- Category Filter Tabs -->
-        <div class="p-4 sm:p-5 bg-seafoam/45 border-b border-ocean/10 flex flex-wrap items-center justify-between gap-3">
-          <div id="filter-tabs" class="flex flex-wrap gap-1.5 sm:gap-2" role="tablist" aria-label="Filter tasks by category"></div>
-          <span id="visible-count" class="text-xs font-semibold text-ocean/75"></span>
+      <div class="mini-winner delta">
+        <div>
+          <span class="mini-tag blue">Best Comfort</span>
+          <div class="mini-price">$5,022</div>
+          <div class="mini-pp">$837/pp • 6 Seats</div>
+          <div class="mini-title">Delta Nonstop → FLL</div>
         </div>
-
-        <!-- Add Custom Task Bar -->
-        <form id="add-task-form" class="p-4 sm:p-5 bg-sand/70 border-b border-ocean/10 flex flex-col sm:flex-row gap-2.5">
-          <input
-            type="text"
-            id="new-task-input"
-            placeholder="+ Add custom task (e.g., Check passports/IDs, reserve Everglades seats)..."
-            class="flex-1 rounded-2xl border border-ocean/20 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus:ring-2 focus:ring-ocean"
-            required
-          />
-          <div class="flex gap-2">
-            <select
-              id="new-task-cat"
-              aria-label="Task category"
-              class="rounded-2xl border border-ocean/20 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-ocean focus:outline-none focus:ring-2 focus:ring-ocean"
-            >
-              <option value="lodging">Lodging</option>
-              <option value="flights">Flights</option>
-              <option value="car">Car &amp; Insurance</option>
-              <option value="meals">Meals &amp; Fun</option>
-            </select>
-            <button
-              type="submit"
-              class="px-5 py-2.5 rounded-2xl bg-ocean hover:bg-oceanDark text-white text-xs sm:text-sm font-bold transition-colors shrink-0 shadow-sm"
-            >
-              Add Task
-            </button>
-          </div>
-        </form>
-
-        <!-- Grouped Task List Container -->
-        <div id="task-list" class="p-4 sm:p-6 space-y-6"></div>
+        <div class="mini-note">Nonstop both ways + 6:15 PM Fri flight keeps a <strong>full last beach day</strong>.</div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SECTION 3: INTERACTIVE LIVE TRIP BUDGET ESTIMATOR                   -->
-    <!-- =================================================================== -->
-    <section id="budget" class="scroll-mt-20">
-      <div class="mb-4">
-        <span class="text-xs font-bold uppercase tracking-widest text-coral">Live Cost Calculator</span>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ocean mt-0.5">Interactive Trip Budget Estimator</h2>
-        <p class="text-xs sm:text-sm text-ink/70 mt-1">Toggle lodging, flights, car rental, food, and add-ons to see your live all-in family total.</p>
+    <div class="hopper-bar">
+      <span style="font-size:1.1rem; line-height:1.2;">⏳</span>
+      <div><strong>Hopper Tip:</strong> Wait &amp; book before <strong>Feb 18</strong> (up to $267/ticket savings). Both United Standard &amp; Delta Main Classic have <strong>$0 change fees</strong> for repricing if fares dip.</div>
+    </div>
+
+    <!-- SECTION 1: INTERACTIVE COST VS CONVENIENCE MAP -->
+    <section class="card" id="map">
+      <div class="card-header">
+        <h2 class="card-title">1. Cost vs. Convenience Map</h2>
+        <p class="card-subtitle">Farther left = cheaper. Higher = easier. Tap any chip or bubble to inspect.</p>
       </div>
 
-      <div class="bg-white rounded-3xl shadow-soft border border-ocean/10 overflow-hidden">
-        <!-- Sticky-feel Live Totals Header -->
-        <div class="bg-ocean text-white p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-seafoam/85">Estimated All-In Family Total (6 Travelers)</span>
-            <p id="budget-total" class="font-serif text-3xl sm:text-4xl font-bold text-white mt-0.5">$0</p>
-          </div>
-          <div class="flex items-center gap-4 bg-white/10 border border-white/15 rounded-2xl px-4 py-3">
+      <!-- Swipeable Option Selector -->
+      <div class="pill-scroller" id="optionPills">
+        <button class="opt-btn active" data-id="united-fll">United → FLL<small>$3,793 • 1-Stop</small></button>
+        <button class="opt-btn" data-id="delta-fll">Delta → FLL<small>$5,022 • Nonstop</small></button>
+        <button class="opt-btn" data-id="delta-mia">Delta → MIA*<small>$4,458 • Low Opt</small></button>
+        <button class="opt-btn" data-id="delta-djt">Delta → West Palm<small>$5,442 • Nonstop</small></button>
+        <button class="opt-btn" data-id="aa-mia">American → MIA<small>$4,026 • Late</small></button>
+      </div>
+
+      <div class="chart-layout">
+        <div class="svg-wrap">
+          <!-- Compact iPhone-friendly viewBox (380x320) so labels stay crisp without scrolling -->
+          <svg class="quadrant-chart" viewBox="0 0 380 315" role="img" aria-label="Total cost vs family convenience scatter chart">
+            <defs>
+              <linearGradient id="sweetSpot" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#15803d" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#15803d" stop-opacity="0.03"/>
+              </linearGradient>
+              <linearGradient id="comfortZone" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0b3954" stop-opacity="0.11"/>
+                <stop offset="100%" stop-color="#087e8b" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Plot box: x=46..364 (width 318 => $3,500..$5,700), y=24..264 (height 240 => score 4..10) -->
+            <!-- Midlines: $4,500 => x=190.5; score 7.5 => y=124 -->
+            <rect x="46" y="24" width="144.5" height="100" rx="6" fill="url(#sweetSpot)" />
+            <rect x="190.5" y="24" width="173.5" height="100" rx="6" fill="url(#comfortZone)" />
+            <rect x="46" y="124" width="144.5" height="140" rx="6" fill="#fef7e6" fill-opacity="0.55" />
+            <rect x="190.5" y="124" width="173.5" height="140" rx="6" fill="#fdf0ec" fill-opacity="0.45" />
+
+            <!-- Zone Titles -->
+            <text x="53" y="38" font-size="9.5" font-weight="800" fill="#15803d">★ BEST VALUE</text>
+            <text x="357" y="38" text-anchor="end" font-size="9.5" font-weight="800" fill="#0b3954">TOP COMFORT</text>
+            <text x="53" y="256" font-size="8.5" font-weight="700" fill="#9a6700">LATE / HASSLE</text>
+            <text x="357" y="256" text-anchor="end" font-size="8.5" font-weight="700" fill="#b84226">PRICEY + LOWER SCORE</text>
+
+            <!-- Gridlines -->
+            <g stroke="#cbd5e1" stroke-dasharray="2,3" stroke-width="0.9">
+              <line x1="46" y1="64" x2="364" y2="64" />
+              <line x1="46" y1="104" x2="364" y2="104" />
+              <line x1="46" y1="144" x2="364" y2="144" />
+              <line x1="46" y1="184" x2="364" y2="184" />
+              <line x1="46" y1="224" x2="364" y2="224" />
+              <line x1="118.3" y1="24" x2="118.3" y2="264" />
+              <line x1="190.5" y1="24" x2="190.5" y2="264" />
+              <line x1="262.8" y1="24" x2="262.8" y2="264" />
+              <line x1="335.1" y1="24" x2="335.1" y2="264" />
+            </g>
+
+            <!-- Axes -->
+            <line x1="46" y1="264" x2="364" y2="264" stroke="#475569" stroke-width="1.3" />
+            <line x1="46" y1="24" x2="46" y2="264" stroke="#475569" stroke-width="1.3" />
+
+            <!-- Y Labels -->
+            <g font-size="9.5" fill="#475569" text-anchor="end">
+              <text x="40" y="28">10</text>
+              <text x="40" y="68">9</text>
+              <text x="40" y="108">8</text>
+              <text x="40" y="148">7</text>
+              <text x="40" y="188">6</text>
+              <text x="40" y="228">5</text>
+              <text x="40" y="268">4</text>
+            </g>
+            <text x="13" y="144" transform="rotate(-90 13 144)" text-anchor="middle" font-size="10" font-weight="700" fill="#0b3954">Convenience Score ↑</text>
+
+            <!-- X Labels -->
+            <g font-size="9.5" fill="#475569" text-anchor="middle">
+              <text x="46" y="280">$3.5k</text>
+              <text x="118.3" y="280">$4.0k</text>
+              <text x="190.5" y="280">$4.5k</text>
+              <text x="262.8" y="280">$5.0k</text>
+              <text x="335.1" y="280">$5.5k</text>
+            </g>
+            <text x="205" y="302" text-anchor="middle" font-size="10" font-weight="700" fill="#0b3954">Total Flight Cost for 6 Travelers →</text>
+
+            <!-- Connector United (88.4, 112) to Delta FLL (266, 44) -->
+            <line x1="106" y1="105" x2="246" y2="51" stroke="#e76f51" stroke-width="1.8" stroke-dasharray="5,3" />
+            <rect x="132" y="65" width="90" height="20" rx="10" fill="#e76f51" />
+            <text x="177" y="78.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">+$1,230 gap</text>
+
+            <!-- 1. United FLL ($3,793, 7.8) => x=88.4, y=112 -->
+            <g class="flight-dot active" data-id="united-fll" tabindex="0">
+              <circle cx="88.4" cy="112" r="20" fill="#15803d" stroke="#ffffff" stroke-width="2.5" />
+              <text x="88.4" y="110" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">UA</text>
+              <text x="88.4" y="121" text-anchor="middle" font-size="8" font-weight="700" fill="#dcfce7">$3.79k</text>
+              <text x="88.4" y="143" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">United FLL</text>
+            </g>
+
+            <!-- 2. Delta FLL ($5,022, 9.5) => x=266, y=44 -->
+            <g class="flight-dot" data-id="delta-fll" tabindex="0">
+              <circle cx="266" cy="48" r="21" fill="#0b3954" stroke="#ffffff" stroke-width="2.5" />
+              <text x="266" y="46" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">DL</text>
+              <text x="266" y="57" text-anchor="middle" font-size="8" font-weight="700" fill="#bae6fd">$5.02k</text>
+              <text x="266" y="80" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0b3954">Delta FLL</text>
+            </g>
+
+            <!-- 3. Delta DJT ($5,442, 8.6) => x=326.7, y=88 -->
+            <g class="flight-dot" data-id="delta-djt" tabindex="0">
+              <circle cx="326.7" cy="92" r="17" fill="#087e8b" stroke="#ffffff" stroke-width="2.5" />
+              <text x="326.7" y="90" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">DJT</text>
+              <text x="326.7" y="100" text-anchor="middle" font-size="7.5" font-weight="700" fill="#cffafe">$5.44k</text>
+              <text x="326.7" y="120" text-anchor="middle" font-size="8.5" font-weight="700" fill="#087e8b">West Palm</text>
+            </g>
+
+            <!-- 4. Delta MIA Low ($4,458, 6.8) => x=184.5, y=152 -->
+            <g class="flight-dot" data-id="delta-mia" tabindex="0">
+              <circle cx="184.5" cy="152" r="17" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
+              <text x="184.5" y="150" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">DL*</text>
+              <text x="184.5" y="160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fef3c7">$4.46k</text>
+              <text x="184.5" y="180" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a6700">Delta MIA*</text>
+            </g>
+
+            <!-- 5. American MIA ($4,026, 5.5) => x=122, y=204 -->
+            <g class="flight-dot" data-id="aa-mia" tabindex="0">
+              <circle cx="122" cy="204" r="17" fill="#e76f51" stroke="#ffffff" stroke-width="2.5" />
+              <text x="122" y="202" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">AA</text>
+              <text x="122" y="212" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ffedd5">$4.03k</text>
+              <text x="122" y="232" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b84226">AA MIA (Late)</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Inspector -->
+        <aside class="inspector" id="inspector">
+          <div class="inspector-top">
             <div>
-              <span class="block text-[10px] font-bold uppercase tracking-wider text-seafoam/85">Per Person</span>
-              <span id="budget-per-person" class="font-serif text-xl sm:text-2xl font-bold text-coralSoft">$0</span>
+              <div class="inspector-kicker" id="ins-tag">★ Best Value Sweet Spot</div>
+              <h3 id="ins-title">United 1-Stop → FLL</h3>
+              <small id="ins-pp" style="color:var(--muted); font-size:0.76rem;">$632/pp • Economy Standard</small>
             </div>
-            <div class="h-8 w-px bg-white/20"></div>
             <div>
-              <span class="block text-[10px] font-bold uppercase tracking-wider text-seafoam/85">Per Night (6 nt)</span>
-              <span id="budget-per-night" class="font-serif text-xl sm:text-2xl font-bold text-seafoam">$0</span>
+              <div class="inspector-price" id="ins-price">$3,793</div>
+              <div style="text-align:right;"><span class="score-pill" id="ins-score">7.8 / 10</span></div>
+            </div>
+          </div>
+
+          <ul class="stat-list">
+            <li><span class="lbl">Sat 3/20 Outbound</span><strong id="ins-out">7:30a–3:47p (1h 39m IAH)</strong></li>
+            <li><span class="lbl">Est. Lago Mar Arrival</span><strong id="ins-arr">5:00 – 5:30 PM</strong></li>
+            <li><span class="lbl">Fri 3/26 Return</span><strong id="ins-ret">11:06a–5:17p (1 stop)</strong></li>
+            <li><span class="lbl">Airport → Resort</span><strong id="ins-drive">~15 min (FLL)</strong></li>
+          </ul>
+
+          <div class="meter-group">
+            <div>
+              <div class="meter-label"><span>Cost Efficiency</span><span id="m-cost-txt">95%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="m-cost" style="width:95%; background:#15803d;"></div></div>
+            </div>
+            <div>
+              <div class="meter-label"><span>Travel Simplicity</span><span id="m-simple-txt">72%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="m-simple" style="width:72%;"></div></div>
+            </div>
+            <div>
+              <div class="meter-label"><span>Beach Time Preserved</span><span id="m-beach-txt">75%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="m-beach" style="width:75%;"></div></div>
+            </div>
+          </div>
+
+          <div class="verdict-box" id="ins-verdict">
+            <strong>Takeaway:</strong> Best value. Saves $1,230 while still landing at Lago Mar by ~5:15 PM with a safe Houston layover, free carry-ons, and $0 change fees.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WHAT DOES +$1,230 BUY? -->
+    <section class="card" id="compare">
+      <div class="card-header">
+        <h2 class="card-title">2. What Does the Extra $1,230 Buy?</h2>
+        <p class="card-subtitle">United ($3,793) vs. Delta ($5,022) — the exact trade-offs side-by-side.</p>
+      </div>
+
+      <div class="gap-pill">⚖️ $1,230 Upgrade Gap ($205 per person)</div>
+
+      <div class="tradeoff-list">
+        <div class="tb-card">
+          <div class="tb-head">
+            <span>⏱️ Round-Trip Travel Time</span>
+            <small style="color:var(--ocean-deep);">Delta saves 6h 53m</small>
+          </div>
+          <div class="tb-pair">
+            <div>
+              <div class="tb-lbl"><span>United (1-stop each way)</span><strong>14h 28m</strong></div>
+              <div class="tb-track"><div class="fill-ua" style="width:92%;"></div></div>
+            </div>
+            <div>
+              <div class="tb-lbl"><span>Delta (Nonstop both ways)</span><strong>7h 35m</strong></div>
+              <div class="tb-track"><div class="fill-dl" style="width:48%;"></div></div>
             </div>
           </div>
         </div>
 
-        <div class="p-5 sm:p-7 space-y-6">
-          <!-- 1. Lodging Toggle -->
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-ocean">1. Lago Mar Lodging</span>
-              <span id="val-lodging" class="text-sm font-extrabold text-ocean">$7,163</span>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-2.5" id="lodging-options"></div>
+        <div class="tb-card">
+          <div class="tb-head">
+            <span>🌴 Bonus Beach Time on Friday</span>
+            <small style="color:var(--ocean-deep);">Delta adds +7 hrs</small>
           </div>
-
-          <!-- 2. Flights Toggle -->
-          <div class="space-y-2.5 pt-2 border-t border-ocean/10">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-ocean">2. Flights (6 Seats, Delta Main Classic)</span>
-              <span id="val-flights" class="text-sm font-extrabold text-ocean">$5,022</span>
+          <div class="tb-pair">
+            <div>
+              <div class="tb-lbl"><span>United (leave ~8:30 AM)</span><strong>~0 hrs</strong></div>
+              <div class="tb-track"><div class="fill-ua" style="width:8%;"></div></div>
             </div>
-            <div class="grid sm:grid-cols-3 gap-2.5" id="flight-options"></div>
-          </div>
-
-          <!-- 3 & 4. Sliders (Minivan + Food) -->
-          <div class="grid md:grid-cols-2 gap-5 pt-2 border-t border-ocean/10">
-            <!-- Minivan Slider -->
-            <div class="rounded-2xl bg-sand p-4 border border-ocean/10 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <label for="slider-car" class="text-xs font-bold uppercase tracking-wider text-ocean">3. Minivan Rental (FLL)</label>
-                <span id="val-car" class="text-sm font-extrabold text-ocean">$550</span>
-              </div>
-              <input type="range" id="slider-car" min="0" max="900" step="25" value="550" class="w-full" />
-              <div class="flex justify-between text-[11px] text-ink/60 font-medium">
-                <span>$0 (Uber XL only)</span>
-                <span>$550 typical</span>
-                <span>$900 peak</span>
-              </div>
-            </div>
-
-            <!-- Food Slider -->
-            <div class="rounded-2xl bg-sand p-4 border border-ocean/10 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <label for="slider-food" class="text-xs font-bold uppercase tracking-wider text-ocean">4. Food &amp; Groceries (6 Days)</label>
-                <span id="val-food" class="text-sm font-extrabold text-ocean">$1,050</span>
-              </div>
-              <input type="range" id="slider-food" min="600" max="1500" step="50" value="1050" class="w-full" />
-              <div class="flex justify-between text-[11px] text-ink/60 font-medium">
-                <span>$600 (Heavy Publix)</span>
-                <span>$1,050 balanced</span>
-                <span>$1,500 (More dining out)</span>
-              </div>
+            <div>
+              <div class="tb-lbl"><span>Delta (leave ~3:45 PM)</span><strong>~7 hrs</strong></div>
+              <div class="tb-track"><div class="fill-dl" style="width:95%;"></div></div>
             </div>
           </div>
+        </div>
 
-          <!-- 5. Optional Add-Ons -->
-          <div class="space-y-3 pt-2 border-t border-ocean/10">
-            <span class="text-xs font-bold uppercase tracking-wider text-ocean block">5. Optional Add-Ons</span>
-            <div class="grid md:grid-cols-2 gap-3">
-              <!-- Everglades Card -->
-              <div class="rounded-2xl bg-seafoam/40 border border-ocean/15 p-4 space-y-2.5">
-                <label class="flex items-start gap-3 cursor-pointer">
-                  <input type="checkbox" id="chk-everglades" class="mt-0.5 w-4 h-4 rounded accent-ocean cursor-pointer" />
-                  <span class="text-xs sm:text-sm font-bold text-ocean leading-snug">
-                    Everglades Airboat Tour
-                    <span id="everglades-price-label" class="text-coral ml-1">(+$180)</span>
-                  </span>
-                </label>
-                <div id="everglades-tier-btns" class="pl-7 flex flex-wrap gap-1.5">
-                  <button type="button" data-ev="sawgrass" class="ev-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition-all">Sawgrass ($180)</button>
-                  <button type="button" data-ev="holiday" class="ev-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition-all">Holiday Park ($245)</button>
-                </div>
-              </div>
-
-              <!-- Travel Insurance Card -->
-              <div class="rounded-2xl bg-coralSoft/60 border border-coral/25 p-4 flex items-center">
-                <label class="flex items-start gap-3 cursor-pointer w-full">
-                  <input type="checkbox" id="chk-insurance" class="mt-0.5 w-4 h-4 rounded accent-coral cursor-pointer" />
-                  <span class="text-xs sm:text-sm font-bold text-ocean leading-snug">
-                    Standalone Travel Insurance
-                    <span class="text-coral ml-1">(+$450 est.)</span>
-                    <span class="block text-[11px] font-normal text-ink/70 mt-0.5">Covers trip cancellation/delay gap on current cards</span>
-                  </span>
-                </label>
-              </div>
+        <div class="tb-card">
+          <div class="tb-head">
+            <span>🌅 Saturday Check-In Arrival</span>
+            <small style="color:var(--green);">United ~1.5h earlier</small>
+          </div>
+          <div class="tb-pair">
+            <div>
+              <div class="tb-lbl"><span>United (7:30 AM start)</span><strong>~5:15 PM</strong></div>
+              <div class="tb-track"><div class="fill-ua" style="width:88%;"></div></div>
             </div>
+            <div>
+              <div class="tb-lbl"><span>Delta (12:35 PM start)</span><strong>~6:40 PM</strong></div>
+              <div class="tb-track"><div class="fill-dl" style="width:74%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tb-card">
+          <div class="tb-head">
+            <span>💵 What Else $1,230 Pays For</span>
+            <small style="color:var(--green);">Kept in budget</small>
+          </div>
+          <p style="font-size:0.83rem; color:var(--muted);">
+            United's savings cover your <strong>entire minivan rental (~$650)</strong> + <strong>3rd-party trip insurance (~$350–$450)</strong> + family dinners, while still giving you free carry-ons, seats together, and $0 change fees.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DOOR-TO-DOOR TIMELINE -->
+    <section class="card" id="timeline">
+      <div class="card-header">
+        <h2 class="card-title">3. Door-to-Door Travel Day</h2>
+        <p class="card-subtitle">Includes flights, layovers, rental car pickup, and drive to Lago Mar.</p>
+      </div>
+
+      <div class="seg-tabs">
+        <button class="tl-tab active" data-day="sat">Sat 3/20 (To Resort)</button>
+        <button class="tl-tab" data-day="fri">Fri 3/26 (Home)</button>
+      </div>
+
+      <!-- Saturday -->
+      <div class="timeline-list" id="tl-sat">
+        <div class="tl-item">
+          <div class="tl-item-top"><strong>United → FLL ($3,793)</strong><span style="color:var(--green); font-weight:800;">Resort ~5:15 PM</span></div>
+          <div class="tl-axis">
+            <div class="tl-seg seg-fly" style="left:8%; width:16%;">MSP→IAH</div>
+            <div class="tl-seg seg-lay" style="left:24%; width:9%;">1h39</div>
+            <div class="tl-seg seg-fly" style="left:33%; width:16%;">IAH→FLL</div>
+            <div class="tl-seg seg-drv" style="left:49%; width:9%;">Car</div>
+          </div>
+          <div class="tl-axis-scale"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-item-top"><strong>Delta → FLL ($5,022)</strong><span style="color:var(--ocean-deep); font-weight:800;">Resort ~6:40 PM</span></div>
+          <div class="tl-axis">
+            <div class="tl-seg seg-fly" style="left:36%; width:20%;">Nonstop 3h35m</div>
+            <div class="tl-seg seg-drv" style="left:56%; width:9%;">Car</div>
+          </div>
+          <div class="tl-axis-scale"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-item-top"><strong>Delta → West Palm ($5,442)</strong><span style="color:var(--ocean-mid); font-weight:800;">Resort ~4:35 PM</span></div>
+          <div class="tl-axis">
+            <div class="tl-seg seg-fly" style="left:23%; width:20%;">Nonstop 3h36m</div>
+            <div class="tl-seg seg-drv" style="left:43%; width:11%;">Car+1h</div>
+          </div>
+          <div class="tl-axis-scale"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-item-top"><strong>Delta → MIA Low* ($4,458)</strong><span style="color:#9a6700; font-weight:800;">Resort ~7:15 PM</span></div>
+          <div class="tl-axis">
+            <div class="tl-seg seg-fly" style="left:36%; width:20%;">Nonstop 3h35m</div>
+            <div class="tl-seg seg-drv" style="left:56%; width:12%;">Car+50m</div>
+          </div>
+          <div class="tl-axis-scale"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-item-top"><strong>American → MIA ($4,026)</strong><span style="color:var(--coral); font-weight:800;">Resort ~9:10 PM</span></div>
+          <div class="tl-axis">
+            <div class="tl-seg seg-fly" style="left:46%; width:21%;">Nonstop 3h49m</div>
+            <div class="tl-seg seg-late" style="left:67%; width:13%;">Car+50m</div>
+          </div>
+          <div class="tl-axis-scale"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+        </div>
+      </div>
+
+      <!-- Friday -->
+      <div class="timeline-list" id="tl-fri" style="display:none;">
+        <div class="tl-item">
+          <div class="tl-item-top"><strong>United → FLL ($3,793)</strong><span style="color:var(--green); font-weight:800;">Home ~7:00 PM</span></div>
+          <div class="tl-axis">
+            <div class="tl-seg seg-drv" style="left:3%; width:13%;">FLL</div>
+            <div class="tl-seg seg-fly" style="left:16%; width:35%;">1-Stop → MSP (5:17p)</div>
+            <div class="tl-seg seg-drv" style="left:51%; width:9%;">Home</div>
+          </div>
+          <div class="tl-axis-scale"><span>8 AM</span><span>2 PM</span><span>8 PM</span><span>2 AM</span></div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-item-top"><strong>Delta → FLL ($5,022)</strong><span style="color:var(--ocean-deep); font-weight:800;">Home ~11:00 PM</span></div>
+          <div class="tl-axis">
+            <div class="tl-seg seg-drv" style="left:43%; width:14%;">Beach→FLL</div>
+            <div class="tl-seg seg-fly" style="left:57%; width:22%;">Nonstop (9:15p)</div>
+            <div class="tl-seg seg-drv" style="left:79%; width:9%;">Home</div>
+          </div>
+          <div class="tl-axis-scale"><span>8 AM</span><span>2 PM</span><span>8 PM</span><span>2 AM</span></div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-item-top"><strong>Delta → West Palm ($5,442)</strong><span style="color:var(--ocean-mid); font-weight:800;">Home ~8:30 PM</span></div>
+          <div class="tl-axis">
+            <div class="tl-seg seg-drv" style="left:25%; width:19%;">1h+DJT</div>
+            <div class="tl-seg seg-fly" style="left:44%; width:22%;">Nonstop (6:52p)</div>
+            <div class="tl-seg seg-drv" style="left:66%; width:9%;">Home</div>
+          </div>
+          <div class="tl-axis-scale"><span>8 AM</span><span>2 PM</span><span>8 PM</span><span>2 AM</span></div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-item-top"><strong>Delta → MIA Low* ($4,458)</strong><span style="color:#9a6700; font-weight:800;">Home ~5:15 PM</span></div>
+          <div class="tl-axis">
+            <div class="tl-seg seg-drv" style="left:0%; width:14%;">Exit</div>
+            <div class="tl-seg seg-fly" style="left:14%; width:33%;">1-Stop → MSP (3:31p)</div>
+            <div class="tl-seg seg-drv" style="left:47%; width:9%;">Home</div>
+          </div>
+          <div class="tl-axis-scale"><span>8 AM</span><span>2 PM</span><span>8 PM</span><span>2 AM</span></div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-item-top"><strong>American → MIA ($4,026)</strong><span style="color:var(--coral); font-weight:800;">Home ~2:00 AM</span></div>
+          <div class="tl-axis">
+            <div class="tl-seg seg-drv" style="left:58%; width:16%;">I-95+MIA</div>
+            <div class="tl-seg seg-late" style="left:74%; width:24%;">Lands 12:30 AM</div>
+          </div>
+          <div class="tl-axis-scale"><span>8 AM</span><span>2 PM</span><span>8 PM</span><span>2 AM</span></div>
+        </div>
+      </div>
+
+      <div class="tl-legend">
+        <span><i class="swatch" style="background:#0b4f6c;"></i> Flight</span>
+        <span><i class="swatch" style="background:#eab308;"></i> Layover</span>
+        <span><i class="swatch" style="background:#15803d;"></i> Car/Drive</span>
+        <span><i class="swatch" style="background:#e76f51;"></i> Late Night</span>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PRIORITY SLIDER & BUDGET -->
+    <section class="card" id="budget">
+      <div class="card-header">
+        <h2 class="card-title">4. Priority Slider &amp; Trip Budget</h2>
+        <p class="card-subtitle">Drag with your thumb to see how flight choice impacts the full trip.</p>
+      </div>
+
+      <div class="slider-panel">
+        <div class="slider-rec" id="sliderRec" style="color:var(--green);">Pick: United 1-Stop → FLL (Best Value)</div>
+        <div class="slider-ends">
+          <span>💰 Save $1,230</span>
+          <span>✈️ Nonstop + Beach Day</span>
+        </div>
+        <input type="range" id="prioritySlider" min="0" max="100" value="35" aria-label="Budget vs comfort priority slider" />
+
+        <div class="budget-grid">
+          <div class="b-tile">
+            <div class="b-lbl">Flights (6)</div>
+            <div class="b-val" id="b-flights">$3,793</div>
+          </div>
+          <div class="b-tile">
+            <div class="b-lbl">Lago Mar (Booked)</div>
+            <div class="b-val">~$6,600</div>
+          </div>
+          <div class="b-tile">
+            <div class="b-lbl">Van + Insurance</div>
+            <div class="b-val">~$1,050</div>
+          </div>
+          <div class="b-tile total">
+            <div class="b-lbl">All-In Trip Core</div>
+            <div class="b-val" id="b-total">$11,443</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SECTION 4: QUICK-REFERENCE TRIP CHEAT SHEET                         -->
-    <!-- =================================================================== -->
-    <section id="cheatsheet" class="scroll-mt-20">
-      <div class="mb-4">
-        <span class="text-xs font-bold uppercase tracking-widest text-coral">At-a-Glance Reference</span>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ocean mt-0.5">Quick-Reference Trip Cheat Sheet</h2>
+    <!-- SECTION 5: ALL OPTIONS (Mobile Cards on iPhone, Table on Desktop) -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">5. All 5 Contenders (SW &amp; Frontier Cut)</h2>
+        <p class="card-subtitle">6 travelers round-trip from MSP • Mar 20–26, 2027.</p>
       </div>
 
-      <div class="grid lg:grid-cols-5 gap-6">
-        <!-- Which Card to Use Table -->
-        <div class="lg:col-span-3 bg-white rounded-3xl shadow-soft border border-ocean/10 overflow-hidden">
-          <div class="px-5 py-4 bg-seafoam/55 border-b border-ocean/10 flex items-center justify-between">
-            <h3 class="font-serif text-lg font-bold text-ocean">Which Card to Use</h3>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-ocean/70">Rewards &amp; Protection</span>
+      <!-- Mobile Stacked Cards -->
+      <div class="mobile-cards">
+        <div class="f-card best">
+          <div class="f-card-top">
+            <div><span class="badge badge-green">Best Value</span><div style="font-weight:800; color:var(--ocean-deep); margin-top:4px;">United → FLL (1-Stop)</div></div>
+            <div class="f-card-price">$3,793<div style="font-size:0.72rem; color:var(--muted); font-weight:600;">$632/pp • 7.8/10</div></div>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs sm:text-sm">
-              <thead>
-                <tr class="border-b border-ocean/10 text-[11px] uppercase tracking-wider text-ink/55 bg-sand/60">
-                  <th class="p-3.5 font-bold">Card</th>
-                  <th class="p-3.5 font-bold">Best Used For</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-ocean/10">
-                <tr>
-                  <td class="p-3.5 font-bold text-ocean whitespace-nowrap">Capital One</td>
-                  <td class="p-3.5 text-ink/85">Direct Lago Mar booking &mdash; apply rewards via <strong>Cover Travel Purchases</strong> within 90 days of charge posting.</td>
-                </tr>
-                <tr>
-                  <td class="p-3.5 font-bold text-ocean whitespace-nowrap">Amazon Prime Chase Visa</td>
-                  <td class="p-3.5 text-ink/85"><strong>Flights</strong> (baggage delay &amp; lost luggage protection) &amp; <strong>Minivan Rental</strong> (Auto Rental CDW).</td>
-                </tr>
-                <tr>
-                  <td class="p-3.5 font-bold text-ocean whitespace-nowrap">Sears / Citi ThankYou MC</td>
-                  <td class="p-3.5 text-ink/85"><strong>Publix groceries (3x)</strong>, <strong>17th St dining (3x)</strong>, and <strong>Gas (5x)</strong> during the trip.</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="f-card-grid">
+            <div><span>Sat Outbound</span>7:30a–3:47p (1h39 IAH)</div>
+            <div><span>Resort Arrival</span><strong>~5:15 PM</strong></div>
+            <div><span>Fri Return</span>11:06a–5:17p (1 stop)</div>
+            <div><span>Fare Class</span>Economy Standard</div>
           </div>
         </div>
 
-        <!-- Key Contacts & Logistics Card -->
-        <div class="lg:col-span-2 bg-white rounded-3xl shadow-soft border border-ocean/10 overflow-hidden flex flex-col">
-          <div class="px-5 py-4 bg-ocean text-white">
-            <h3 class="font-serif text-lg font-bold">Key Contacts &amp; Logistics</h3>
+        <div class="f-card">
+          <div class="f-card-top">
+            <div><span class="badge badge-blue">Best Comfort</span><div style="font-weight:800; color:var(--ocean-deep); margin-top:4px;">Delta → FLL (Nonstop)</div></div>
+            <div class="f-card-price">$5,022<div style="font-size:0.72rem; color:var(--muted); font-weight:600;">$837/pp • 9.5/10</div></div>
           </div>
-          <div class="p-5 space-y-3.5 text-xs sm:text-sm flex-1">
-            <div class="flex items-start justify-between gap-2 pb-3 border-b border-ocean/10">
-              <span class="font-bold text-ocean">Lago Mar Reservations</span>
-              <a href="tel:9545236511" class="font-bold text-coral hover:underline">954-523-6511</a>
-            </div>
-            <div class="pb-3 border-b border-ocean/10">
-              <span class="font-bold text-ocean block">Publix at The Harbor Shops</span>
-              <span class="text-ink/75">1940 Cordova Rd &bull; 2.2 mi (5-min drive)</span>
-            </div>
-            <div class="pb-3 border-b border-ocean/10">
-              <span class="font-bold text-ocean block">FLL Airport Distance</span>
-              <span class="text-ink/75">4–5 miles (~15 min) &bull; Free resort parking</span>
-            </div>
-            <div>
-              <span class="font-bold text-ocean block">Tracked Delta Nonstops</span>
-              <span class="text-ink/75">Primary: <strong>DL 1148</strong> (12:35p out / 6:15p back)<br />Backup: <strong>DL 2028</strong> (8:20a out)</span>
-            </div>
+          <div class="f-card-grid">
+            <div><span>Sat Outbound</span>12:35p–5:10p (Nonstop)</div>
+            <div><span>Resort Arrival</span><strong>~6:40 PM</strong></div>
+            <div><span>Fri Return</span>6:15p–9:15p (Nonstop)</div>
+            <div><span>Fare Class</span>Main Classic</div>
+          </div>
+        </div>
+
+        <div class="f-card">
+          <div class="f-card-top">
+            <div><span class="badge badge-gold">Low Option*</span><div style="font-weight:800; color:var(--ocean-deep); margin-top:4px;">Delta → MIA (Mixed)</div></div>
+            <div class="f-card-price">$4,458<div style="font-size:0.72rem; color:var(--muted); font-weight:600;">$743/pp* • 6.8/10</div></div>
+          </div>
+          <div class="f-card-grid">
+            <div><span>Sat Outbound</span>12:35p–5:10p (Nonstop)</div>
+            <div><span>Resort Arrival</span>~7:15 PM</div>
+            <div><span>Fri Return</span>10:35a–3:31p (1 stop)</div>
+            <div><span>Watch-Out</span>Likely Basic Economy</div>
+          </div>
+        </div>
+
+        <div class="f-card">
+          <div class="f-card-top">
+            <div><span class="badge badge-blue">Calm Airport</span><div style="font-weight:800; color:var(--ocean-deep); margin-top:4px;">Delta → West Palm (DJT)</div></div>
+            <div class="f-card-price">$5,442<div style="font-size:0.72rem; color:var(--muted); font-weight:600;">$907/pp • 8.6/10</div></div>
+          </div>
+          <div class="f-card-grid">
+            <div><span>Sat Outbound</span>10:10a–2:46p (Nonstop)</div>
+            <div><span>Resort Arrival</span>~4:35 PM (+1h drive)</div>
+            <div><span>Fri Return</span>3:51p–6:52p (Nonstop)</div>
+            <div><span>Watch-Out</span>+$420 over FLL</div>
+          </div>
+        </div>
+
+        <div class="f-card">
+          <div class="f-card-top">
+            <div><span class="badge badge-coral">Late Hours</span><div style="font-weight:800; color:var(--ocean-deep); margin-top:4px;">American → MIA (Nonstop)</div></div>
+            <div class="f-card-price">$4,026<div style="font-size:0.72rem; color:var(--muted); font-weight:600;">$671/pp • 5.5/10</div></div>
+          </div>
+          <div class="f-card-grid">
+            <div><span>Sat Outbound</span>2:15p–7:04p (Nonstop)</div>
+            <div><span>Resort Arrival</span>~9:10 PM</div>
+            <div><span>Fri Return</span>9:25p–12:30a+1</div>
+            <div><span>Watch-Out</span>Home ~2 AM Fri</div>
           </div>
         </div>
       </div>
 
-      <!-- Reset Utility (subtle footer row) -->
-      <div class="mt-8 flex flex-wrap items-center justify-between gap-3 text-xs text-ink/55">
-        <span>Spring Break 2027 &bull; Lago Mar Beach Resort &amp; Club &bull; Saved locally in your browser</span>
-        <button type="button" id="reset-all-btn" class="text-ocean/70 hover:text-coral font-semibold underline underline-offset-2">
-          Reset defaults
-        </button>
+      <!-- Desktop Table -->
+      <div class="desktop-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Option</th><th>Total (6)</th><th>Sat Outbound</th><th>Resort Arrival</th><th>Fri Return</th><th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="best-row">
+              <td><strong>United → FLL</strong> <span class="badge badge-green">Best Value</span></td>
+              <td><strong>$3,793</strong> ($632)</td><td>7:30a–3:47p (1h39 IAH)</td><td><strong>~5:15 PM</strong></td><td>11:06a–5:17p (1 stop)</td><td><strong>7.8</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Delta → FLL</strong> <span class="badge badge-blue">Best Comfort</span></td>
+              <td><strong>$5,022</strong> ($837)</td><td>12:35p–5:10p (Nonstop)</td><td><strong>~6:40 PM</strong></td><td>6:15p–9:15p (Nonstop)</td><td><strong>9.5</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Delta → MIA*</strong> <span class="badge badge-gold">Low Opt</span></td>
+              <td><strong>$4,458</strong> ($743*)</td><td>12:35p–5:10p (Nonstop)</td><td>~7:15 PM</td><td>10:35a–3:31p (1 stop)</td><td>6.8</td>
+            </tr>
+            <tr>
+              <td><strong>Delta → West Palm</strong></td>
+              <td><strong>$5,442</strong> ($907)</td><td>10:10a–2:46p (Nonstop)</td><td>~4:35 PM</td><td>3:51p–6:52p (Nonstop)</td><td>8.6</td>
+            </tr>
+            <tr>
+              <td><strong>American → MIA</strong></td>
+              <td><strong>$4,026</strong> ($671)</td><td>2:15p–7:04p (Nonstop)</td><td>~9:10 PM</td><td>9:25p–12:30a+1</td><td>5.5</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+      <p style="font-size:0.74rem; color:var(--muted); margin-top:10px;">
+        *Delta's $743/pp MIA option from third-party apps is likely Basic Economy (no free seat selection; $99 cancel fee).
+      </p>
     </section>
+
+    <!-- SECTION 6: HEATHER'S PICK + CHECKLIST -->
+    <section class="card" id="checklist-sec">
+      <div class="card-header">
+        <h2 class="card-title">💬 Quick Vote &amp; Next Steps</h2>
+        <p class="card-subtitle">Tap your preference below — saved right on your phone.</p>
+      </div>
+
+      <div class="vote-grid" id="voteGrid">
+        <button class="vote-btn" data-vote="united">💚 United FLL<br/>Save $1,230</button>
+        <button class="vote-btn" data-vote="delta">💙 Delta FLL<br/>Nonstop + Fri</button>
+        <button class="vote-btn" data-vote="wait">⏳ Wait for Jan<br/>Watch Alerts</button>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+      <ul class="check-list" id="checklist">
+        <li class="check-item"><input type="checkbox" id="c1" checked /><span><strong>Lago Mar Booked:</strong> Standard room &amp; 2-BR Oceanfront Suite secured on Discover.</span></li>
+        <li class="check-item"><input type="checkbox" id="c2" /><span><strong>Pick Flight Track:</strong> Book direct on United.com or Delta.com (skip Basic Economy &amp; airline checkout insurance).</span></li>
+        <li class="check-item"><input type="checkbox" id="c3" /><span><strong>Target Feb 18:</strong> Keep Google Flights alerts on; $0-fee repricing protects against January drops.</span></li>
+        <li class="check-item"><input type="checkbox" id="c4" /><span><strong>3rd-Party Insurance:</strong> Quote Squaremouth / Travel Insured / Allianz (Discover has no trip protection).</span></li>
+        <li class="check-item"><input type="checkbox" id="c5" /><span><strong>Reserve Minivan:</strong> Refundable FLL minivan + free loyalty lane (Alamo/National/Hertz).</span></li>
+      </ul>
+    </section>
+
   </main>
 
-  <!-- Hidden textarea for reliable iFrame clipboard copy -->
-  <textarea id="clipboard-buffer" class="sr-only" aria-hidden="true"></textarea>
+  <footer>
+    Spring Break 2027 • Lago Mar Beach Resort (v4 iPhone Edition)
+  </footer>
 
-  <!-- ===================================================================== -->
-  <!-- SELF-CONTAINED VANILLA JAVASCRIPT (LOCALSTORAGE + LIVE DASHBOARD)     -->
-  <!-- ===================================================================== -->
+  <!-- STICKY iPHONE BOTTOM NAV -->
+  <nav class="bottom-nav" aria-label="Quick sections">
+    <a class="nav-link active" href="#top"><span class="ico">🏖️</span><span>Top</span></a>
+    <a class="nav-link" href="#map"><span class="ico">📍</span><span>Map</span></a>
+    <a class="nav-link" href="#compare"><span class="ico">⚖️</span><span>$1,230</span></a>
+    <a class="nav-link" href="#timeline"><span class="ico">🕒</span><span>Times</span></a>
+    <a class="nav-link" href="#budget"><span class="ico">💰</span><span>Budget</span></a>
+  </nav>
+
   <script>
-    (function () {
-      'use strict';
+    const flights = {
+      "united-fll": {
+        tag: "★ Best Value Sweet Spot",
+        title: "United 1-Stop → FLL",
+        price: "$3,793",
+        pp: "$632/pp • Economy Standard",
+        score: "7.8 / 10",
+        out: "7:30a–3:47p (1h 39m IAH)",
+        arr: "5:00 – 5:30 PM",
+        ret: "11:06a–5:17p (1 stop)",
+        drive: "~15 min (FLL)",
+        costPct: 95, simplePct: 72, beachPct: 75,
+        verdict: "<strong>Takeaway:</strong> Best value. Saves $1,230 while still landing at Lago Mar by ~5:15 PM with a safe Houston layover, free carry-ons, and $0 change fees."
+      },
+      "delta-fll": {
+        tag: "★ Best Overall Comfort",
+        title: "Delta Nonstop → FLL",
+        price: "$5,022",
+        pp: "$837/pp • Main Classic",
+        score: "9.5 / 10",
+        out: "12:35p–5:10p (Nonstop)",
+        arr: "6:25 – 6:55 PM",
+        ret: "6:15p–9:15p (Nonstop)",
+        drive: "~15 min (FLL)",
+        costPct: 52, simplePct: 98, beachPct: 96,
+        verdict: "<strong>Takeaway:</strong> Zero-compromise comfort. No early wake-up, no stops, 15 min from Lago Mar, and a full bonus Friday at the beach for +$1,230."
+      },
+      "delta-mia": {
+        tag: "Delta Low Option (Watch Basic)",
+        title: "Delta → Miami (MIA)",
+        price: "$4,458",
+        pp: "$743/pp • Likely Basic*",
+        score: "6.8 / 10",
+        out: "12:35p–5:10p (Nonstop)",
+        arr: "6:55 – 7:35 PM",
+        ret: "10:35a–3:31p (1 stop)",
+        drive: "~45–55 min (MIA)",
+        costPct: 72, simplePct: 65, beachPct: 60,
+        verdict: "<strong>Takeaway:</strong> Looks cheaper than Delta FLL, but adds a 1-stop early Friday return and likely Basic Economy limits. United saves $665+ with better terms."
+      },
+      "delta-djt": {
+        tag: "Best Flight Hours, Extra Drive",
+        title: "Delta → West Palm (DJT)",
+        price: "$5,442",
+        pp: "$907/pp • Main Classic",
+        score: "8.6 / 10",
+        out: "10:10a–2:46p (Nonstop)",
+        arr: "4:20 – 4:55 PM",
+        ret: "3:51p–6:52p (Nonstop)",
+        drive: "~55–75 min (I-95)",
+        costPct: 35, simplePct: 84, beachPct: 88,
+        verdict: "<strong>Takeaway:</strong> Dream flight hours and calm airport, but costs $420 more than Delta FLL, adds an hour on I-95 each way, and has only 1 daily flight."
+      },
+      "aa-mia": {
+        tag: "Nonstop Budget (Late Hours)",
+        title: "American → Miami (MIA)",
+        price: "$4,026",
+        pp: "$671/pp • Main Cabin",
+        score: "5.5 / 10",
+        out: "2:15p–7:04p (Nonstop)",
+        arr: "8:50 – 9:30 PM",
+        ret: "9:25p–12:30a+1 (Nonstop)",
+        drive: "~45–55 min (MIA)",
+        costPct: 86, simplePct: 62, beachPct: 45,
+        verdict: "<strong>Takeaway:</strong> Saves ~$1,000 for nonstop flights, but late Saturday arrival (~9 PM) and landing after midnight Friday make it rough with four kids."
+      }
+    };
 
-      const STORAGE_KEY = 'lago_mar_2027_hub_v1';
+    function selectFlight(id) {
+      const f = flights[id];
+      if (!f) return;
+      document.getElementById("ins-tag").textContent = f.tag;
+      document.getElementById("ins-title").textContent = f.title;
+      document.getElementById("ins-price").textContent = f.price;
+      document.getElementById("ins-pp").textContent = f.pp;
+      document.getElementById("ins-score").textContent = f.score;
+      document.getElementById("ins-out").textContent = f.out;
+      document.getElementById("ins-arr").textContent = f.arr;
+      document.getElementById("ins-ret").textContent = f.ret;
+      document.getElementById("ins-drive").textContent = f.drive;
 
-      // Category metadata
-      const CATEGORIES = {
-        lodging: { label: 'Lodging', short: 'Resort', timeline: 'Now / Dec 2026', badge: 'bg-ocean text-white' },
-        flights: { label: 'Flights', short: 'Flights', timeline: 'Dec 2026 – Late Jan 2027', badge: 'bg-oceanLight text-white' },
-        car:     { label: 'Car & Insurance', short: 'Car & Insurance', timeline: 'Dec 2026 – Feb 2027', badge: 'bg-coral text-white' },
-        meals:   { label: 'Meals & Fun', short: 'Logistics', timeline: 'Feb – Mar 2027', badge: 'bg-seafoamDeep text-ocean' }
+      document.getElementById("m-cost").style.width = f.costPct + "%";
+      document.getElementById("m-cost-txt").textContent = f.costPct + "%";
+      document.getElementById("m-simple").style.width = f.simplePct + "%";
+      document.getElementById("m-simple-txt").textContent = f.simplePct + "%";
+      document.getElementById("m-beach").style.width = f.beachPct + "%";
+      document.getElementById("m-beach-txt").textContent = f.beachPct + "%";
+      document.getElementById("ins-verdict").innerHTML = f.verdict;
+
+      document.querySelectorAll(".flight-dot").forEach(el => el.classList.toggle("active", el.dataset.id === id));
+      document.querySelectorAll(".opt-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.id === id));
+    }
+
+    document.querySelectorAll(".flight-dot, .opt-btn").forEach(el => {
+      el.addEventListener("click", () => selectFlight(el.dataset.id));
+    });
+
+    // Timeline Tabs
+    document.querySelectorAll(".tl-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tl-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const day = tab.dataset.day;
+        document.getElementById("tl-sat").style.display = day === "sat" ? "grid" : "none";
+        document.getElementById("tl-fri").style.display = day === "fri" ? "grid" : "none";
+      });
+    });
+
+    // Priority Slider
+    const slider = document.getElementById("prioritySlider");
+    const recEl = document.getElementById("sliderRec");
+    const bFlights = document.getElementById("b-flights");
+    const bTotal = document.getElementById("b-total");
+    const baseOther = 6600 + 1050;
+
+    function updateSlider() {
+      const v = Number(slider.value);
+      let flightCost = 3793;
+      let label = "Pick: United 1-Stop → FLL (Best Value)";
+      let color = "#15803d";
+
+      if (v >= 60) {
+        flightCost = 5022;
+        label = "Pick: Delta Nonstop → FLL (Best Comfort)";
+        color = "#0b3954";
+      } else if (v >= 45) {
+        flightCost = 3793;
+        label = "Toss-Up: Watch Alerts for a January Dip";
+        color = "#9a6700";
+      }
+      recEl.textContent = label;
+      recEl.style.color = color;
+      bFlights.textContent = "$" + flightCost.toLocaleString();
+      bTotal.textContent = "$" + (flightCost + baseOther).toLocaleString();
+    }
+    slider.addEventListener("input", updateSlider);
+    updateSlider();
+
+    // Quick Vote persistence
+    const savedVote = localStorage.getItem("lagomar_v4_vote");
+    document.querySelectorAll(".vote-btn").forEach(btn => {
+      if (btn.dataset.vote === savedVote) btn.classList.add("picked");
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".vote-btn").forEach(b => b.classList.remove("picked"));
+        btn.classList.add("picked");
+        localStorage.setItem("lagomar_v4_vote", btn.dataset.vote);
+      });
+    });
+
+    // Checklist persistence
+    document.querySelectorAll("#checklist input[type='checkbox']").forEach(cb => {
+      const saved = localStorage.getItem("lagomar_v4_" + cb.id);
+      if (saved !== null) cb.checked = saved === "true";
+      const sync = () => {
+        cb.closest(".check-item").classList.toggle("done", cb.checked);
+        localStorage.setItem("lagomar_v4_" + cb.id, cb.checked);
       };
+      cb.addEventListener("change", sync);
+      sync();
+    });
 
-      // Pre-populated actionable tasks
-      const DEFAULT_TASKS = [
-        // Pre-checked milestones
-        { id: 't-resort-picked', cat: 'lodging', done: true, text: 'Choose Resort: Lago Mar Beach Resort & Club' },
-        { id: 't-flight-trackers', cat: 'flights', done: true, text: 'Set up Google Flights price trackers for Delta Main Classic' },
-
-        // Lodging (Now / Dec 2026)
-        { id: 't-l1', cat: 'lodging', done: false, text: 'Book 5-night Oceanfront 2-Bedroom Suite w/ Kitchenette (Sun 3/21 – Fri 3/26, ~$5,961 w/ tax) directly with Lago Mar.' },
-        { id: 't-l2', cat: 'lodging', done: false, text: 'Book 1-night arrival stay (Sat 3/20 – Sun 3/21, 2 Standard Rooms ~$1,202 est.) to front-load the room move.' },
-        { id: 't-l3', cat: 'lodging', done: false, text: 'Call Lago Mar Reservations (954-523-6511) to link both reservations, join the waitlist to extend the 2BR suite to Sat 3/20, and confirm exact kitchenette appliances.' },
-        { id: 't-l4', cat: 'lodging', done: false, text: 'Confirm Lago Mar’s deposit & cancellation deadline before applying Capital One rewards ("Cover Travel Purchases" within 90 days).' },
-
-        // Flights (Dec 2026 – Late Jan 2027)
-        { id: 't-f1', cat: 'flights', done: false, text: 'Monitor Google Flights alerts for Delta Main Classic nonstops (Primary: 12:35 PM DL1148 / 6:15 PM DL1148 at $2,511 for 3; Backup: 8:20 AM DL2028 at $2,781 for 3).' },
-        { id: 't-f2', cat: 'flights', done: false, text: 'Buy trigger: Book immediately if 12:35 PM pairing dips to $2,100–$2,250 for 3 ($4,200–$4,500 for 6), or lock in by mid-to-late January.' },
-        { id: 't-f3', cat: 'flights', done: false, text: 'Check 6-passenger vs. two 3-passenger reservations before checkout to avoid fare-bucket jumps (and call Delta to link if split).' },
-
-        // Car Rental & Protection (Dec 2026 – Feb 2027)
-        { id: 't-c1', cat: 'car', done: false, text: 'Book a refundable "Pay at Counter" minivan at FLL On-Airport Rental Car Center (Costco Travel for free 2nd driver, or Alamo/Enterprise/National).' },
-        { id: 't-c2', cat: 'car', done: false, text: 'Plug rental confirmation into AutoSlash to track drops 2–6 weeks before pickup.' },
-        { id: 't-c3', cat: 'car', done: false, text: 'Decide on Trip Cancellation/Delay protection (standalone travel insurance policy vs. opening a $95 travel card, since current cards lack trip cancellation).' },
-
-        // Meals, Outings & Pre-Trip (Feb – Mar 2027)
-        { id: 't-m1', cat: 'meals', done: false, text: 'Decide on Everglades Airboat & Wildlife Adventure (Sawgrass ~$166+tax or Holiday Park ~$228+tax) — ideal for Sunday’s 11 AM–4 PM room-move gap.' },
-        { id: 't-m2', cat: 'meals', done: false, text: 'Plan Sunday afternoon Publix grocery run at The Harbor Shops (1940 Cordova Rd, 5 min away) for breakfasts, snacks, and Pub Subs.' },
-        { id: 't-m3', cat: 'meals', done: false, text: 'Pack flat collapsible soft cooler for beach drinks/lunches.' }
-      ];
-
-      const DEFAULT_BUDGET = {
-        lodging: '6nt',        // '6nt' (7163) | '5nt' (5961)
-        flights: 'delta1235',  // 'delta1235' (5022) | 'target' (4350) | 'delta820' (5562)
-        car: 550,
-        food: 1050,
-        everglades: true,
-        evergladesTier: 'sawgrass', // 'sawgrass' (180) | 'holiday' (245)
-        insurance: false
-      };
-
-      const LODGING_OPTS = [
-        { id: '6nt', label: '6 Nights w/ Room Move', sub: '5nt 2BR Suite + 1nt arrival', price: 7163 },
-        { id: '5nt', label: '5 Nights Suite Only',   sub: 'Sun 3/21 – Fri 3/26',         price: 5961 }
-      ];
-
-      const FLIGHT_OPTS = [
-        { id: 'delta1235', label: 'Current Delta 12:35 PM', sub: 'DL1148 Main Classic', price: 5022 },
-        { id: 'target',    label: 'Target Buy Trigger',     sub: 'If Jan alert dips',   price: 4350 },
-        { id: 'delta820',  label: 'Delta 8:20 AM',          sub: 'DL2028 Main Classic', price: 5562 }
-      ];
-
-      // ===================================================================
-      // STATE & PERSISTENCE
-      // ===================================================================
-      let state = loadState();
-      let activeFilter = 'all';
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed.tasks) && parsed.budget) {
-              return parsed;
-            }
-          }
-        } catch (err) {
-          // Fallback to defaults if storage is unavailable
-        }
-        return {
-          tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
-          budget: Object.assign({}, DEFAULT_BUDGET)
-        };
-      }
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          // Ignore quota/private-mode storage errors
-        }
-      }
-
-      function fmt(n) {
-        return '$' + Math.round(n).toLocaleString('en-US');
-      }
-
-      function showToast(msg) {
-        const toast = document.getElementById('toast');
-        document.getElementById('toast-msg').textContent = msg;
-        toast.classList.remove('hidden');
-        toast.classList.add('flex');
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => {
-          toast.classList.add('hidden');
-          toast.classList.remove('flex');
-        }, 2800);
-      }
-
-      // ===================================================================
-      // RENDER: DASHBOARD PROGRESS & STATUS PILLS
-      // ===================================================================
-      function renderProgress() {
-        const total = state.tasks.length;
-        const done = state.tasks.filter(t => t.done).length;
-        const pct = total ? Math.round((done / total) * 100) : 0;
-
-        document.getElementById('overall-pct').textContent = pct + '%';
-        document.getElementById('overall-count').textContent = `${done} of ${total} tasks done`;
-        document.getElementById('overall-bar').style.width = pct + '%';
-
-        const pillKeys = ['lodging', 'flights', 'car', 'meals'];
-        document.getElementById('status-pills').innerHTML = pillKeys.map(k => {
-          const items = state.tasks.filter(t => t.cat === k);
-          const cDone = items.filter(t => t.done).length;
-          const allDone = items.length > 0 && cDone === items.length;
-          return `
-            <button type="button" data-pill-cat="${k}" class="text-left rounded-2xl p-3.5 border transition-all ${
-              allDone ? 'bg-seafoam border-ocean/30' : 'bg-sand border-ocean/12 hover:border-ocean/35'
-            }">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-ocean">${CATEGORIES[k].short}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
-                  allDone ? 'bg-ocean text-white' : 'bg-white text-ocean border border-ocean/15'
-                }">${cDone}/${items.length}</span>
-              </div>
-              <p class="text-[11px] text-ink/60 mt-1 truncate">${CATEGORIES[k].timeline}</p>
-            </button>
-          `;
-        }).join('');
-
-        document.querySelectorAll('[data-pill-cat]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            activeFilter = btn.dataset.pillCat;
-            renderTracker();
-            document.getElementById('tracker').scrollIntoView({ behavior: 'smooth' });
-          });
-        });
-      }
-
-      // ===================================================================
-      // RENDER: TO-DO TRACKER
-      // ===================================================================
-      function renderTracker() {
-        const filterOpts = [
-          { id: 'all', label: 'All' },
-          { id: 'lodging', label: 'Lodging' },
-          { id: 'flights', label: 'Flights' },
-          { id: 'car', label: 'Car & Insurance' },
-          { id: 'meals', label: 'Meals & Fun' }
-        ];
-
-        const tabsEl = document.getElementById('filter-tabs');
-        tabsEl.innerHTML = filterOpts.map(f => {
-          const active = activeFilter === f.id;
-          return `
-            <button type="button" role="tab" aria-selected="${active}" data-filter="${f.id}" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-              active ? 'bg-ocean text-white shadow-sm' : 'bg-white text-ocean border border-ocean/15 hover:border-ocean'
-            }">${f.label}</button>
-          `;
-        }).join('');
-
-        tabsEl.querySelectorAll('[data-filter]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            activeFilter = btn.dataset.filter;
-            renderTracker();
-          });
-        });
-
-        const visible = activeFilter === 'all'
-          ? state.tasks
-          : state.tasks.filter(t => t.cat === activeFilter);
-
-        const doneVisible = visible.filter(t => t.done).length;
-        document.getElementById('visible-count').textContent = `${doneVisible} of ${visible.length} completed`;
-
-        const groupsToShow = activeFilter === 'all'
-          ? ['lodging', 'flights', 'car', 'meals']
-          : [activeFilter];
-
-        const listEl = document.getElementById('task-list');
-        listEl.innerHTML = groupsToShow.map(catKey => {
-          const catTasks = visible.filter(t => t.cat === catKey);
-          if (!catTasks.length) return '';
-          const meta = CATEGORIES[catKey];
-          return `
-            <div class="space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-ocean/10">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${meta.badge}">${meta.label}</span>
-                  <span class="text-xs font-semibold text-ink/55">${meta.timeline}</span>
-                </div>
-                <span class="text-[11px] font-bold text-ocean/75">${catTasks.filter(t => t.done).length}/${catTasks.length} done</span>
-              </div>
-              <ul class="space-y-2">
-                ${catTasks.map(task => `
-                  <li class="flex items-start gap-3 p-3.5 rounded-2xl border transition-all ${
-                    task.done ? 'bg-seafoam/35 border-ocean/15' : 'bg-white border-ocean/12 hover:border-ocean/30'
-                  }">
-                    <input
-                      type="checkbox"
-                      id="chk-${task.id}"
-                      data-toggle="${task.id}"
-                      ${task.done ? 'checked' : ''}
-                      class="mt-0.5 w-5 h-5 rounded accent-ocean cursor-pointer shrink-0"
-                    />
-                    <label for="chk-${task.id}" class="flex-1 text-xs sm:text-sm leading-relaxed cursor-pointer ${
-                      task.done ? 'line-through text-ink/50' : 'text-ink font-medium'
-                    }">${escapeHtml(task.text)}</label>
-                    ${task.custom ? `
-                      <button type="button" data-del="${task.id}" aria-label="Delete custom task" class="text-xs font-bold text-ink/40 hover:text-coral px-1.5 py-0.5 rounded-lg transition-colors">&times;</button>
-                    ` : ''}
-                  </li>
-                `).join('')}
-              </ul>
-            </div>
-          `;
-        }).join('');
-
-        // Bind checkbox toggles
-        listEl.querySelectorAll('[data-toggle]').forEach(cb => {
-          cb.addEventListener('change', () => {
-            const item = state.tasks.find(t => t.id === cb.dataset.toggle);
-            if (item) {
-              item.done = cb.checked;
-              saveState();
-              renderProgress();
-              renderTracker();
-            }
-          });
-        });
-
-        // Bind custom task deletions
-        listEl.querySelectorAll('[data-del]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.tasks = state.tasks.filter(t => t.id !== btn.dataset.del);
-            saveState();
-            renderProgress();
-            renderTracker();
-          });
-        });
-      }
-
-      function escapeHtml(str) {
-        return str.replace(/[&<>"']/g, m => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[m]));
-      }
-
-      // ===================================================================
-      // RENDER: LIVE BUDGET ESTIMATOR
-      // ===================================================================
-      function calculateBudget() {
-        const b = state.budget;
-        const lodgingCost = (LODGING_OPTS.find(x => x.id === b.lodging) || LODGING_OPTS[0]).price;
-        const flightCost = (FLIGHT_OPTS.find(x => x.id === b.flights) || FLIGHT_OPTS[0]).price;
-        const carCost = Number(b.car) || 0;
-        const foodCost = Number(b.food) || 0;
-        const evCost = b.everglades ? (b.evergladesTier === 'holiday' ? 245 : 180) : 0;
-        const insCost = b.insurance ? 450 : 0;
-        const total = lodgingCost + flightCost + carCost + foodCost + evCost + insCost;
-        return { lodgingCost, flightCost, carCost, foodCost, evCost, insCost, total };
-      }
-
-      function renderBudget() {
-        const b = state.budget;
-        const calc = calculateBudget();
-
-        document.getElementById('budget-total').textContent = fmt(calc.total);
-        document.getElementById('budget-per-person').textContent = fmt(calc.total / 6);
-        document.getElementById('budget-per-night').textContent = fmt(calc.total / (b.lodging === '5nt' ? 5 : 6));
-
-        document.getElementById('val-lodging').textContent = fmt(calc.lodgingCost);
-        document.getElementById('val-flights').textContent = fmt(calc.flightCost);
-        document.getElementById('val-car').textContent = fmt(calc.carCost);
-        document.getElementById('val-food').textContent = fmt(calc.foodCost);
-
-        // Lodging buttons
-        const lBox = document.getElementById('lodging-options');
-        lBox.innerHTML = LODGING_OPTS.map(opt => {
-          const active = b.lodging === opt.id;
-          return `
-            <button type="button" data-lodging="${opt.id}" class="text-left p-3.5 rounded-2xl border-2 transition-all ${
-              active ? 'bg-seafoam/65 border-ocean shadow-card' : 'bg-sand/70 border-ocean/12 hover:border-ocean/35'
-            }">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs sm:text-sm font-bold text-ocean">${opt.label}</span>
-                <span class="text-xs sm:text-sm font-extrabold ${active ? 'text-coral' : 'text-ocean'}">${fmt(opt.price)}</span>
-              </div>
-              <span class="text-[11px] text-ink/65 block mt-0.5">${opt.sub}</span>
-            </button>
-          `;
-        }).join('');
-
-        lBox.querySelectorAll('[data-lodging]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.budget.lodging = btn.dataset.lodging;
-            saveState();
-            renderBudget();
-          });
-        });
-
-        // Flight buttons
-        const fBox = document.getElementById('flight-options');
-        fBox.innerHTML = FLIGHT_OPTS.map(opt => {
-          const active = b.flights === opt.id;
-          return `
-            <button type="button" data-flight="${opt.id}" class="text-left p-3.5 rounded-2xl border-2 transition-all ${
-              active ? 'bg-seafoam/65 border-ocean shadow-card' : 'bg-sand/70 border-ocean/12 hover:border-ocean/35'
-            }">
-              <span class="text-xs font-bold text-ocean block">${opt.label}</span>
-              <span class="text-sm font-extrabold ${active ? 'text-coral' : 'text-ocean'} block mt-0.5">${fmt(opt.price)}</span>
-              <span class="text-[11px] text-ink/60 block mt-0.5">${opt.sub}</span>
-            </button>
-          `;
-        }).join('');
-
-        fBox.querySelectorAll('[data-flight]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.budget.flights = btn.dataset.flight;
-            saveState();
-            renderBudget();
-          });
-        });
-
-        // Sync sliders & checkboxes
-        document.getElementById('slider-car').value = b.car;
-        document.getElementById('slider-food').value = b.food;
-        document.getElementById('chk-everglades').checked = b.everglades;
-        document.getElementById('chk-insurance').checked = b.insurance;
-
-        const isHoliday = b.evergladesTier === 'holiday';
-        document.getElementById('everglades-price-label').textContent = isHoliday ? '(+$245)' : '(+$180)';
-        document.getElementById('everglades-tier-btns').style.opacity = b.everglades ? '1' : '0.45';
-        document.querySelectorAll('.ev-btn').forEach(btn => {
-          const active = btn.dataset.ev === b.evergladesTier;
-          btn.className = active
-            ? 'ev-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-ocean text-white transition-all'
-            : 'ev-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-ocean border border-ocean/20 hover:border-ocean transition-all';
-        });
-      }
-
-      // ===================================================================
-      // COPY PROGRESS SUMMARY (FOR TEXTING CHRIS / HEATHER)
-      // ===================================================================
-      function copyProgressSummary() {
-        const total = state.tasks.length;
-        const done = state.tasks.filter(t => t.done).length;
-        const pct = total ? Math.round((done / total) * 100) : 0;
-        const calc = calculateBudget();
-        const nextTasks = state.tasks.filter(t => !t.done).slice(0, 3);
-
-        const lines = [
-          `LAGO MAR 2027 PLANNING UPDATE (Mar 20–26)`,
-          `Progress: ${done}/${total} tasks done (${pct}%)`,
-          `Est. All-In Budget: ${fmt(calc.total)} (${fmt(calc.total / 6)}/person)`,
-          `  • Lodging: ${fmt(calc.lodgingCost)}`,
-          `  • Flights (6): ${fmt(calc.flightCost)}`,
-          `  • Car + Food: ${fmt(calc.carCost + calc.foodCost)}`,
-          `  • Add-ons: ${fmt(calc.evCost + calc.insCost)}`,
-          ``,
-          nextTasks.length ? `Next Up:` : `All tasks complete!`
-        ];
-        nextTasks.forEach(t => lines.push(`- ${t.text}`));
-
-        const buf = document.getElementById('clipboard-buffer');
-        buf.value = lines.join('\n');
-        buf.select();
-        buf.setSelectionRange(0, buf.value.length);
-
-        try {
-          document.execCommand('copy');
-          showToast('Progress summary copied — ready to paste in Texts!');
-        } catch (err) {
-          showToast('Could not copy automatically — please try again.');
-        }
-      }
-
-      // ===================================================================
-      // INITIALIZE EVENTS
-      // ===================================================================
-      function init() {
-        // Add custom task form
-        document.getElementById('add-task-form').addEventListener('submit', e => {
-          e.preventDefault();
-          const input = document.getElementById('new-task-input');
-          const cat = document.getElementById('new-task-cat').value;
-          const text = input.value.trim();
-          if (!text) return;
-
-          state.tasks.push({
-            id: 'custom-' + Date.now(),
-            cat: cat,
-            done: false,
-            custom: true,
-            text: text
-          });
-          input.value = '';
-          saveState();
-          renderProgress();
-          renderTracker();
-          showToast('Custom task added!');
-        });
-
-        // Budget sliders & checkboxes
-        document.getElementById('slider-car').addEventListener('input', e => {
-          state.budget.car = Number(e.target.value);
-          saveState();
-          renderBudget();
-        });
-        document.getElementById('slider-food').addEventListener('input', e => {
-          state.budget.food = Number(e.target.value);
-          saveState();
-          renderBudget();
-        });
-        document.getElementById('chk-everglades').addEventListener('change', e => {
-          state.budget.everglades = e.target.checked;
-          saveState();
-          renderBudget();
-        });
-        document.querySelectorAll('.ev-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.budget.evergladesTier = btn.dataset.ev;
-            state.budget.everglades = true;
-            saveState();
-            renderBudget();
-          });
-        });
-        document.getElementById('chk-insurance').addEventListener('change', e => {
-          state.budget.insurance = e.target.checked;
-          saveState();
-          renderBudget();
-        });
-
-        // Copy buttons
-        document.getElementById('nav-copy-btn').addEventListener('click', copyProgressSummary);
-        document.getElementById('hero-copy-btn').addEventListener('click', copyProgressSummary);
-
-        // Reset defaults
-        document.getElementById('reset-all-btn').addEventListener('click', () => {
-          state = {
-            tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
-            budget: Object.assign({}, DEFAULT_BUDGET)
-          };
-          saveState();
-          renderProgress();
-          renderTracker();
-          renderBudget();
-          showToast('Dashboard reset to default tasks and budget.');
-        });
-
-        renderProgress();
-        renderTracker();
-        renderBudget();
-      }
-
-      window.addEventListener('DOMContentLoaded', init);
-    })();
+    // Bottom nav active highlight
+    document.querySelectorAll(".nav-link").forEach(link => {
+      link.addEventListener("click", () => {
+        document.querySelectorAll(".nav-link").forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
   </script>
 </body>
 </html>
