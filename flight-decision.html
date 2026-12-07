@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spring Break 2027 — Flight &amp; Minivan Decision Guide</title>
+  <title>Lago Mar Spring Break 2027: Flight &amp; Minivan Decision Guide</title>
   <style>
     /* =====================================================================
        CALM COASTAL DESIGN SYSTEM & SELF-CONTAINED LAYOUT
@@ -247,12 +247,12 @@
       gap: 12px;
     }
 
-    .matchup-box.fll-winner {
+    .matchup-box.djt-winner {
       background: var(--surface-teal);
       border-color: var(--teal-main);
     }
 
-    .matchup-box.djt-runnerup {
+    .matchup-box.fll-runnerup {
       background: var(--surface-amber);
       border-color: var(--amber-main);
     }
@@ -264,11 +264,11 @@
       color: var(--text-navy);
     }
 
-    .matchup-box.fll-winner .matchup-price-big {
+    .matchup-box.djt-winner .matchup-price-big {
       color: var(--teal-dark);
     }
 
-    .matchup-box.djt-runnerup .matchup-price-big {
+    .matchup-box.fll-runnerup .matchup-price-big {
       color: var(--amber-dark);
     }
 
@@ -551,13 +551,55 @@
     }
 
     .split-callout {
-      background: var(--surface-amber);
-      border: 1px solid var(--border-amber);
+      background: var(--surface-teal);
+      border: 1px solid var(--border-teal);
       border-radius: var(--radius-md);
-      padding: 11px 14px;
+      padding: 12px 14px;
       font-size: 13px;
-      color: var(--amber-dark);
+      color: var(--text-navy);
       margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .split-toggle-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-teal);
+    }
+
+    .split-btn {
+      min-height: 40px;
+      padding: 6px 8px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-slate);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .split-btn:hover {
+      background: var(--surface-teal);
+    }
+
+    .split-btn.active {
+      background: var(--teal-main);
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(13, 148, 136, 0.25);
     }
 
     .tradeoff-note {
@@ -616,7 +658,7 @@
       background: var(--surface-teal);
     }
 
-    .comp-table tr.row-djt2 {
+    .comp-table tr.row-fll2 {
       background: var(--surface-amber);
     }
 
@@ -837,84 +879,84 @@
           <path d="M2 18c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 3.5-2.5 4-1.5" stroke-linecap="round"/>
           <path d="M12 2v7" stroke-linecap="round"/>
         </svg>
-        <span>Spring Break 2027 Decision Guide</span>
+        <span>Spring Break 2027 &bull; DJT Default Leader</span>
       </div>
 
-      <h1 class="hero-title">Chris &amp; Heather &mdash; Lago Mar Flight &amp; Minivan Guide</h1>
+      <h1 class="hero-title">Lago Mar Spring Break 2027: Flight &amp; Minivan Decision Guide</h1>
       <p class="hero-subtitle">
-        March 20&ndash;26, 2027 &middot; 6 Travelers &middot; Lago Mar Beach Resort &amp; Club, Fort Lauderdale, FL
+        March 20&ndash;26, 2027 &middot; 6 Travelers (Chris, Heather &amp; 4 Kids) &middot; Delta Main Classic Round-Trips
       </p>
 
       <div class="context-pills">
         <span class="context-pill">✈️ Delta Main Classic (All 6)</span>
         <span class="context-pill amber-pill">💳 Delta Gold: Free Checked Bags + 2x Miles</span>
-        <span class="context-pill">🏨 Check-in 4:00 PM / Check-out 11:00 AM</span>
-        <span class="context-pill">🚗 FLL ~15 min &middot; DJT ~55 min via I-95</span>
+        <span class="context-pill">🏨 Lago Mar: 4:00 PM Check-In / 11:00 AM Check-Out</span>
+        <span class="context-pill">🚗 DJT ~55 min via I-95 &middot; FLL ~15 min</span>
       </div>
     </header>
 
     <!-- ===================================================================
-         1. TOP SUMMARY CALLOUT: #1 FLL VALUE VS #2 DJT (3+3 SPLIT)
+         1. TOP SUMMARY CALLOUT: #1 DJT (4+2 SPLIT) VS #2 FLL VALUE
          =================================================================== -->
     <section class="surface-card stack-md" aria-labelledby="top-summary-title">
       <div class="section-head" style="margin-bottom: 2px;">
         <div>
-          <span class="badge badge-teal" style="margin-bottom: 6px;">Top Head-to-Head</span>
-          <h2 id="top-summary-title" class="section-title">#1 FLL Value vs. #2 DJT Best of Both (3+3 Split)</h2>
+          <span class="badge badge-teal" style="margin-bottom: 6px;">New #1 Default Winner</span>
+          <h2 id="top-summary-title" class="section-title">#1 DJT Best of Both (4+2 Split) vs. #2 FLL Value</h2>
           <p class="section-desc">
-            Comparing our lowest-cost Fort Lauderdale round-trip against our split-booking West Palm Beach option.
+            FLL jumped +$300 to $4,216 while DJT released a 4th lower-bucket seat and a $327.23 Budget van&mdash;making DJT cheaper all-in with better flight hours.
           </p>
         </div>
-        <span class="badge badge-emerald">📉 Google Flights: $1,111 Below Usual on #1</span>
+        <span class="badge badge-emerald">🏆 DJT Saves $267.67 All-In vs. FLL</span>
       </div>
 
       <div class="matchup-grid">
-        <!-- #1 FLL Value -->
-        <div class="matchup-box fll-winner">
+        <!-- #1 DJT 4+2 Split -->
+        <div class="matchup-box djt-winner">
           <div class="stack-sm">
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <span class="badge badge-teal">#1 Recommended</span>
-              <span class="badge badge-emerald">Lowest All-In &amp; 15-Min Drive</span>
+              <span class="badge badge-teal">#1 Default Leader</span>
+              <span class="badge badge-emerald">Lowest All-In &amp; Best Hours</span>
             </div>
-            <div style="font-size: 16px; font-weight: 800;">FLL (Nonstop Out / 1-Stop Back) &mdash; Value</div>
+            <div style="font-size: 16px; font-weight: 800;">DJT (Nonstop Out / 1-Stop Back) &mdash; Best of Both (4+2 Split)</div>
             <div style="font-size: 13px; color: var(--text-slate);">
-              <strong>Flights (6):</strong> $3,915.66 ($652.61/pp)<br />
-              <strong>+ FLL Budget Van ($404.50):</strong> <strong>$4,320.16</strong><br />
-              <strong>+ FLL Avis Van ($421.34):</strong> <strong>$4,337.00</strong>
+              <strong>Flights (6, 4+2 Split):</strong> $4,025.60 ($670.93/pp avg &mdash; $2,550.40 + $1,475.20)<br />
+              <strong>+ DJT Budget Van ($327.23):</strong> <strong>$4,352.83</strong> ($0 down, free cancel)<br />
+              <strong>Schedule:</strong> 10:10a Sat nonstop (~4:30&ndash;4:45p Lago Mar) &middot; 10:23a Fri (~1h 15m ATL, ~7:15&ndash;7:30a resort exit)
             </div>
           </div>
           <div>
-            <div class="matchup-price-big">$4,320.16</div>
-            <div class="price-sub">Combined w/ FLL Budget ($4,337.00 w/ FLL Avis)</div>
+            <div class="matchup-price-big">$4,352.83</div>
+            <div class="price-sub">All-in w/ DJT Budget ($4,449.51 w/ DJT Avis) &middot; Saves $400 vs. 1-booking DJT</div>
           </div>
         </div>
 
-        <!-- #2 DJT 3+3 Split -->
-        <div class="matchup-box djt-runnerup">
+        <!-- #2 FLL Value -->
+        <div class="matchup-box fll-runnerup">
           <div class="stack-sm">
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <span class="badge badge-amber">#2 Contender (3+3 Split)</span>
-              <span class="badge badge-muted">+$132.67 w/ Budget Van</span>
+              <span class="badge badge-amber">#2 Runner-Up (1 Booking)</span>
+              <span class="badge badge-coral">+$267.67 More All-In</span>
             </div>
-            <div style="font-size: 16px; font-weight: 800;">DJT (Nonstop Out / 1-Stop Back) &mdash; Best of Both</div>
+            <div style="font-size: 16px; font-weight: 800;">FLL (Nonstop Out / 1-Stop Back) &mdash; Value</div>
             <div style="font-size: 13px; color: var(--text-slate);">
-              <strong>Flights (6, 3+3 Split):</strong> $4,125.60 ($1,912.80 + $2,212.80)<br />
-              <strong>+ DJT Budget Van ($327.23):</strong> <strong>$4,452.83</strong> (+$132.67 vs #1)<br />
-              <strong>+ DJT Avis Van ($423.91):</strong> <strong>$4,549.51</strong> (+$212.51 vs FLL+Avis)
+              <strong>Flights (6, 1 Booking):</strong> $4,216.00 ($702.67/pp &mdash; up +$300 from $3,915.66)<br />
+              <strong>+ FLL Budget Van ($404.50):</strong> <strong>$4,620.50</strong> (+$267.67 vs. #1 DJT)<br />
+              <strong>Schedule:</strong> 12:35p Sat nonstop (~6:15p Lago Mar) &middot; 8:35a Fri (3h 10m ATL, ~6:15a resort exit)
             </div>
           </div>
           <div>
-            <div class="matchup-price-big">$4,452.83</div>
-            <div class="price-sub">Combined w/ DJT Budget ($4,549.51 w/ DJT Avis)</div>
+            <div class="matchup-price-big">$4,620.50</div>
+            <div class="price-sub">All-in w/ FLL Budget ($4,637.34 w/ FLL Avis) &middot; 15-min airport drive</div>
           </div>
         </div>
       </div>
 
       <div class="budget-anchor-bar">
         <span>
-          <strong>Budget Context:</strong> Original early flight estimate was <strong>$3,593</strong> (~$599/pp); refined buy trigger is <strong>$4,200&ndash;$4,500</strong> (flights only).
+          <strong>Budget Context:</strong> Refined flight buy trigger is <strong>$4,200&ndash;$4,500</strong> (original early estimate: $3,593). DJT 4+2 flights (<strong>$4,025.60</strong>) sit <strong>$174.40 below</strong> our buy trigger.
         </span>
-        <span class="badge badge-teal">#1 Beats $4,200 Trigger by $284.34</span>
+        <span class="badge badge-teal">4+2 Split Saves $400 vs. $4,425.60</span>
       </div>
     </section>
 
@@ -927,7 +969,7 @@
           <div>
             <h2 id="flights-section-title" class="section-title">All 6 Ranked Delta Main Classic Flight Options</h2>
             <p class="section-desc">
-              Standard round-trip Main Classic fares for 6 travelers. Filter by airport and switch minivan anchors to compare live totals.
+              Standard round-trip Main Classic fares for 6 travelers. DJT is set as our default leader; toggle minivan anchors or filter by airport below.
             </p>
           </div>
         </div>
@@ -935,15 +977,15 @@
         <!-- Interactive Filter & Minivan Anchor Controls -->
         <div class="controls-panel">
           <div>
-            <span class="control-label">Minivan Anchor Set (Combined Totals &amp; Deltas)</span>
+            <span class="control-label">Minivan Anchor Set (Combined Totals &amp; vs. #1 DJT)</span>
             <div class="seg-group cols-3" role="group" aria-label="Minivan anchor set">
               <button type="button" class="seg-btn active" data-anchor="budget">
-                <span>Cheapest Budget</span>
-                <span class="seg-sub">$404.50 FLL / $327.23 DJT</span>
+                <span>Budget Best Rates</span>
+                <span class="seg-sub">$327.23 DJT / $404.50 FLL</span>
               </button>
               <button type="button" class="seg-btn" data-anchor="avis">
-                <span>Avis Pay-Later</span>
-                <span class="seg-sub">$421.34 FLL / $423.91 DJT</span>
+                <span>Avis Preferred</span>
+                <span class="seg-sub">$423.91 DJT / $421.34 FLL</span>
               </button>
               <button type="button" class="seg-btn" data-anchor="flights">
                 <span>Flights Only</span>
@@ -956,84 +998,37 @@
             <span class="control-label">Filter Flight Cards by Airport</span>
             <div class="seg-group cols-3" role="group" aria-label="Filter by airport">
               <button type="button" class="seg-btn active" data-filter="all">
-                <span>All Options</span>
-                <span class="seg-sub">Show all 6</span>
-              </button>
-              <button type="button" class="seg-btn" data-filter="FLL">
-                <span>FLL Only</span>
-                <span class="seg-sub">4 options</span>
+                <span>All (6)</span>
+                <span class="seg-sub">DJT Highlighted</span>
               </button>
               <button type="button" class="seg-btn" data-filter="DJT">
-                <span>DJT Only</span>
+                <span>DJT (Default Pick)</span>
                 <span class="seg-sub">2 options</span>
+              </button>
+              <button type="button" class="seg-btn" data-filter="FLL">
+                <span>FLL</span>
+                <span class="seg-sub">4 options</span>
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- OPTION #1: FLL (Nonstop Out / 1-Stop Back) — Value -->
-      <article class="flight-card is-top-pick" data-option="1" data-airport="FLL" tabindex="0">
+      <!-- OPTION #1 (DEFAULT RECOMMENDED): DJT (Nonstop Out / 1-Stop Back) — Best of Both (4+2 Split) -->
+      <article class="flight-card is-top-pick" data-option="1" data-airport="DJT" tabindex="0">
         <div class="card-top">
           <div>
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <span class="badge badge-teal">#1 Recommended</span>
-              <span class="badge badge-emerald">Best Value &middot; $1,111 Below Usual</span>
-              <span class="badge badge-muted">FLL &bull; ~15-Min Drive</span>
-            </div>
-            <h3 class="card-title">FLL (Nonstop Out / 1-Stop Back) &mdash; Value</h3>
-          </div>
-          <div class="price-block">
-            <div class="price-main">$3,915.66</div>
-            <div class="price-sub">$652.61 / person &middot; <span data-delta-opt="1">Baseline</span></div>
-            <div class="price-sub" data-allin-opt="1" style="color: var(--teal-dark); font-weight: 700;">All-in: $4,320.16</div>
-          </div>
-        </div>
-
-        <div class="legs-grid">
-          <div class="leg-box">
-            <div class="leg-meta">
-              <span>Sat, Mar 20 &bull; Outbound</span>
-              <span class="badge badge-emerald">Nonstop</span>
-            </div>
-            <div class="leg-times">12:35 PM &ndash; 5:10 PM</div>
-            <div class="leg-detail">DL 1148 &middot; MSP &rarr; FLL &middot; 3h 35m</div>
-            <div class="leg-drive">🚗 ~15-min drive from FLL to Lago Mar</div>
-          </div>
-          <div class="leg-box">
-            <div class="leg-meta">
-              <span>Fri, Mar 26 &bull; Return</span>
-              <span class="badge badge-amber">1-Stop ATL (3h 10m)</span>
-            </div>
-            <div class="leg-times">8:35 AM &ndash; 3:31 PM</div>
-            <div class="leg-detail">DL 1326 / DL 2825 &middot; 7h 56m total</div>
-            <div class="leg-drive" style="color: var(--amber-dark);">⏰ ~6:15 AM Fri resort departure</div>
-          </div>
-        </div>
-
-        <div class="tradeoff-note">
-          <span aria-hidden="true">💡</span>
-          <span>
-            <strong>Trade-off:</strong> Lowest all-in cost and quickest FLL airport transfer, but requires an early ~6:15 AM Friday departure from Lago Mar and a 3h 10m layover in Atlanta.
-          </span>
-        </div>
-      </article>
-
-      <!-- OPTION #2: DJT (Nonstop Out / 1-Stop Back) — Best of Both (3+3 Split) -->
-      <article class="flight-card" data-option="2" data-airport="DJT" tabindex="0">
-        <div class="card-top">
-          <div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <span class="badge badge-amber">#2 Contender (3+3 Split)</span>
-              <span class="badge badge-emerald">Saves $300 via 3+3 Split</span>
+              <span class="badge badge-teal">#1 Default Recommended</span>
+              <span class="badge badge-emerald" id="djt-split-badge">4+2 Split &bull; Saves $400</span>
               <span class="badge badge-muted">DJT &bull; ~55-Min I-95 Drive</span>
             </div>
-            <h3 class="card-title">DJT (Nonstop Out / 1-Stop Back) &mdash; Best of Both (3+3 Split)</h3>
+            <h3 class="card-title" id="djt-card-title">DJT (Nonstop Out / 1-Stop Back) &mdash; Best of Both (4+2 Split)</h3>
           </div>
           <div class="price-block">
-            <div class="price-main">$4,125.60</div>
-            <div class="price-sub">$687.60 / person avg &middot; <span data-delta-opt="2">+$132.67</span></div>
-            <div class="price-sub" data-allin-opt="2" style="color: var(--amber-dark); font-weight: 700;">All-in: $4,452.83</div>
+            <div class="price-main" id="djt-flight-price">$4,025.60</div>
+            <div class="price-sub" id="djt-pp-sub">$670.93 / person avg &middot; <span data-delta-opt="1">Baseline</span></div>
+            <div class="price-sub" data-allin-opt="1" style="color: var(--teal-dark); font-weight: 700;">All-in (DJT Budget): $4,352.83</div>
           </div>
         </div>
 
@@ -1054,37 +1049,152 @@
             </div>
             <div class="leg-times">10:23 AM &ndash; 3:31 PM</div>
             <div class="leg-detail">DL 1311 / DL 2825 &middot; 6h 08m total</div>
-            <div class="leg-drive">⏰ ~7:15&ndash;7:30 AM Fri resort departure</div>
+            <div class="leg-drive">⏰ ~7:15&ndash;7:30 AM Fri resort departure (1 hr later than FLL Value)</div>
           </div>
         </div>
 
-        <div class="split-callout">
-          <strong>3+3 Split Math:</strong> Two linked Delta Main Classic bookings &mdash; <strong>$1,912.80</strong> for 3 seats ($637.60/pp) + <strong>$2,212.80</strong> for 3 seats ($737.60/pp) = <strong>$4,125.60</strong> (saves $300 vs. 1-booking fallback of <strong>$4,425.60</strong>).
+        <!-- Interactive DJT Split Mode Switcher -->
+        <div class="split-callout" onclick="event.stopPropagation()">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+            <strong>Compare DJT Booking Splits (Main Classic):</strong>
+            <span style="font-size: 12px; color: var(--teal-dark); font-weight: 700;">4 seats @ $637.60/pp + 2 seats @ $737.60/pp</span>
+          </div>
+          <div class="split-toggle-row" role="group" aria-label="DJT split scenario">
+            <button type="button" class="split-btn active" data-split="4+2">
+              <span>4+2 Split (Best)</span>
+              <span>$4,025.60</span>
+            </button>
+            <button type="button" class="split-btn" data-split="3+3">
+              <span>3+3 Split</span>
+              <span>$4,125.60</span>
+            </button>
+            <button type="button" class="split-btn" data-split="6">
+              <span>Single 6-Pax</span>
+              <span>$4,425.60</span>
+            </button>
+          </div>
+          <div id="djt-split-note" style="font-size: 12.5px; color: var(--text-slate);">
+            <strong>Execution:</strong> Book 4 seats ($2,550.40) + 2 seats ($1,475.20) in Delta Main Classic, then link PNRs via Delta chat.
+          </div>
         </div>
 
         <div class="tradeoff-note">
-          <span aria-hidden="true">⚖️</span>
+          <span aria-hidden="true">🏆</span>
           <span>
-            <strong>Trade-off:</strong> Delivers both an early Saturday nonstop arrival and a short ~1h 15m Atlanta layover while beating both $4,455.66 FLL options on flights; adds ~55-min I-95 drive each way and two linked reservations.
+            <strong>Why It Wins:</strong> Lowest all-in total ($4,352.83 w/ Budget van), arrives Saturday afternoon right after check-in, cuts 2 hours off the Atlanta layover, and lets the family sleep in an extra hour Friday morning compared to FLL Value.
           </span>
         </div>
       </article>
 
-      <!-- OPTION #3: FLL (Nonstop Out / 1-Stop Back) — Balanced -->
-      <article class="flight-card" data-option="3" data-airport="FLL" tabindex="0">
+      <!-- OPTION #2: FLL (Nonstop Out / 1-Stop Back) — Value -->
+      <article class="flight-card" data-option="2" data-airport="FLL" tabindex="0">
         <div class="card-top">
           <div>
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <span class="badge badge-navy">#3 Contender</span>
-              <span class="badge badge-amber">Easier Friday Morning</span>
+              <span class="badge badge-amber">#2 FLL Runner-Up (1 Booking)</span>
+              <span class="badge badge-coral">Up +$300 from $3,915.66</span>
+              <span class="badge badge-muted">FLL &bull; ~15-Min Drive</span>
+            </div>
+            <h3 class="card-title">FLL (Nonstop Out / 1-Stop Back) &mdash; Value</h3>
+          </div>
+          <div class="price-block">
+            <div class="price-main">$4,216.00</div>
+            <div class="price-sub">$702.67 / person &middot; <span data-delta-opt="2">+$267.67 vs #1</span></div>
+            <div class="price-sub" data-allin-opt="2" style="color: var(--amber-dark); font-weight: 700;">All-in (FLL Budget): $4,620.50</div>
+          </div>
+        </div>
+
+        <div class="legs-grid">
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Sat, Mar 20 &bull; Outbound</span>
+              <span class="badge badge-emerald">Nonstop</span>
+            </div>
+            <div class="leg-times">12:35 PM &ndash; 5:10 PM</div>
+            <div class="leg-detail">DL 1148 &middot; MSP &rarr; FLL &middot; 3h 35m</div>
+            <div class="leg-drive">🚗 ~6:15 PM Lago Mar arrival (~15-min airport drive)</div>
+          </div>
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Fri, Mar 26 &bull; Return</span>
+              <span class="badge badge-amber">1-Stop ATL (3h 10m)</span>
+            </div>
+            <div class="leg-times">8:35 AM &ndash; 3:31 PM</div>
+            <div class="leg-detail">DL 1326 / DL 2825 &middot; 7h 56m total</div>
+            <div class="leg-drive" style="color: var(--amber-dark);">⏰ ~6:15 AM Fri resort departure</div>
+          </div>
+        </div>
+
+        <div class="tradeoff-note">
+          <span aria-hidden="true">💡</span>
+          <span>
+            <strong>Trade-off:</strong> Single reservation and a quick 15-minute hop from FLL to Lago Mar, but now costs $267.67 more all-in than #1 DJT while requiring a ~6:15 AM Friday departure and 3h 10m ATL layover.
+          </span>
+        </div>
+      </article>
+
+      <!-- OPTION #3: DJT All-Nonstop (3+3 Split) -->
+      <article class="flight-card" data-option="3" data-airport="DJT" tabindex="0">
+        <div class="card-top">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="badge badge-navy">#3 All-Nonstop Contender</span>
+              <span class="badge badge-amber">Full Fri Morning Until 11 AM</span>
+              <span class="badge badge-muted">DJT &bull; ~55-Min I-95 Drive</span>
+            </div>
+            <h3 class="card-title">DJT All-Nonstop (3+3 Split)</h3>
+          </div>
+          <div class="price-block">
+            <div class="price-main">$4,541.00</div>
+            <div class="price-sub">$757.00 / person &middot; <span data-delta-opt="3">+$515.40 vs #1</span></div>
+            <div class="price-sub" data-allin-opt="3" style="font-weight: 700;">All-in (DJT Budget): $4,868.23</div>
+          </div>
+        </div>
+
+        <div class="legs-grid">
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Sat, Mar 20 &bull; Outbound</span>
+              <span class="badge badge-emerald">Nonstop</span>
+            </div>
+            <div class="leg-times">10:10 AM &ndash; 2:46 PM</div>
+            <div class="leg-detail">DL 1606 &middot; MSP &rarr; DJT &middot; 3h 36m</div>
+            <div class="leg-drive">🏖️ ~4:30&ndash;4:45 PM Lago Mar arrival (~55-min I-95 drive)</div>
+          </div>
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Fri, Mar 26 &bull; Return</span>
+              <span class="badge badge-emerald">Nonstop</span>
+            </div>
+            <div class="leg-times">3:51 PM &ndash; 6:52 PM</div>
+            <div class="leg-detail">DL 1606 &middot; DJT &rarr; MSP &middot; 4h 01m</div>
+            <div class="leg-drive">🏨 Full Friday morning until 11:00 AM check-out + lunch</div>
+          </div>
+        </div>
+
+        <div class="tradeoff-note">
+          <span aria-hidden="true">🛫</span>
+          <span>
+            <strong>Trade-off:</strong> Nonstop both ways and zero Atlanta connection with a relaxed Friday morning through 11:00 AM check-out, for +$515.40 over #1 DJT.
+          </span>
+        </div>
+      </article>
+
+      <!-- OPTION #4: FLL (Nonstop Out / 1-Stop Back) — Balanced -->
+      <article class="flight-card" data-option="4" data-airport="FLL" tabindex="0">
+        <div class="card-top">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="badge badge-muted">#4 Contender (1 Booking)</span>
+              <span class="badge badge-amber">10:35 AM Fri Return</span>
               <span class="badge badge-muted">FLL &bull; ~15-Min Drive</span>
             </div>
             <h3 class="card-title">FLL (Nonstop Out / 1-Stop Back) &mdash; Balanced</h3>
           </div>
           <div class="price-block">
-            <div class="price-main">$4,455.66</div>
-            <div class="price-sub">$742.61 / person &middot; <span data-delta-opt="3">+$540.00</span></div>
-            <div class="price-sub" data-allin-opt="3" style="font-weight: 700;">All-in: $4,860.16</div>
+            <div class="price-main">$4,756.00</div>
+            <div class="price-sub">$792.67 / person &middot; <span data-delta-opt="4">+$807.67 vs #1</span></div>
+            <div class="price-sub" data-allin-opt="4" style="font-weight: 700;">All-in (FLL Budget): $5,160.50</div>
           </div>
         </div>
 
@@ -1112,26 +1222,26 @@
         <div class="tradeoff-note">
           <span aria-hidden="true">😴</span>
           <span>
-            <strong>Trade-off:</strong> Allows sleeping in ~2 hours later on Friday (~8:30 AM departure) with a quick 1h 10m ATL layover and short FLL drive, but arrives Saturday evening (~6:15 PM).
+            <strong>Trade-off:</strong> Short FLL drive and ~8:30 AM Friday departure with a 1h 10m ATL layover, but +$807.67 more all-in than #1 DJT while landing later on Saturday.
           </span>
         </div>
       </article>
 
-      <!-- OPTION #4: FLL (Nonstop Out / 1-Stop Back) — Early Sat -->
-      <article class="flight-card" data-option="4" data-airport="FLL" tabindex="0">
+      <!-- OPTION #5: FLL (Nonstop Out / 1-Stop Back) — Early Sat -->
+      <article class="flight-card" data-option="5" data-airport="FLL" tabindex="0">
         <div class="card-top">
           <div>
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <span class="badge badge-navy">#4 Contender</span>
+              <span class="badge badge-muted">#5 Contender (1 Booking)</span>
               <span class="badge badge-amber">4:00 PM Sat Check-In</span>
               <span class="badge badge-muted">FLL &bull; ~15-Min Drive</span>
             </div>
             <h3 class="card-title">FLL (Nonstop Out / 1-Stop Back) &mdash; Early Sat</h3>
           </div>
           <div class="price-block">
-            <div class="price-main">$4,455.66</div>
-            <div class="price-sub">$742.61 / person &middot; <span data-delta-opt="4">+$540.00</span></div>
-            <div class="price-sub" data-allin-opt="4" style="font-weight: 700;">All-in: $4,860.16</div>
+            <div class="price-main">$4,756.00</div>
+            <div class="price-sub">$792.67 / person &middot; <span data-delta-opt="5">+$807.67 vs #1</span></div>
+            <div class="price-sub" data-allin-opt="5" style="font-weight: 700;">All-in (FLL Budget): $5,160.50</div>
           </div>
         </div>
 
@@ -1159,54 +1269,7 @@
         <div class="tradeoff-note">
           <span aria-hidden="true">🏖️</span>
           <span>
-            <strong>Trade-off:</strong> Puts you at Lago Mar right at 4:00 PM check-in with a short FLL drive, but keeps the early ~6:15 AM Friday departure and 3h 10m Atlanta layover.
-          </span>
-        </div>
-      </article>
-
-      <!-- OPTION #5: DJT Nonstop (Split 3+3) -->
-      <article class="flight-card" data-option="5" data-airport="DJT" tabindex="0">
-        <div class="card-top">
-          <div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <span class="badge badge-muted">#5 All-Nonstop Backup</span>
-              <span class="badge badge-amber">Full Fri Morning Until 11 AM</span>
-              <span class="badge badge-muted">DJT &bull; ~55-Min I-95 Drive</span>
-            </div>
-            <h3 class="card-title">DJT Nonstop (Split 3+3)</h3>
-          </div>
-          <div class="price-block">
-            <div class="price-main">$4,541.00</div>
-            <div class="price-sub">$757.00 / person &middot; <span data-delta-opt="5">+$548.07</span></div>
-            <div class="price-sub" data-allin-opt="5" style="font-weight: 700;">All-in: $4,868.23</div>
-          </div>
-        </div>
-
-        <div class="legs-grid">
-          <div class="leg-box">
-            <div class="leg-meta">
-              <span>Sat, Mar 20 &bull; Outbound</span>
-              <span class="badge badge-emerald">Nonstop</span>
-            </div>
-            <div class="leg-times">10:10 AM &ndash; 2:46 PM</div>
-            <div class="leg-detail">DL 1606 &middot; MSP &rarr; DJT &middot; 3h 36m</div>
-            <div class="leg-drive">🚗 ~4:30&ndash;4:45 PM Lago Mar arrival (~55-min I-95 drive)</div>
-          </div>
-          <div class="leg-box">
-            <div class="leg-meta">
-              <span>Fri, Mar 26 &bull; Return</span>
-              <span class="badge badge-emerald">Nonstop</span>
-            </div>
-            <div class="leg-times">3:51 PM &ndash; 6:52 PM</div>
-            <div class="leg-detail">DL 1606 &middot; DJT &rarr; MSP &middot; 4h 01m</div>
-            <div class="leg-drive">🏨 Full Friday morning until 11:00 AM check-out + lunch</div>
-          </div>
-        </div>
-
-        <div class="tradeoff-note">
-          <span aria-hidden="true">🛫</span>
-          <span>
-            <strong>Trade-off:</strong> Nonstop flights both ways and a relaxed Friday morning through 11:00 AM check-out, but costs $415.40 more on flights than #2 DJT 3+3 and involves ~55-min I-95 drives.
+            <strong>Trade-off:</strong> Puts you at Lago Mar right at 4:00 PM check-in with a 15-min FLL drive, but keeps the ~6:15 AM Friday departure and 3h 10m ATL layover at +$807.67 over #1 DJT.
           </span>
         </div>
       </article>
@@ -1216,16 +1279,16 @@
         <div class="card-top">
           <div>
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <span class="badge badge-muted">#6 Watchlist</span>
-              <span class="badge badge-coral">+$1,106.34 Flights vs #1</span>
+              <span class="badge badge-muted">#6 Watchlist (1 Booking)</span>
+              <span class="badge badge-coral">+$1,073.67 All-In vs #1</span>
               <span class="badge badge-muted">FLL &bull; ~15-Min Drive</span>
             </div>
             <h3 class="card-title">FLL Prime Nonstop</h3>
           </div>
           <div class="price-block">
             <div class="price-main">$5,022.00</div>
-            <div class="price-sub">$837.00 / person &middot; <span data-delta-opt="6">+$1,106.34</span></div>
-            <div class="price-sub" data-allin-opt="6" style="font-weight: 700;">All-in: $5,426.50</div>
+            <div class="price-sub">$837.00 / person &middot; <span data-delta-opt="6">+$1,073.67 vs #1</span></div>
+            <div class="price-sub" data-allin-opt="6" style="font-weight: 700;">All-in (FLL Budget): $5,426.50</div>
           </div>
         </div>
 
@@ -1253,7 +1316,7 @@
         <div class="tradeoff-note">
           <span aria-hidden="true">👀</span>
           <span>
-            <strong>Trade-off:</strong> Easiest airport logistics and a bonus Friday afternoon at Lago Mar, but carries a steep premium over #1 FLL Value ($3,915.66).
+            <strong>Trade-off:</strong> Easiest airport logistics and a bonus Friday afternoon at Lago Mar, but carries a +$1,073.67 all-in premium over #1 DJT.
           </span>
         </div>
       </article>
@@ -1267,7 +1330,7 @@
         <div>
           <h2 id="comparison-table-title" class="section-title">Side-by-Side Cost &amp; Delta Breakdown</h2>
           <p class="section-desc" id="active-anchor-caption">
-            Active minivan anchor: Cheapest Pay-Later Budget ($404.50 FLL / $327.23 DJT).
+            Active minivan anchor: Budget Best Rates ($327.23 DJT / $404.50 FLL).
           </p>
         </div>
       </div>
@@ -1280,7 +1343,7 @@
               <th>Flights (6)</th>
               <th>Minivan</th>
               <th>Selected Total</th>
-              <th style="text-align: right;">Diff vs. #1</th>
+              <th style="text-align: right;">Diff vs. #1 DJT</th>
             </tr>
           </thead>
           <tbody id="cost-table-body"></tbody>
@@ -1291,134 +1354,97 @@
     </section>
 
     <!-- ===================================================================
-         4. MINIVAN & BACKUP NOTES (FLL + DJT PAY-LATER AUTOSLASH)
+         4. MINIVAN ANCHOR TRACKER (DJT HIGHLIGHTED FIRST)
          =================================================================== -->
     <section class="surface-card stack-md" aria-labelledby="minivan-notes-title">
       <div class="section-head" style="margin-bottom: 0;">
         <div>
           <span class="badge badge-teal" style="margin-bottom: 6px;">AutoSlash &ldquo;Pay Later with Priceline&rdquo;</span>
-          <h2 id="minivan-notes-title" class="section-title">Minivan &amp; Backup Notes (FLL &amp; DJT)</h2>
+          <h2 id="minivan-notes-title" class="section-title">Minivan Anchor Tracker (DJT Highlighted First)</h2>
           <p class="section-desc">
-            $0 down, free cancellation, and free spouse driver on qualifying quotes. Always choose &ldquo;Pay later with Priceline&rdquo; over &ldquo;Pay now with AutoSlash&rdquo;.
+            $0 down, free cancellation, and free spouse driver. Always choose &ldquo;Pay later with Priceline&rdquo; over prepaid AutoSlash rates.
           </p>
         </div>
       </div>
 
-      <!-- FLL Minivan Tracker -->
+      <!-- DJT Primary Minivan Quotes -->
       <div class="stack-sm">
-        <div class="control-label">Fort Lauderdale (FLL) Minivan Quotes</div>
+        <div class="control-label">West Palm Beach (DJT) &mdash; Primary Anchors</div>
         <div class="van-grid">
           <div class="van-item featured-teal">
             <div class="van-item-head">
               <div>
-                <strong>Budget (FLL)</strong>
-                <span class="badge badge-teal" style="margin-left: 6px;">Cheapest FLL</span>
+                <strong>DJT Primary &mdash; Budget</strong>
+                <span class="badge badge-teal" style="margin-left: 6px;">Best Van Deal</span>
               </div>
-              <span class="van-price">$404.50</span>
+              <span class="van-price">$327.23</span>
             </div>
             <div style="font-size: 12.5px; color: var(--text-slate);">
-              7-pass Pacifica or similar, spouse drives free, free cancel, add <strong>Budget Fastbreak</strong> at checkout. Saves $160.88 vs. Enterprise.
+              7-pass Chrysler Pacifica or similar &middot; $0 down, free cancel, <strong>spouse drives free</strong>, <strong>Budget Fastbreak</strong> eligible, off-airport shuttle. Beats FLL Budget by $77.27.
             </div>
           </div>
 
-          <div class="van-item">
+          <div class="van-item featured-amber">
             <div class="van-item-head">
               <div>
-                <strong>Avis (FLL)</strong>
-                <span class="badge badge-emerald" style="margin-left: 6px;">FLL Runner-Up</span>
+                <strong>DJT Backup &mdash; Avis</strong>
+                <span class="badge badge-amber" style="margin-left: 6px;">DJT Backup</span>
               </div>
-              <span class="van-price">$421.34</span>
+              <span class="van-price">$423.91</span>
             </div>
             <div style="font-size: 12.5px; color: var(--text-slate);">
-              Only +$16.84 vs. FLL Budget; spouse drives free, free cancel, add <strong>Avis Preferred</strong>. Saves $144.04 vs. Enterprise.
-            </div>
-          </div>
-
-          <div class="van-item">
-            <div class="van-item-head">
-              <strong>Alamo (FLL)</strong>
-              <span class="van-price">$496.23</span>
-            </div>
-            <div style="font-size: 12.5px; color: var(--text-slate);">
-              Spouse drives free, free cancel, aisle pickup convenience, but $91.73 more than FLL Budget.
-            </div>
-          </div>
-
-          <div class="van-item">
-            <div class="van-item-head">
-              <strong>Enterprise (FLL &mdash; State of MN)</strong>
-              <span class="van-price" style="color: var(--text-muted); text-decoration: line-through;">$565.38</span>
-            </div>
-            <div style="font-size: 12.5px; color: var(--text-muted);">
-              Prior baseline quote (8-pass Odyssey class) &mdash; beaten by $144&ndash;$161 on FLL Budget/Avis.
+              $0 down, free cancellation, <strong>spouse drives free</strong>, <strong>Avis Preferred</strong> eligible, off-airport shuttle. (+$96.68 vs. DJT Budget).
             </div>
           </div>
         </div>
       </div>
 
-      <!-- DJT Minivan Notes -->
+      <!-- FLL Anchor Quotes -->
       <div class="stack-sm">
-        <div class="control-label">West Palm Beach (DJT) Minivan Quotes</div>
+        <div class="control-label">Fort Lauderdale (FLL) &mdash; If Switching to FLL</div>
         <div class="van-grid">
-          <div class="van-item featured-amber">
+          <div class="van-item">
             <div class="van-item-head">
               <div>
-                <strong>Budget (DJT)</strong>
-                <span class="badge badge-amber" style="margin-left: 6px;">Best Van Deal</span>
+                <strong>FLL Anchor &mdash; Budget</strong>
+                <span class="badge badge-muted" style="margin-left: 6px;">On-Airport</span>
               </div>
-              <span class="van-price">$327.23</span>
+              <span class="van-price">$404.50</span>
             </div>
             <div style="font-size: 12.5px; color: var(--text-slate);">
-              Free spouse driver, free cancel, <strong>Budget Fastbreak</strong> eligible. Beats FLL Budget by $77.27 and DJT Avis by $96.68.
+              On-airport pickup, $0 down, free cancellation, spouse drives free, Budget Fastbreak eligible.
             </div>
           </div>
 
           <div class="van-item">
             <div class="van-item-head">
-              <strong>Avis (DJT)</strong>
-              <span class="van-price">$423.91</span>
+              <div>
+                <strong>FLL Anchor &mdash; Avis</strong>
+                <span class="badge badge-muted" style="margin-left: 6px;">On-Airport</span>
+              </div>
+              <span class="van-price">$421.34</span>
             </div>
             <div style="font-size: 12.5px; color: var(--text-slate);">
-              Spouse drives free, free cancel, Avis Preferred eligible &mdash; $96.68 more than DJT Budget.
-            </div>
-          </div>
-
-          <div class="van-item">
-            <div class="van-item-head">
-              <strong>Alamo (DJT)</strong>
-              <span class="van-price">$494.78</span>
-            </div>
-            <div style="font-size: 12.5px; color: var(--text-slate);">
-              Spouse drives free, free cancel, but $167.55 higher than DJT Budget.
-            </div>
-          </div>
-
-          <div class="van-item">
-            <div class="van-item-head">
-              <strong>Hertz (DJT)</strong>
-              <span class="van-price">$510.09</span>
-            </div>
-            <div style="font-size: 12.5px; color: var(--text-slate);">
-              Free cancel, Hertz Gold+ eligible, but $182.86 higher than DJT Budget.
+              On-airport pickup, $0 down, free cancellation, spouse drives free, Avis Preferred eligible.
             </div>
           </div>
         </div>
       </div>
 
       <div class="warning-banner">
-        <strong>Skip &amp; Verify Reminders:</strong> Skip off-airport / low-rated options like <strong>Ace ($459.99 FLL / $486.24 DJT)</strong> and <strong>NextCar ($526.44 FLL)</strong>, and always skip pricier <em>&ldquo;Pay now with AutoSlash&rdquo;</em> prepaid rates. At <strong>DJT</strong>, all listed options use an off-airport shuttle, and the quote was pulled for <strong>12:00 PM &ndash; 12:00 PM</strong>&mdash;verify exact pickup/drop-off times (e.g., 3:00 PM Sat / 8:30 AM Fri) still hold the $327.23 rate at checkout.
+        <strong>Timing &amp; Skip Notes:</strong> Set DJT pickup to <strong>~3:00 PM Sat</strong> and drop-off to <strong>~8:30 AM Fri</strong> at checkout to match DJT flight times while keeping the 6-day rate. Skip low-rated / off-airport agencies like <strong>Ace ($486.24 DJT / $459.99 FLL)</strong> and pricier <em>&ldquo;Pay now with AutoSlash&rdquo;</em> prepaid rates.
       </div>
     </section>
 
     <!-- ===================================================================
-         5. BOOKING & PRICE-WATCH CHECKLIST FOR CHRIS & HEATHER
+         5. INTERACTIVE STEP-BY-STEP BOOKING CHECKLIST (4+2 SPLIT GAME PLAN)
          =================================================================== -->
     <section class="surface-card stack-md" aria-labelledby="checklist-title">
       <div class="section-head" style="margin-bottom: 0;">
         <div>
-          <span class="badge badge-emerald" style="margin-bottom: 6px;">Action Plan</span>
-          <h2 id="checklist-title" class="section-title">Booking &amp; Price-Watch Checklist</h2>
-          <p class="section-desc">Tap any item to mark it done as Chris and Heather lock things in.</p>
+          <span class="badge badge-emerald" style="margin-bottom: 6px;">4+2 Split Game Plan</span>
+          <h2 id="checklist-title" class="section-title">Step-by-Step Booking Checklist</h2>
+          <p class="section-desc">Tap any step to check it off as Chris and Heather lock in the trip.</p>
         </div>
         <span class="badge badge-muted" id="checklist-progress">0 / 5 Completed</span>
       </div>
@@ -1431,7 +1457,7 @@
             </svg>
           </button>
           <span class="check-text">
-            <strong>Book Main Classic Directly on Delta.com / Delta App:</strong> Pay with the <strong>Delta SkyMiles Gold Amex</strong> to earn <strong>2x miles</strong>, get <strong>free checked bags</strong> both ways, and keep easy <strong>$0-fee eCredit repricing</strong> if fares dip.
+            <strong>1. Lock in DJT Budget Minivan ($327.23)</strong> via AutoSlash (&ldquo;Pay later with Priceline&rdquo;, $0 down, free cancel; verify 3:00 PM Sat / 8:30 AM Fri times and add Budget Fastbreak).
           </span>
         </li>
 
@@ -1442,7 +1468,7 @@
             </svg>
           </button>
           <span class="check-text">
-            <strong>If Choosing #2 DJT (3+3 Split):</strong> Book two separate reservations ($1,912.80 for 3 + $2,212.80 for 3), keep <strong>one adult (Chris or Heather) on each reservation</strong>, and message Delta chat right after booking to <strong>link both confirmation numbers</strong>.
+            <strong>2. Book Reservation #1 (4 Passengers &mdash; Chris + 3 kids): $2,550.40</strong> in Delta app (<code>Main Classic</code>, <code>DL 1606</code> out / <code>DL 1311, 2825</code> back) using new Delta SkyMiles Gold Amex (earns 2x miles + covers up to 4 free checked bags on this PNR + Zone 5 boarding).
           </span>
         </li>
 
@@ -1453,7 +1479,7 @@
             </svg>
           </button>
           <span class="check-text">
-            <strong>Lock In Pay-Later Minivan ($0 Down):</strong> Reserve <strong>FLL Budget ($404.50)</strong> or <strong>DJT Budget ($327.23)</strong> via AutoSlash &ldquo;Pay later with Priceline,&rdquo; add <strong>Budget Fastbreak</strong> (or <strong>Avis Preferred</strong>), and confirm pickup/drop-off times.
+            <strong>3. Book Reservation #2 (2 Passengers &mdash; Heather + 1 child): $1,475.20</strong> immediately after on the same flights (<code>Main Classic</code>) with Delta SkyMiles Gold Amex.
           </span>
         </li>
 
@@ -1464,7 +1490,7 @@
             </svg>
           </button>
           <span class="check-text">
-            <strong>Enable AutoSlash Rental Price Tracking:</strong> Submit the rental confirmation into AutoSlash&rsquo;s <strong>&ldquo;Track a Rental&rdquo;</strong> tool so it watches automatically for lower rates between now and March 20, 2027.
+            <strong>4. Link Both PNRs in Delta Chat</strong> so all 6 family members are tied together for seat assignments and schedule protection (and check any bags for Reservation #2 with a counter agent to extend the Gold card bag waiver).
           </span>
         </li>
 
@@ -1475,7 +1501,7 @@
             </svg>
           </button>
           <span class="check-text">
-            <strong>Maintain Google Flights Price Watches:</strong> Keep alerts active for <strong>6 passengers, Economy (exclude Basic)</strong> across FLL and DJT so you catch any price drops or nonstop sales.
+            <strong>5. Keep Google Flights Price Watches Active</strong> on MSP&ndash;DJT and MSP&ndash;FLL for $0-fee Delta eCredit repricing if fares drop later (and plug the rental into AutoSlash &ldquo;Track a Rental&rdquo;).
           </span>
         </li>
       </ul>
@@ -1487,72 +1513,71 @@
     <section class="stack-md" aria-labelledby="faq-section-title">
       <div class="surface-card" style="padding-bottom: 16px;">
         <h2 id="faq-section-title" class="section-title">Frequently Asked Questions</h2>
-        <p class="section-desc">Key rules for split bookings, eCredits, airport logistics, and booking direct.</p>
+        <p class="section-desc">Why DJT won, how the 4+2 split works, checked bags &amp; seat linking, and I-95 drive timing.</p>
       </div>
 
       <div class="faq-item">
         <button type="button" class="faq-btn" aria-expanded="false">
-          <span>How do split-booking rules work for #2 DJT (3+3 Split) and #5 DJT Nonstop?</span>
+          <span>Why did DJT beat FLL as our #1 default option?</span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
         <div class="faq-panel" hidden>
-          When a flight only has a few seats left in a lower fare bucket ($637.60/pp on #2 DJT), searching for all 6 seats at once pushes every ticket into the higher fare bucket ($737.60/pp). Booking in two smaller groups captures the lower seats first.
+          Three simultaneous shifts pushed DJT ahead of FLL on both price and schedule:
           <ul>
-            <li><strong>Adult on every booking:</strong> Always put an adult (Chris on one, Heather on the other) on each confirmation so no minor is ever treated as an unaccompanied minor.</li>
-            <li><strong>Link the PNRs:</strong> Ask Delta via chat after booking to link both confirmation numbers in their system to help keep the family coordinated during schedule adjustments.</li>
-            <li><strong>Checked bags:</strong> Delta SkyMiles Gold card benefits cover checked bags on eligible reservations&mdash;double-check seat assignments and bag allowances per confirmation after linking.</li>
+            <li><strong>FLL flights rose +$300:</strong> #2 FLL Value moved from $3,915.66 up to <strong>$4,216.00</strong> ($4,620.50 all-in with FLL Budget).</li>
+            <li><strong>DJT opened a 4th lower-bucket seat:</strong> Our 4+2 split on DJT dropped to <strong>$4,025.60</strong> ($190.40 cheaper than FLL flights alone).</li>
+            <li><strong>DJT Budget minivan came in at $327.23:</strong> That saves another <strong>$77.27</strong> vs. FLL Budget ($404.50), putting DJT all-in at <strong>$4,352.83</strong>&mdash;<strong>$267.67 cheaper</strong> than FLL while arriving 90 minutes earlier on Saturday and cutting 2 hours off Friday&rsquo;s Atlanta layover.</li>
           </ul>
         </div>
       </div>
 
       <div class="faq-item">
         <button type="button" class="faq-btn" aria-expanded="false">
-          <span>How do Delta eCredits vs. the 24-hour cancellation window work?</span>
+          <span>How does the 4+2 split work, and why not book all 6 together?</span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
         <div class="faq-panel" hidden>
+          Delta currently has <strong>exactly 4 seats</strong> left in the $637.60/pp Main Classic fare bucket on <code>DL 1606</code> / <code>DL 1311, 2825</code>. When you search for 5 or 6 passengers at once, Delta&rsquo;s system prices every seat in the higher $737.60/pp bucket ($4,425.60 total).
           <ul>
-            <li><strong>First 24 hours:</strong> Delta&rsquo;s 24-hour risk-free policy allows full cancellation for a refund to the original payment method (for flights booked at least 7 days before departure).</li>
-            <li><strong>After 24 hours (Main Classic):</strong> Main Classic tickets have $0 change/cancellation fees for domestic travel, but cancelling or repricing after 24 hours issues an <strong>eCredit</strong> (typically valid for 1 year from issuance) rather than cash back.</li>
-            <li><strong>Repricing &amp; upgrading:</strong> If your booked fare drops later, you can reprice in the Delta app/site and bank the difference as an eCredit, or apply the ticket value toward a higher-tier option like #3/#4 FLL or #6 FLL Prime Nonstop.</li>
+            <li><strong>Reservation #1 (4 seats &mdash; Chris + 3 kids):</strong> Captures all 4 remaining $637.60 seats for <strong>$2,550.40</strong>.</li>
+            <li><strong>Reservation #2 (2 seats &mdash; Heather + 1 child):</strong> Books the remaining 2 seats at $737.60/pp for <strong>$1,475.20</strong>.</li>
+            <li><strong>Result:</strong> Combined total of <strong>$4,025.60</strong>&mdash;an instant <strong>$400.00 savings</strong> for the exact same flights and Main Classic cabin.</li>
           </ul>
         </div>
       </div>
 
       <div class="faq-item">
         <button type="button" class="faq-btn" aria-expanded="false">
-          <span>What are the shuttle, driving, and Lago Mar timing trade-offs between FLL and DJT?</span>
+          <span>How do checked bags and seat linking work across two reservations?</span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
         <div class="faq-panel" hidden>
-          Lago Mar Beach Resort &amp; Club sits on the beach in Fort Lauderdale (check-in <strong>4:00 PM</strong>, check-out <strong>11:00 AM</strong>).
           <ul>
-            <li><strong>FLL (~15-min drive):</strong> Very quick hop from Fort Lauderdale airport to Lago Mar (stay out of paid I-95 Express Lanes to avoid tolls). At FLL, rental car pickup uses the airport rental car shuttle/center; skip low-rated/off-airport agencies like Ace or NextCar.</li>
-            <li><strong>DJT (~55-min I-95 drive):</strong> Palm Beach (DJT) adds roughly 40 minutes of driving each way compared to FLL, and all quoted DJT minivans use an off-airport shuttle. On the plus side, DJT Budget at <strong>$327.23</strong> saves $77.27 over FLL Budget.</li>
-            <li><strong>Friday check-out timing:</strong> For 8:35 AM FLL flights (#1 &amp; #4), expect an early ~6:15 AM departure; for 10:23 AM DJT (#2), ~7:15&ndash;7:30 AM; for 10:35 AM FLL (#3), ~8:30 AM; and for afternoon/evening returns (#5 &amp; #6), you can enjoy Lago Mar until 11:00 AM check-out (and store bags for afternoon beach/pool time).</li>
+            <li><strong>Adult on both bookings:</strong> Putting Chris on Reservation #1 and Heather on Reservation #2 guarantees neither booking triggers unaccompanied-minor rules.</li>
+            <li><strong>Link PNRs immediately:</strong> Send a quick message in Delta chat right after booking with both confirmation codes and ask the agent to link them so Delta keeps all 6 travelers coordinated during any schedule changes.</li>
+            <li><strong>Checked bags:</strong> Your Delta SkyMiles Gold card automatically covers the first checked bag free for you and companions on Reservation #1 (up to 4 free bags on that PNR alone). If Reservation #2 also needs a checked bag, check in with an agent at the airport counter rather than a kiosk so they can extend the Gold card bag waiver across your linked family reservation.</li>
           </ul>
         </div>
       </div>
 
       <div class="faq-item">
         <button type="button" class="faq-btn" aria-expanded="false">
-          <span>Why does booking direct with Delta beat AAA or Capital One Travel?</span>
+          <span>What does the I-95 drive between DJT and Lago Mar look like?</span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
         <div class="faq-panel" hidden>
-          Third-party portals generally publish the same base Delta Main Classic fares without special discounts that beat booking direct, while adding middleman friction.
+          Palm Beach International (DJT) is about 45&ndash;50 miles north of Lago Mar Beach Resort &amp; Club via I-95 (~55 minutes in normal traffic; stay out of paid I-95 Express Lanes to avoid tolls).
           <ul>
-            <li><strong>Easier repricing &amp; credits:</strong> Direct Delta bookings can be repriced or changed straight through Delta without calling an agency or navigating portal credit rules.</li>
-            <li><strong>Card rewards &amp; perks:</strong> Paying Delta directly on the Delta SkyMiles Gold card earns 2x miles on Delta purchases and keeps benefits directly tied to your SkyMiles account.</li>
-            <li><strong>Disruption handling:</strong> If weather delays or schedule changes hit in late March, managing rebooking directly with Delta is cleaner than going through an external travel agency.</li>
+            <li><strong>Saturday, Mar 20 Arrival:</strong> Landing at <strong>2:46 PM</strong>, picking up the Budget shuttle/minivan, and driving south puts you at Lago Mar around <strong>4:30&ndash;4:45 PM</strong>&mdash;right after 4:00 PM check-in and ~90 minutes earlier than #2 FLL Value (~6:15 PM).</li>
+            <li><strong>Friday, Mar 26 Departure:</strong> For a <strong>10:23 AM</strong> flight out of DJT, leaving Lago Mar around <strong>7:15&ndash;7:30 AM</strong> gives comfortable padding for the ~55-minute drive, off-airport Budget shuttle return, and security&mdash;still letting you wake up an hour later than FLL Value (~6:15 AM departure).</li>
           </ul>
         </div>
       </div>
@@ -1566,32 +1591,64 @@
   <script>
     (function () {
       /* -------------------------------------------------------------------
-         1. DATA MODEL FOR ALL 6 OPTIONS & MINIVAN ANCHOR SETS
+         1. DATA MODEL FOR ALL 6 OPTIONS & MINIVAN ANCHOR SETS (DJT DEFAULT)
          ------------------------------------------------------------------- */
+      const DJT_SPLITS = {
+        "4+2": {
+          flight: 4025.60,
+          title: "DJT (Nonstop Out / 1-Stop Back) — Best of Both (4+2 Split)",
+          shortLabel: "#1 DJT (4+2 Split)",
+          sub: "4 @ $637.60 ($2,550.40) + 2 @ $737.60 ($1,475.20)",
+          badgeText: "4+2 Split • Saves $400",
+          ppText: "$670.93 / person avg",
+          noteHtml: "<strong>Execution:</strong> Book 4 seats ($2,550.40) + 2 seats ($1,475.20) in Delta Main Classic, then link PNRs via Delta chat."
+        },
+        "3+3": {
+          flight: 4125.60,
+          title: "DJT (Nonstop Out / 1-Stop Back) — Best of Both (3+3 Split)",
+          shortLabel: "#1 DJT (3+3 Split)",
+          sub: "3 @ $637.60 ($1,912.80) + 3 @ $737.60 ($2,212.80)",
+          badgeText: "3+3 Split • Saves $300",
+          ppText: "$687.60 / person avg",
+          noteHtml: "<strong>Execution:</strong> Book 3 seats ($1,912.80) + 3 seats ($2,212.80) in Delta Main Classic, then link PNRs via Delta chat."
+        },
+        "6": {
+          flight: 4425.60,
+          title: "DJT (Nonstop Out / 1-Stop Back) — Best of Both (1 Booking)",
+          shortLabel: "#1 DJT (1 Booking)",
+          sub: "All 6 seats on 1 reservation ($737.60/pp)",
+          badgeText: "Single 6-Pax Booking",
+          ppText: "$737.60 / person",
+          noteHtml: "<strong>Execution:</strong> Single 6-passenger Main Classic reservation ($4,425.60) — $400 more than the 4+2 split."
+        }
+      };
+
+      let currentSplitKey = "4+2";
+
       const FLIGHT_OPTIONS = [
-        { id: 1, label: "#1 FLL Value", sub: "Nonstop Out / 1-Stop Back", airport: "FLL", flight: 3915.66, barColor: "#0d9488", rowClass: "row-base" },
-        { id: 2, label: "#2 DJT (3+3 Split)", sub: "Best of Both ($1,912.80 + $2,212.80)", airport: "DJT", flight: 4125.60, barColor: "#d97706", rowClass: "row-djt2" },
-        { id: 3, label: "#3 FLL Balanced", sub: "10:35 AM Fri Return (1h 10m ATL)", airport: "FLL", flight: 4455.66, barColor: "#0f766e", rowClass: "" },
-        { id: 4, label: "#4 FLL Early Sat", sub: "10:10 AM Sat Nonstop / 8:35 AM Fri", airport: "FLL", flight: 4455.66, barColor: "#14b8a6", rowClass: "" },
-        { id: 5, label: "#5 DJT Nonstop", sub: "Split 3+3 Nonstop Both Ways", airport: "DJT", flight: 4541.00, barColor: "#e05a47", rowClass: "" },
-        { id: 6, label: "#6 FLL Prime Nonstop", sub: "12:35 PM Sat / 6:15 PM Fri Nonstop", airport: "FLL", flight: 5022.00, barColor: "#64748b", rowClass: "" }
+        { id: 1, label: "#1 DJT (4+2 Split)", sub: "4 @ $637.60 ($2,550.40) + 2 @ $737.60 ($1,475.20)", airport: "DJT", flight: 4025.60, barColor: "#0d9488", rowClass: "row-base" },
+        { id: 2, label: "#2 FLL Value", sub: "12:35 PM Sat / 8:35 AM Fri (1 Booking)", airport: "FLL", flight: 4216.00, barColor: "#d97706", rowClass: "row-fll2" },
+        { id: 3, label: "#3 DJT All-Nonstop", sub: "Split 3+3 Nonstop Both Ways (3:51 PM Fri)", airport: "DJT", flight: 4541.00, barColor: "#0f766e", rowClass: "" },
+        { id: 4, label: "#4 FLL Balanced", sub: "12:35 PM Sat / 10:35 AM Fri (1h 10m ATL)", airport: "FLL", flight: 4756.00, barColor: "#14b8a6", rowClass: "" },
+        { id: 5, label: "#5 FLL Early Sat", sub: "10:10 AM Sat Nonstop / 8:35 AM Fri", airport: "FLL", flight: 4756.00, barColor: "#64748b", rowClass: "" },
+        { id: 6, label: "#6 FLL Prime Nonstop", sub: "12:35 PM Sat / 6:15 PM Fri Nonstop", airport: "FLL", flight: 5022.00, barColor: "#e05a47", rowClass: "" }
       ];
 
       const ANCHOR_SETS = {
         budget: {
-          name: "Cheapest Pay-Later Budget ($404.50 FLL / $327.23 DJT)",
-          FLL: { amount: 404.50, tag: "FLL Budget" },
-          DJT: { amount: 327.23, tag: "DJT Budget" }
+          name: "Budget Best Rates ($327.23 DJT / $404.50 FLL)",
+          DJT: { amount: 327.23, tag: "DJT Budget" },
+          FLL: { amount: 404.50, tag: "FLL Budget" }
         },
         avis: {
-          name: "Avis Pay-Later ($421.34 FLL / $423.91 DJT)",
-          FLL: { amount: 421.34, tag: "FLL Avis" },
-          DJT: { amount: 423.91, tag: "DJT Avis" }
+          name: "Avis Preferred Rates ($423.91 DJT / $421.34 FLL)",
+          DJT: { amount: 423.91, tag: "DJT Avis" },
+          FLL: { amount: 421.34, tag: "FLL Avis" }
         },
         flights: {
           name: "Flights Only ($0 Van Included)",
-          FLL: { amount: 0.00, tag: "Flights Only" },
-          DJT: { amount: 0.00, tag: "Flights Only" }
+          DJT: { amount: 0.00, tag: "Flights Only" },
+          FLL: { amount: 0.00, tag: "Flights Only" }
         }
       };
 
@@ -1613,6 +1670,21 @@
          2. RENDER TABLE, BARS, AND CARD TOTALS/DELTAS
          ------------------------------------------------------------------- */
       function recalculateAndRender() {
+        const splitSpec = DJT_SPLITS[currentSplitKey];
+        FLIGHT_OPTIONS[0].flight = splitSpec.flight;
+        FLIGHT_OPTIONS[0].label = splitSpec.shortLabel;
+        FLIGHT_OPTIONS[0].sub = splitSpec.sub;
+
+        const djtTitleEl = document.getElementById("djt-card-title");
+        const djtPriceEl = document.getElementById("djt-flight-price");
+        const djtBadgeEl = document.getElementById("djt-split-badge");
+        const djtNoteEl = document.getElementById("djt-split-note");
+
+        if (djtTitleEl) djtTitleEl.textContent = splitSpec.title;
+        if (djtPriceEl) djtPriceEl.textContent = formatMoney(splitSpec.flight);
+        if (djtBadgeEl) djtBadgeEl.textContent = splitSpec.badgeText;
+        if (djtNoteEl) djtNoteEl.innerHTML = splitSpec.noteHtml;
+
         const anchor = ANCHOR_SETS[currentAnchorKey];
         const captionEl = document.getElementById("active-anchor-caption");
         if (captionEl) {
@@ -1648,7 +1720,7 @@
 
           if (deltaEl) {
             deltaEl.textContent =
-              item.id === 1 ? "Baseline" : formatSignedDiff(diff) + " vs #1";
+              item.id === 1 ? "Baseline" : formatSignedDiff(diff) + " vs #1 DJT";
           }
         });
 
@@ -1716,8 +1788,19 @@
       }
 
       /* -------------------------------------------------------------------
-         3. ANCHOR TOGGLES, AIRPORT FILTER & CARD SELECTION
+         3. SPLIT TOGGLES, ANCHOR TOGGLES, AIRPORT FILTER & CARD SELECTION
          ------------------------------------------------------------------- */
+      document.querySelectorAll("[data-split]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          currentSplitKey = btn.getAttribute("data-split");
+          document.querySelectorAll("[data-split]").forEach((b) => {
+            b.classList.toggle("active", b === btn);
+          });
+          recalculateAndRender();
+        });
+      });
+
       document.querySelectorAll("[data-anchor]").forEach((btn) => {
         btn.addEventListener("click", () => {
           currentAnchorKey = btn.getAttribute("data-anchor");
