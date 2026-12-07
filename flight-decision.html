@@ -4,916 +4,1805 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Spring Break 2027 — Flight &amp; Minivan Decision Guide</title>
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            ocean: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              200: '#99f6e4',
-              500: '#14b8a6',
-              600: '#0d9488',
-              700: '#0f766e',
-              800: '#115e59',
-              900: '#134e4a',
-            },
-            sand: {
-              50: '#fdfbf7',
-              100: '#f7f1e3',
-              200: '#ede2cb',
-              300: '#dfcca6',
-            },
-            navy: {
-              800: '#1e293b',
-              900: '#0f172a',
-            }
-          }
-        }
+  <style>
+    /* =====================================================================
+       CALM COASTAL DESIGN SYSTEM & SELF-CONTAINED LAYOUT
+       Palette:
+       - Sand / Cream background: #fdfbf7, #f7f1e3, #ede2cb
+       - Deep Ocean Navy text/headers: #0f172a, #1e293b
+       - Seafoam / Teal accents: #0f766e, #0d9488, #14b8a6, #f0fdfa
+       - Warm Coral / Amber highlights: #b45309, #d97706, #fffbeb, #e05a47
+       ===================================================================== */
+    :root {
+      --bg-sand: #fdfbf7;
+      --bg-sand-warm: #f7f1e3;
+      --border-sand: #e7dcc4;
+      --surface-card: #ffffff;
+      --surface-teal: #f0fdfa;
+      --border-teal: #99f6e4;
+      --surface-amber: #fffbeb;
+      --border-amber: #fde68a;
+      --surface-coral: #fff5f3;
+      --border-coral: #fecaca;
+
+      --text-navy: #0f172a;
+      --text-slate: #334155;
+      --text-muted: #64748b;
+      --teal-dark: #0f766e;
+      --teal-main: #0d9488;
+      --teal-light: #14b8a6;
+      --amber-dark: #92400e;
+      --amber-main: #d97706;
+      --coral-main: #e05a47;
+      --emerald-dark: #065f46;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px rgba(15, 118, 110, 0.10);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-sand);
+      color: var(--text-navy);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 28px 24px 68px;
       }
-    };
-  </script>
+    }
+
+    .stack-lg {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .stack-md {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stack-sm {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Header Banner */
+    .hero-header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 58%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .hero-header {
+        padding: 32px 32px;
+      }
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f0fdfa;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+    }
+
+    .hero-title {
+      margin: 12px 0 6px;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 32px;
+      }
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      color: #ccfbf1;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    @media (min-width: 640px) {
+      .hero-subtitle {
+        font-size: 15px;
+      }
+    }
+
+    .context-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .context-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+    }
+
+    .context-pill.amber-pill {
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      color: #fef3c7;
+    }
+
+    /* Cards & Sections */
+    .surface-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .surface-card {
+        padding: 26px;
+      }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-navy);
+      letter-spacing: -0.01em;
+    }
+
+    @media (min-width: 640px) {
+      .section-title {
+        font-size: 22px;
+      }
+    }
+
+    .section-desc {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Top Matchup Summary Grid */
+    .matchup-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .matchup-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .matchup-box {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 1.5px solid var(--border-sand);
+      background: var(--bg-sand);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .matchup-box.fll-winner {
+      background: var(--surface-teal);
+      border-color: var(--teal-main);
+    }
+
+    .matchup-box.djt-runnerup {
+      background: var(--surface-amber);
+      border-color: var(--amber-main);
+    }
+
+    .matchup-price-big {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-navy);
+    }
+
+    .matchup-box.fll-winner .matchup-price-big {
+      color: var(--teal-dark);
+    }
+
+    .matchup-box.djt-runnerup .matchup-price-big {
+      color: var(--amber-dark);
+    }
+
+    .budget-anchor-bar {
+      background: var(--bg-sand-warm);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text-slate);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .badge-teal {
+      background: var(--teal-main);
+      color: #ffffff;
+    }
+
+    .badge-emerald {
+      background: var(--emerald-bg);
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .badge-amber {
+      background: #fef3c7;
+      color: var(--amber-dark);
+      border: 1px solid var(--border-amber);
+    }
+
+    .badge-coral {
+      background: var(--surface-coral);
+      color: #b91c1c;
+      border: 1px solid var(--border-coral);
+    }
+
+    .badge-navy {
+      background: var(--text-slate);
+      color: #ffffff;
+    }
+
+    .badge-muted {
+      background: #f1f5f9;
+      color: var(--text-slate);
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Interactive Controls */
+    .controls-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      background: var(--bg-sand);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .controls-panel {
+        grid-template-columns: 1.25fr 1fr;
+        padding: 16px;
+      }
+    }
+
+    .control-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .seg-group {
+      display: grid;
+      gap: 6px;
+      background: var(--bg-sand-warm);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-sand);
+    }
+
+    .seg-group.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-slate);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .seg-btn:hover {
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text-navy);
+    }
+
+    .seg-btn.active {
+      background: var(--surface-card);
+      color: var(--teal-dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      outline: 1.5px solid var(--teal-main);
+    }
+
+    .seg-sub {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    /* Flight Option Cards */
+    .flight-card {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-sand);
+      border-radius: var(--radius-xl);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+
+    @media (min-width: 640px) {
+      .flight-card {
+        padding: 22px 24px;
+      }
+    }
+
+    .flight-card:hover {
+      border-color: var(--teal-light);
+    }
+
+    .flight-card.is-top-pick {
+      border-color: var(--teal-main);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+
+    .flight-card.is-highlighted {
+      border-color: var(--amber-main);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
+    }
+
+    .flight-card.is-hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--bg-sand-warm);
+    }
+
+    .card-title {
+      margin: 6px 0 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-navy);
+      line-height: 1.3;
+    }
+
+    @media (min-width: 640px) {
+      .card-title {
+        font-size: 19px;
+      }
+    }
+
+    .price-block {
+      text-align: left;
+    }
+
+    @media (min-width: 640px) {
+      .price-block {
+        text-align: right;
+      }
+    }
+
+    .price-main {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text-navy);
+      line-height: 1.15;
+    }
+
+    .flight-card.is-top-pick .price-main {
+      color: var(--teal-dark);
+    }
+
+    .price-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .legs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 640px) {
+      .legs-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+    }
+
+    .leg-box {
+      background: var(--bg-sand);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .leg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .leg-times {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-navy);
+    }
+
+    .leg-detail {
+      font-size: 12px;
+      color: var(--text-slate);
+      margin-top: 2px;
+    }
+
+    .leg-drive {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal-dark);
+      margin-top: 6px;
+    }
+
+    .split-callout {
+      background: var(--surface-amber);
+      border: 1px solid var(--border-amber);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--amber-dark);
+      margin-bottom: 12px;
+    }
+
+    .tradeoff-note {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--text-slate);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .flight-card.is-top-pick .tradeoff-note {
+      background: var(--surface-teal);
+      border-color: var(--border-teal);
+      color: var(--text-navy);
+    }
+
+    /* Comparison Table & Bars */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-md);
+    }
+
+    table.comp-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .comp-table th {
+      background: var(--bg-sand-warm);
+      color: var(--text-slate);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-sand);
+    }
+
+    .comp-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--bg-sand-warm);
+      vertical-align: middle;
+    }
+
+    .comp-table tr.row-base {
+      background: var(--surface-teal);
+    }
+
+    .comp-table tr.row-djt2 {
+      background: var(--surface-amber);
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 10px;
+    }
+
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      background: var(--bg-sand-warm);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      transition: width 0.28s ease;
+    }
+
+    /* Minivan Tracker Grid */
+    .van-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .van-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .van-item {
+      border: 1px solid var(--border-sand);
+      background: var(--bg-sand);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+    }
+
+    .van-item.featured-teal {
+      background: var(--surface-teal);
+      border-color: var(--teal-main);
+    }
+
+    .van-item.featured-amber {
+      background: var(--surface-amber);
+      border-color: var(--amber-main);
+    }
+
+    .van-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .van-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-navy);
+    }
+
+    .warning-banner {
+      background: var(--surface-coral);
+      border: 1px solid var(--border-coral);
+      color: #7f1d1d;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-sand);
+      border: 1px solid var(--border-sand);
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      color: var(--text-slate);
+    }
+
+    .check-box-btn {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--teal-main);
+      background: #ffffff;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-top: 1px;
+      padding: 0;
+      transition: all 0.15s ease;
+    }
+
+    .check-box-btn.checked {
+      background: var(--teal-main);
+      border-color: var(--teal-main);
+    }
+
+    .check-item.is-done .check-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      border: 1px solid var(--border-sand);
+      background: var(--surface-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 18px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-navy);
+      cursor: pointer;
+    }
+
+    .faq-btn:hover {
+      background: var(--bg-sand);
+    }
+
+    .faq-chevron {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      color: var(--teal-dark);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-btn[aria-expanded="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-panel {
+      padding: 0 18px 16px;
+      font-size: 13.5px;
+      color: var(--text-slate);
+      border-top: 1px solid var(--bg-sand-warm);
+      padding-top: 12px;
+    }
+
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    .faq-panel ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .faq-panel li {
+      margin-bottom: 6px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+  </style>
 </head>
-<body class="bg-sand-50 text-navy-900 font-sans antialiased selection:bg-ocean-100 selection:text-ocean-900">
+<body>
+  <main class="container stack-lg">
 
-  <!-- Main Page Container -->
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
+    <!-- ===================================================================
+         HEADER BANNER: TRIP CONTEXT FOR CHRIS & HEATHER STANLEY
+         =================================================================== -->
+    <header class="hero-header">
+      <div class="eyebrow-pill">
+        <!-- Inline Palm/Wave SVG -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M2 12c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 3.5-2.5 4-1.5" stroke-linecap="round"/>
+          <path d="M2 18c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 3.5-2.5 4-1.5" stroke-linecap="round"/>
+          <path d="M12 2v7" stroke-linecap="round"/>
+        </svg>
+        <span>Spring Break 2027 Decision Guide</span>
+      </div>
 
-    <!-- ===================================================================== -->
-    <!-- HEADER / TRIP CONTEXT                                                 -->
-    <!-- ===================================================================== -->
-    <header class="bg-gradient-to-br from-ocean-800 via-ocean-700 to-teal-700 text-white rounded-3xl p-6 sm:p-8 shadow-lg shadow-ocean-900/10">
-      <div class="flex flex-col gap-3">
-        <div class="inline-flex items-center gap-2 self-start bg-white/15 backdrop-blur-sm border border-white/20 text-ocean-50 text-xs font-semibold tracking-wide uppercase px-3 py-1 rounded-full">
-          <span>🌴</span>
-          <span>Family Decision Guide</span>
-        </div>
+      <h1 class="hero-title">Chris &amp; Heather &mdash; Lago Mar Flight &amp; Minivan Guide</h1>
+      <p class="hero-subtitle">
+        March 20&ndash;26, 2027 &middot; 6 Travelers &middot; Lago Mar Beach Resort &amp; Club, Fort Lauderdale, FL
+      </p>
 
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
-          Spring Break 2027 — Flight &amp; Minivan Decision Guide
-        </h1>
-
-        <p class="text-ocean-100 text-sm sm:text-base font-medium leading-relaxed">
-          Sat, Mar 20 &ndash; Fri, Mar 26, 2027 &middot; 6 Travelers (2 Adults, 4 Kids) &middot; MSP &harr; South Florida &middot; Lago Mar Beach Resort &amp; Club
-        </p>
-
-        <!-- Quick Context Pills -->
-        <div class="mt-2 pt-4 border-t border-white/15 flex flex-wrap gap-2">
-          <span class="inline-flex items-center gap-1.5 bg-white/15 text-white text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full">
-            <span>✈️</span> All-Delta Main Classic (Direct)
-          </span>
-          <span class="inline-flex items-center gap-1.5 bg-amber-300/20 border border-amber-200/30 text-amber-100 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full">
-            <span>💳</span> Delta Gold Free Checked Bags Both Ways
-          </span>
-          <span class="inline-flex items-center gap-1.5 bg-white/15 text-white text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full">
-            <span>🏨</span> Lago Mar Check-in 4:00 PM / Check-out 11:00 AM
-          </span>
-          <span class="inline-flex items-center gap-1.5 bg-ocean-900/40 text-ocean-100 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full">
-            <span>🕒</span> Last Verified: Dec 6, 2026
-          </span>
-        </div>
+      <div class="context-pills">
+        <span class="context-pill">✈️ Delta Main Classic (All 6)</span>
+        <span class="context-pill amber-pill">💳 Delta Gold: Free Checked Bags + 2x Miles</span>
+        <span class="context-pill">🏨 Check-in 4:00 PM / Check-out 11:00 AM</span>
+        <span class="context-pill">🚗 FLL ~15 min &middot; DJT ~55 min via I-95</span>
       </div>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- SECTION 1: THE $540 DECISION SUMMARY (HERO CALLOUT)                   -->
-    <!-- ===================================================================== -->
-    <section aria-labelledby="hero-summary-heading" class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-sand-200">
-      <div class="flex flex-col gap-5">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-ocean-700">The Simple Math</span>
-            <h2 id="hero-summary-heading" class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-0.5">
-              The $540 Decision Summary
-            </h2>
+    <!-- ===================================================================
+         1. TOP SUMMARY CALLOUT: #1 FLL VALUE VS #2 DJT (3+3 SPLIT)
+         =================================================================== -->
+    <section class="surface-card stack-md" aria-labelledby="top-summary-title">
+      <div class="section-head" style="margin-bottom: 2px;">
+        <div>
+          <span class="badge badge-teal" style="margin-bottom: 6px;">Top Head-to-Head</span>
+          <h2 id="top-summary-title" class="section-title">#1 FLL Value vs. #2 DJT Best of Both (3+3 Split)</h2>
+          <p class="section-desc">
+            Comparing our lowest-cost Fort Lauderdale round-trip against our split-booking West Palm Beach option.
+          </p>
+        </div>
+        <span class="badge badge-emerald">📉 Google Flights: $1,111 Below Usual on #1</span>
+      </div>
+
+      <div class="matchup-grid">
+        <!-- #1 FLL Value -->
+        <div class="matchup-box fll-winner">
+          <div class="stack-sm">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="badge badge-teal">#1 Recommended</span>
+              <span class="badge badge-emerald">Lowest All-In &amp; 15-Min Drive</span>
+            </div>
+            <div style="font-size: 16px; font-weight: 800;">FLL (Nonstop Out / 1-Stop Back) &mdash; Value</div>
+            <div style="font-size: 13px; color: var(--text-slate);">
+              <strong>Flights (6):</strong> $3,915.66 ($652.61/pp)<br />
+              <strong>+ FLL Budget Van ($404.50):</strong> <strong>$4,320.16</strong><br />
+              <strong>+ FLL Avis Van ($421.34):</strong> <strong>$4,337.00</strong>
+            </div>
           </div>
-          <span class="inline-flex items-center gap-1.5 self-start sm:self-center bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-full">
-            <span>📉</span> Google Flights: $1,111 Cheaper Than Usual
-          </span>
+          <div>
+            <div class="matchup-price-big">$4,320.16</div>
+            <div class="price-sub">Combined w/ FLL Budget ($4,337.00 w/ FLL Avis)</div>
+          </div>
         </div>
 
-        <!-- Base Value Highlight -->
-        <div class="bg-ocean-50/80 border border-ocean-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="text-xs font-bold uppercase tracking-wide text-ocean-800">Base FLL Round-Trip (#1 Value)</div>
-            <p class="text-sm text-navy-800 leading-relaxed">
-              <strong>$284 under</strong> our $4,200&ndash;$4,500 target buy trigger (original early estimate was $3,593). Verified directly in the Delta app for all 6 travelers in Main Classic.
+        <!-- #2 DJT 3+3 Split -->
+        <div class="matchup-box djt-runnerup">
+          <div class="stack-sm">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="badge badge-amber">#2 Contender (3+3 Split)</span>
+              <span class="badge badge-muted">+$132.67 w/ Budget Van</span>
+            </div>
+            <div style="font-size: 16px; font-weight: 800;">DJT (Nonstop Out / 1-Stop Back) &mdash; Best of Both</div>
+            <div style="font-size: 13px; color: var(--text-slate);">
+              <strong>Flights (6, 3+3 Split):</strong> $4,125.60 ($1,912.80 + $2,212.80)<br />
+              <strong>+ DJT Budget Van ($327.23):</strong> <strong>$4,452.83</strong> (+$132.67 vs #1)<br />
+              <strong>+ DJT Avis Van ($423.91):</strong> <strong>$4,549.51</strong> (+$212.51 vs FLL+Avis)
+            </div>
+          </div>
+          <div>
+            <div class="matchup-price-big">$4,452.83</div>
+            <div class="price-sub">Combined w/ DJT Budget ($4,549.51 w/ DJT Avis)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="budget-anchor-bar">
+        <span>
+          <strong>Budget Context:</strong> Original early flight estimate was <strong>$3,593</strong> (~$599/pp); refined buy trigger is <strong>$4,200&ndash;$4,500</strong> (flights only).
+        </span>
+        <span class="badge badge-teal">#1 Beats $4,200 Trigger by $284.34</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2 & 3. INTERACTIVE CONTROLS + ALL 6 RANKED FLIGHT OPTIONS
+         =================================================================== -->
+    <section class="stack-md" aria-labelledby="flights-section-title">
+      <div class="surface-card stack-md">
+        <div class="section-head" style="margin-bottom: 0;">
+          <div>
+            <h2 id="flights-section-title" class="section-title">All 6 Ranked Delta Main Classic Flight Options</h2>
+            <p class="section-desc">
+              Standard round-trip Main Classic fares for 6 travelers. Filter by airport and switch minivan anchors to compare live totals.
             </p>
           </div>
-          <div class="sm:text-right shrink-0">
-            <div class="text-2xl sm:text-3xl font-extrabold text-ocean-700">$3,915.66</div>
-            <div class="text-xs font-semibold text-ocean-800">$652.61 / person</div>
-          </div>
         </div>
 
-        <!-- Two +$540 Upgrade Cards -->
-        <div>
-          <p class="text-xs sm:text-sm font-semibold text-slate-600 mb-3">
-            Each convenience upgrade costs <span class="text-navy-900 font-bold">exactly +$540 total</span> ($90/person):
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-navy-900 text-sm sm:text-base">Upgrade Friday (#2)</span>
-                <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">+$540 &rarr; $4,455.66</span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Sleep in 2 hours later (~8:30 AM resort departure) + cut the Atlanta layover from 3h 10m down to 1h 10m.
-              </p>
+        <!-- Interactive Filter & Minivan Anchor Controls -->
+        <div class="controls-panel">
+          <div>
+            <span class="control-label">Minivan Anchor Set (Combined Totals &amp; Deltas)</span>
+            <div class="seg-group cols-3" role="group" aria-label="Minivan anchor set">
+              <button type="button" class="seg-btn active" data-anchor="budget">
+                <span>Cheapest Budget</span>
+                <span class="seg-sub">$404.50 FLL / $327.23 DJT</span>
+              </button>
+              <button type="button" class="seg-btn" data-anchor="avis">
+                <span>Avis Pay-Later</span>
+                <span class="seg-sub">$421.34 FLL / $423.91 DJT</span>
+              </button>
+              <button type="button" class="seg-btn" data-anchor="flights">
+                <span>Flights Only</span>
+                <span class="seg-sub">$0 Van Included</span>
+              </button>
             </div>
+          </div>
 
-            <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-navy-900 text-sm sm:text-base">Upgrade Saturday (#3)</span>
-                <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">+$540 &rarr; $4,455.66</span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Arrive at Lago Mar right at 4:00 PM check-in for 2+ extra daylight hours on Saturday arrival day.
-              </p>
+          <div>
+            <span class="control-label">Filter Flight Cards by Airport</span>
+            <div class="seg-group cols-3" role="group" aria-label="Filter by airport">
+              <button type="button" class="seg-btn active" data-filter="all">
+                <span>All Options</span>
+                <span class="seg-sub">Show all 6</span>
+              </button>
+              <button type="button" class="seg-btn" data-filter="FLL">
+                <span>FLL Only</span>
+                <span class="seg-sub">4 options</span>
+              </button>
+              <button type="button" class="seg-btn" data-filter="DJT">
+                <span>DJT Only</span>
+                <span class="seg-sub">2 options</span>
+              </button>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- OPTION #1: FLL (Nonstop Out / 1-Stop Back) — Value -->
+      <article class="flight-card is-top-pick" data-option="1" data-airport="FLL" tabindex="0">
+        <div class="card-top">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="badge badge-teal">#1 Recommended</span>
+              <span class="badge badge-emerald">Best Value &middot; $1,111 Below Usual</span>
+              <span class="badge badge-muted">FLL &bull; ~15-Min Drive</span>
+            </div>
+            <h3 class="card-title">FLL (Nonstop Out / 1-Stop Back) &mdash; Value</h3>
+          </div>
+          <div class="price-block">
+            <div class="price-main">$3,915.66</div>
+            <div class="price-sub">$652.61 / person &middot; <span data-delta-opt="1">Baseline</span></div>
+            <div class="price-sub" data-allin-opt="1" style="color: var(--teal-dark); font-weight: 700;">All-in: $4,320.16</div>
+          </div>
+        </div>
+
+        <div class="legs-grid">
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Sat, Mar 20 &bull; Outbound</span>
+              <span class="badge badge-emerald">Nonstop</span>
+            </div>
+            <div class="leg-times">12:35 PM &ndash; 5:10 PM</div>
+            <div class="leg-detail">DL 1148 &middot; MSP &rarr; FLL &middot; 3h 35m</div>
+            <div class="leg-drive">🚗 ~15-min drive from FLL to Lago Mar</div>
+          </div>
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Fri, Mar 26 &bull; Return</span>
+              <span class="badge badge-amber">1-Stop ATL (3h 10m)</span>
+            </div>
+            <div class="leg-times">8:35 AM &ndash; 3:31 PM</div>
+            <div class="leg-detail">DL 1326 / DL 2825 &middot; 7h 56m total</div>
+            <div class="leg-drive" style="color: var(--amber-dark);">⏰ ~6:15 AM Fri resort departure</div>
+          </div>
+        </div>
+
+        <div class="tradeoff-note">
+          <span aria-hidden="true">💡</span>
+          <span>
+            <strong>Trade-off:</strong> Lowest all-in cost and quickest FLL airport transfer, but requires an early ~6:15 AM Friday departure from Lago Mar and a 3h 10m layover in Atlanta.
+          </span>
+        </div>
+      </article>
+
+      <!-- OPTION #2: DJT (Nonstop Out / 1-Stop Back) — Best of Both (3+3 Split) -->
+      <article class="flight-card" data-option="2" data-airport="DJT" tabindex="0">
+        <div class="card-top">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="badge badge-amber">#2 Contender (3+3 Split)</span>
+              <span class="badge badge-emerald">Saves $300 via 3+3 Split</span>
+              <span class="badge badge-muted">DJT &bull; ~55-Min I-95 Drive</span>
+            </div>
+            <h3 class="card-title">DJT (Nonstop Out / 1-Stop Back) &mdash; Best of Both (3+3 Split)</h3>
+          </div>
+          <div class="price-block">
+            <div class="price-main">$4,125.60</div>
+            <div class="price-sub">$687.60 / person avg &middot; <span data-delta-opt="2">+$132.67</span></div>
+            <div class="price-sub" data-allin-opt="2" style="color: var(--amber-dark); font-weight: 700;">All-in: $4,452.83</div>
+          </div>
+        </div>
+
+        <div class="legs-grid">
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Sat, Mar 20 &bull; Outbound</span>
+              <span class="badge badge-emerald">Nonstop</span>
+            </div>
+            <div class="leg-times">10:10 AM &ndash; 2:46 PM</div>
+            <div class="leg-detail">DL 1606 &middot; MSP &rarr; DJT &middot; 3h 36m</div>
+            <div class="leg-drive">🏖️ ~4:30&ndash;4:45 PM Lago Mar arrival (~55-min I-95 drive)</div>
+          </div>
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Fri, Mar 26 &bull; Return</span>
+              <span class="badge badge-teal">1-Stop ATL (~1h 15m)</span>
+            </div>
+            <div class="leg-times">10:23 AM &ndash; 3:31 PM</div>
+            <div class="leg-detail">DL 1311 / DL 2825 &middot; 6h 08m total</div>
+            <div class="leg-drive">⏰ ~7:15&ndash;7:30 AM Fri resort departure</div>
+          </div>
+        </div>
+
+        <div class="split-callout">
+          <strong>3+3 Split Math:</strong> Two linked Delta Main Classic bookings &mdash; <strong>$1,912.80</strong> for 3 seats ($637.60/pp) + <strong>$2,212.80</strong> for 3 seats ($737.60/pp) = <strong>$4,125.60</strong> (saves $300 vs. 1-booking fallback of <strong>$4,425.60</strong>).
+        </div>
+
+        <div class="tradeoff-note">
+          <span aria-hidden="true">⚖️</span>
+          <span>
+            <strong>Trade-off:</strong> Delivers both an early Saturday nonstop arrival and a short ~1h 15m Atlanta layover while beating both $4,455.66 FLL options on flights; adds ~55-min I-95 drive each way and two linked reservations.
+          </span>
+        </div>
+      </article>
+
+      <!-- OPTION #3: FLL (Nonstop Out / 1-Stop Back) — Balanced -->
+      <article class="flight-card" data-option="3" data-airport="FLL" tabindex="0">
+        <div class="card-top">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="badge badge-navy">#3 Contender</span>
+              <span class="badge badge-amber">Easier Friday Morning</span>
+              <span class="badge badge-muted">FLL &bull; ~15-Min Drive</span>
+            </div>
+            <h3 class="card-title">FLL (Nonstop Out / 1-Stop Back) &mdash; Balanced</h3>
+          </div>
+          <div class="price-block">
+            <div class="price-main">$4,455.66</div>
+            <div class="price-sub">$742.61 / person &middot; <span data-delta-opt="3">+$540.00</span></div>
+            <div class="price-sub" data-allin-opt="3" style="font-weight: 700;">All-in: $4,860.16</div>
+          </div>
+        </div>
+
+        <div class="legs-grid">
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Sat, Mar 20 &bull; Outbound</span>
+              <span class="badge badge-emerald">Nonstop</span>
+            </div>
+            <div class="leg-times">12:35 PM &ndash; 5:10 PM</div>
+            <div class="leg-detail">DL 1148 &middot; MSP &rarr; FLL &middot; 3h 35m</div>
+            <div class="leg-drive">🚗 ~6:15 PM Lago Mar arrival (~15-min FLL drive)</div>
+          </div>
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Fri, Mar 26 &bull; Return</span>
+              <span class="badge badge-teal">1-Stop ATL (1h 10m)</span>
+            </div>
+            <div class="leg-times">10:35 AM &ndash; 3:31 PM</div>
+            <div class="leg-detail">DL 1334 / DL 2825 &middot; 5h 56m total</div>
+            <div class="leg-drive">⏰ ~8:30 AM Fri resort departure</div>
+          </div>
+        </div>
+
+        <div class="tradeoff-note">
+          <span aria-hidden="true">😴</span>
+          <span>
+            <strong>Trade-off:</strong> Allows sleeping in ~2 hours later on Friday (~8:30 AM departure) with a quick 1h 10m ATL layover and short FLL drive, but arrives Saturday evening (~6:15 PM).
+          </span>
+        </div>
+      </article>
+
+      <!-- OPTION #4: FLL (Nonstop Out / 1-Stop Back) — Early Sat -->
+      <article class="flight-card" data-option="4" data-airport="FLL" tabindex="0">
+        <div class="card-top">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="badge badge-navy">#4 Contender</span>
+              <span class="badge badge-amber">4:00 PM Sat Check-In</span>
+              <span class="badge badge-muted">FLL &bull; ~15-Min Drive</span>
+            </div>
+            <h3 class="card-title">FLL (Nonstop Out / 1-Stop Back) &mdash; Early Sat</h3>
+          </div>
+          <div class="price-block">
+            <div class="price-main">$4,455.66</div>
+            <div class="price-sub">$742.61 / person &middot; <span data-delta-opt="4">+$540.00</span></div>
+            <div class="price-sub" data-allin-opt="4" style="font-weight: 700;">All-in: $4,860.16</div>
+          </div>
+        </div>
+
+        <div class="legs-grid">
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Sat, Mar 20 &bull; Outbound</span>
+              <span class="badge badge-emerald">Nonstop</span>
+            </div>
+            <div class="leg-times">10:10 AM &ndash; 2:47 PM</div>
+            <div class="leg-detail">DL 1367 &middot; MSP &rarr; FLL &middot; 3h 37m</div>
+            <div class="leg-drive">☀️ ~4:00 PM Lago Mar arrival (~15-min FLL drive)</div>
+          </div>
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Fri, Mar 26 &bull; Return</span>
+              <span class="badge badge-amber">1-Stop ATL (3h 10m)</span>
+            </div>
+            <div class="leg-times">8:35 AM &ndash; 3:31 PM</div>
+            <div class="leg-detail">DL 1326 / DL 2825 &middot; 7h 56m total</div>
+            <div class="leg-drive" style="color: var(--amber-dark);">⏰ ~6:15 AM Fri resort departure</div>
+          </div>
+        </div>
+
+        <div class="tradeoff-note">
+          <span aria-hidden="true">🏖️</span>
+          <span>
+            <strong>Trade-off:</strong> Puts you at Lago Mar right at 4:00 PM check-in with a short FLL drive, but keeps the early ~6:15 AM Friday departure and 3h 10m Atlanta layover.
+          </span>
+        </div>
+      </article>
+
+      <!-- OPTION #5: DJT Nonstop (Split 3+3) -->
+      <article class="flight-card" data-option="5" data-airport="DJT" tabindex="0">
+        <div class="card-top">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="badge badge-muted">#5 All-Nonstop Backup</span>
+              <span class="badge badge-amber">Full Fri Morning Until 11 AM</span>
+              <span class="badge badge-muted">DJT &bull; ~55-Min I-95 Drive</span>
+            </div>
+            <h3 class="card-title">DJT Nonstop (Split 3+3)</h3>
+          </div>
+          <div class="price-block">
+            <div class="price-main">$4,541.00</div>
+            <div class="price-sub">$757.00 / person &middot; <span data-delta-opt="5">+$548.07</span></div>
+            <div class="price-sub" data-allin-opt="5" style="font-weight: 700;">All-in: $4,868.23</div>
+          </div>
+        </div>
+
+        <div class="legs-grid">
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Sat, Mar 20 &bull; Outbound</span>
+              <span class="badge badge-emerald">Nonstop</span>
+            </div>
+            <div class="leg-times">10:10 AM &ndash; 2:46 PM</div>
+            <div class="leg-detail">DL 1606 &middot; MSP &rarr; DJT &middot; 3h 36m</div>
+            <div class="leg-drive">🚗 ~4:30&ndash;4:45 PM Lago Mar arrival (~55-min I-95 drive)</div>
+          </div>
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Fri, Mar 26 &bull; Return</span>
+              <span class="badge badge-emerald">Nonstop</span>
+            </div>
+            <div class="leg-times">3:51 PM &ndash; 6:52 PM</div>
+            <div class="leg-detail">DL 1606 &middot; DJT &rarr; MSP &middot; 4h 01m</div>
+            <div class="leg-drive">🏨 Full Friday morning until 11:00 AM check-out + lunch</div>
+          </div>
+        </div>
+
+        <div class="tradeoff-note">
+          <span aria-hidden="true">🛫</span>
+          <span>
+            <strong>Trade-off:</strong> Nonstop flights both ways and a relaxed Friday morning through 11:00 AM check-out, but costs $415.40 more on flights than #2 DJT 3+3 and involves ~55-min I-95 drives.
+          </span>
+        </div>
+      </article>
+
+      <!-- OPTION #6: FLL Prime Nonstop -->
+      <article class="flight-card" data-option="6" data-airport="FLL" tabindex="0">
+        <div class="card-top">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="badge badge-muted">#6 Watchlist</span>
+              <span class="badge badge-coral">+$1,106.34 Flights vs #1</span>
+              <span class="badge badge-muted">FLL &bull; ~15-Min Drive</span>
+            </div>
+            <h3 class="card-title">FLL Prime Nonstop</h3>
+          </div>
+          <div class="price-block">
+            <div class="price-main">$5,022.00</div>
+            <div class="price-sub">$837.00 / person &middot; <span data-delta-opt="6">+$1,106.34</span></div>
+            <div class="price-sub" data-allin-opt="6" style="font-weight: 700;">All-in: $5,426.50</div>
+          </div>
+        </div>
+
+        <div class="legs-grid">
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Sat, Mar 20 &bull; Outbound</span>
+              <span class="badge badge-emerald">Nonstop</span>
+            </div>
+            <div class="leg-times">12:35 PM &ndash; 5:10 PM</div>
+            <div class="leg-detail">DL 1148 &middot; MSP &rarr; FLL &middot; 3h 35m</div>
+            <div class="leg-drive">🚗 ~15-min drive from FLL to Lago Mar</div>
+          </div>
+          <div class="leg-box">
+            <div class="leg-meta">
+              <span>Fri, Mar 26 &bull; Return</span>
+              <span class="badge badge-emerald">Nonstop</span>
+            </div>
+            <div class="leg-times">6:15 PM &ndash; 9:15 PM</div>
+            <div class="leg-detail">DL 1148 &middot; FLL &rarr; MSP &middot; 3h 00m</div>
+            <div class="leg-drive">🏖️ Bonus Friday beach/pool afternoon after 11:00 AM check-out</div>
+          </div>
+        </div>
+
+        <div class="tradeoff-note">
+          <span aria-hidden="true">👀</span>
+          <span>
+            <strong>Trade-off:</strong> Easiest airport logistics and a bonus Friday afternoon at Lago Mar, but carries a steep premium over #1 FLL Value ($3,915.66).
+          </span>
+        </div>
+      </article>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- SECTION 2: VERIFIED ALL-DELTA FLIGHT LINEUP                           -->
-    <!-- ===================================================================== -->
-    <section aria-labelledby="flight-lineup-heading" class="space-y-4">
-      <div class="flex items-center justify-between px-1">
+    <!-- ===================================================================
+         DYNAMIC COMPARISON TABLE & VISUAL BARS
+         =================================================================== -->
+    <section class="surface-card stack-md" aria-labelledby="comparison-table-title">
+      <div class="section-head" style="margin-bottom: 0;">
         <div>
-          <h2 id="flight-lineup-heading" class="text-lg sm:text-xl font-bold text-navy-900">
-            Verified All-Delta Flight Lineup
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-500">Standard round-trip Main Classic bookings for all 6 travelers</p>
-        </div>
-        <span class="hidden sm:inline text-xs text-slate-500 font-medium">Tap a card to highlight</span>
-      </div>
-
-      <!-- OPTION #1 CARD -->
-      <article
-        id="card-1"
-        data-option="1"
-        class="option-card cursor-pointer bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-ocean-600 ring-4 ring-ocean-100/70 transition-all duration-200"
-      >
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-sand-200">
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-ocean-600 text-white">
-                #1 Recommended
-              </span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                ★ Best Value &middot; $1,111 Below Usual
-              </span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-bold text-navy-900">
-              FLL (Nonstop Out / 1-Stop Back) — Value
-            </h3>
-          </div>
-          <div class="text-left sm:text-right">
-            <div class="text-2xl sm:text-3xl font-extrabold text-ocean-700">$3,915.66</div>
-            <div class="text-xs sm:text-sm font-medium text-slate-500">$652.61 / person</div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
-          <div class="bg-sand-50 rounded-2xl p-3.5 border border-sand-200/80">
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
-              <span>Sat, Mar 20 &bull; Outbound</span>
-              <span class="text-ocean-700 bg-ocean-50 px-2 py-0.5 rounded-full">Nonstop</span>
-            </div>
-            <div class="text-base font-bold text-navy-900">12:35 PM &ndash; 5:10 PM</div>
-            <div class="text-xs text-slate-600 mt-0.5">DL 1148 &bull; MSP &rarr; FLL &bull; 3h 35m</div>
-            <div class="text-xs font-medium text-ocean-800 mt-1.5">🏨 Lago Mar arrival ~6:15 PM</div>
-          </div>
-
-          <div class="bg-sand-50 rounded-2xl p-3.5 border border-sand-200/80">
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
-              <span>Fri, Mar 26 &bull; Return</span>
-              <span class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">1-Stop ATL</span>
-            </div>
-            <div class="text-base font-bold text-navy-900">8:35 AM &ndash; 3:31 PM</div>
-            <div class="text-xs text-slate-600 mt-0.5">DL 1326 / 2825 &bull; 3h 10m ATL layover &bull; 7h 56m total</div>
-            <div class="text-xs font-medium text-amber-800 mt-1.5">⏰ Resort departure ~6:15 AM</div>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-2.5 bg-ocean-50/70 border border-ocean-100 rounded-2xl p-3 text-sm text-ocean-950">
-          <span class="text-base leading-5">💡</span>
-          <p><strong>Trade-off:</strong> Lowest all-in cost at FLL (15-min drive to resort). Requires an early Friday morning wake-up and a 3-hour Atlanta layover.</p>
-        </div>
-      </article>
-
-      <!-- OPTION #2 CARD -->
-      <article
-        id="card-2"
-        data-option="2"
-        class="option-card cursor-pointer bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-sand-200 hover:border-ocean-300 transition-all duration-200"
-      >
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-sand-200">
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-navy-800 text-white">
-                #2 Contender
-              </span>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
-                +$540 &middot; Easier Friday
-              </span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-bold text-navy-900">
-              FLL (Nonstop Out / 1-Stop Back) — Balanced
-            </h3>
-          </div>
-          <div class="text-left sm:text-right">
-            <div class="text-2xl sm:text-3xl font-extrabold text-navy-900">$4,455.66</div>
-            <div class="text-xs sm:text-sm font-medium text-slate-500">$742.61 / person</div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
-          <div class="bg-sand-50 rounded-2xl p-3.5 border border-sand-200/80">
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
-              <span>Sat, Mar 20 &bull; Outbound</span>
-              <span class="text-ocean-700 bg-ocean-50 px-2 py-0.5 rounded-full">Nonstop</span>
-            </div>
-            <div class="text-base font-bold text-navy-900">12:35 PM &ndash; 5:10 PM</div>
-            <div class="text-xs text-slate-600 mt-0.5">DL 1148 &bull; MSP &rarr; FLL &bull; 3h 35m</div>
-            <div class="text-xs font-medium text-ocean-800 mt-1.5">🏨 Lago Mar arrival ~6:15 PM</div>
-          </div>
-
-          <div class="bg-sand-50 rounded-2xl p-3.5 border border-sand-200/80">
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
-              <span>Fri, Mar 26 &bull; Return</span>
-              <span class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">1-Stop ATL</span>
-            </div>
-            <div class="text-base font-bold text-navy-900">10:35 AM &ndash; 3:31 PM</div>
-            <div class="text-xs text-slate-600 mt-0.5">DL 1334 / 2825 &bull; 1h 10m ATL layover &bull; 5h 56m total</div>
-            <div class="text-xs font-medium text-ocean-800 mt-1.5">⏰ Resort departure ~8:30 AM</div>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-2.5 bg-sand-50 border border-sand-200 rounded-2xl p-3 text-sm text-slate-700">
-          <span class="text-base leading-5">😴</span>
-          <p><strong>Trade-off:</strong> Sleep in 2 hours later on Friday and trim 2 hours off the ATL layover while landing at MSP at the exact same 3:31 PM time.</p>
-        </div>
-      </article>
-
-      <!-- OPTION #3 CARD -->
-      <article
-        id="card-3"
-        data-option="3"
-        class="option-card cursor-pointer bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-sand-200 hover:border-ocean-300 transition-all duration-200"
-      >
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-sand-200">
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-navy-800 text-white">
-                #3 Contender
-              </span>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
-                +$540 &middot; Earlier Saturday
-              </span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-bold text-navy-900">
-              FLL (Nonstop Out / 1-Stop Back) — Early Sat
-            </h3>
-          </div>
-          <div class="text-left sm:text-right">
-            <div class="text-2xl sm:text-3xl font-extrabold text-navy-900">$4,455.66</div>
-            <div class="text-xs sm:text-sm font-medium text-slate-500">$742.61 / person</div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
-          <div class="bg-sand-50 rounded-2xl p-3.5 border border-sand-200/80">
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
-              <span>Sat, Mar 20 &bull; Outbound</span>
-              <span class="text-ocean-700 bg-ocean-50 px-2 py-0.5 rounded-full">Nonstop</span>
-            </div>
-            <div class="text-base font-bold text-navy-900">10:10 AM &ndash; 2:47 PM</div>
-            <div class="text-xs text-slate-600 mt-0.5">DL 1367 &bull; MSP &rarr; FLL &bull; 3h 37m</div>
-            <div class="text-xs font-medium text-ocean-800 mt-1.5">☀️ Lago Mar arrival ~4:00 PM (right at check-in)</div>
-          </div>
-
-          <div class="bg-sand-50 rounded-2xl p-3.5 border border-sand-200/80">
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
-              <span>Fri, Mar 26 &bull; Return</span>
-              <span class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">1-Stop ATL</span>
-            </div>
-            <div class="text-base font-bold text-navy-900">8:35 AM &ndash; 3:31 PM</div>
-            <div class="text-xs text-slate-600 mt-0.5">DL 1326 / 2825 &bull; 3h 10m ATL layover &bull; 7h 56m total</div>
-            <div class="text-xs font-medium text-amber-800 mt-1.5">⏰ Resort departure ~6:15 AM</div>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-2.5 bg-sand-50 border border-sand-200 rounded-2xl p-3 text-sm text-slate-700">
-          <span class="text-base leading-5">🏖️</span>
-          <p><strong>Trade-off:</strong> 2+ extra daylight hours at the pool/beach on Saturday arrival day, while keeping the early Friday return.</p>
-        </div>
-      </article>
-
-      <!-- OPTION #4 CARD (BACKUP — DJT) -->
-      <article
-        id="card-4"
-        data-option="4"
-        class="option-card cursor-pointer bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-sand-200 hover:border-ocean-300 transition-all duration-200"
-      >
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-sand-200">
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-500 text-white">
-                #4 Backup
-              </span>
-              <span id="card4-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
-                Split 3+3 Default
-              </span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-bold text-navy-900">
-              West Palm Beach (DJT) Nonstop — Backup
-            </h3>
-          </div>
-          <div class="text-left sm:text-right">
-            <div id="card4-total" class="text-2xl sm:text-3xl font-extrabold text-navy-900">$4,541.00</div>
-            <div id="card4-pp" class="text-xs sm:text-sm font-medium text-slate-500">$756.83 / person</div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
-          <div class="bg-sand-50 rounded-2xl p-3.5 border border-sand-200/80">
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
-              <span>Sat, Mar 20 &bull; Outbound</span>
-              <span class="text-ocean-700 bg-ocean-50 px-2 py-0.5 rounded-full">Nonstop</span>
-            </div>
-            <div class="text-base font-bold text-navy-900">10:10 AM &ndash; 2:46 PM</div>
-            <div class="text-xs text-slate-600 mt-0.5">DL 1606 &bull; MSP &rarr; DJT &bull; 3h 36m</div>
-            <div class="text-xs font-medium text-ocean-800 mt-1.5">🏨 Lago Mar arrival ~4:35 PM</div>
-          </div>
-
-          <div class="bg-sand-50 rounded-2xl p-3.5 border border-sand-200/80">
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
-              <span>Fri, Mar 26 &bull; Return</span>
-              <span class="text-ocean-700 bg-ocean-50 px-2 py-0.5 rounded-full">Nonstop</span>
-            </div>
-            <div class="text-base font-bold text-navy-900">3:51 PM &ndash; 6:52 PM</div>
-            <div class="text-xs text-slate-600 mt-0.5">DL 1606 &bull; DJT &rarr; MSP &bull; 4h 01m</div>
-            <div class="text-xs font-medium text-slate-600 mt-1.5">🚗 Check out 11 AM, lunch, head up I-95 ~12:30 PM</div>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-2.5 bg-slate-50 border border-slate-200 rounded-2xl p-3 text-sm text-slate-700">
-          <span class="text-base leading-5">🚗</span>
-          <p><strong>Trade-off:</strong> Great all-nonstop flight hours, but adds ~35 min extra drive each way (~50 min total vs. 15 min from FLL) and requires an off-airport shuttle for the van.</p>
-        </div>
-      </article>
-
-      <!-- OPTION #5 CARD (WATCHLIST — FLL PRIME NONSTOP) -->
-      <article
-        id="card-5"
-        data-option="5"
-        class="option-card cursor-pointer bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-sand-200 hover:border-ocean-300 transition-all duration-200"
-      >
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-sand-200">
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-400 text-white">
-                #5 Watchlist
-              </span>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200">
-                +$1,106 vs #1
-              </span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-bold text-navy-900">
-              FLL Prime Nonstop — Watchlist
-            </h3>
-          </div>
-          <div class="text-left sm:text-right">
-            <div class="text-2xl sm:text-3xl font-extrabold text-navy-900">$5,022.00</div>
-            <div class="text-xs sm:text-sm font-medium text-slate-500">$837.00 / person</div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
-          <div class="bg-sand-50 rounded-2xl p-3.5 border border-sand-200/80">
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
-              <span>Sat, Mar 20 &bull; Outbound</span>
-              <span class="text-ocean-700 bg-ocean-50 px-2 py-0.5 rounded-full">Nonstop</span>
-            </div>
-            <div class="text-base font-bold text-navy-900">12:35 PM &ndash; 5:10 PM</div>
-            <div class="text-xs text-slate-600 mt-0.5">DL 1148 &bull; MSP &rarr; FLL</div>
-          </div>
-
-          <div class="bg-sand-50 rounded-2xl p-3.5 border border-sand-200/80">
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
-              <span>Fri, Mar 26 &bull; Return</span>
-              <span class="text-ocean-700 bg-ocean-50 px-2 py-0.5 rounded-full">Nonstop</span>
-            </div>
-            <div class="text-base font-bold text-navy-900">6:15 PM &ndash; 9:15 PM</div>
-            <div class="text-xs text-slate-600 mt-0.5">DL 1148 &bull; FLL &rarr; MSP</div>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-2.5 bg-slate-50 border border-slate-200 rounded-2xl p-3 text-sm text-slate-700">
-          <span class="text-base leading-5">👀</span>
-          <p><strong>Trade-off:</strong> Easiest logistics + bonus Friday beach/pool afternoon after 11:00 AM check-out (leave bags at bell desk or in van), but $1,106 more than #1.</p>
-        </div>
-      </article>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- SECTION 3: INTERACTIVE ALL-IN NET COST COMPARISON (FLIGHTS + VAN)     -->
-    <!-- ===================================================================== -->
-    <section aria-labelledby="all-in-heading" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-sand-200 space-y-5">
-      <div>
-        <h2 id="all-in-heading" class="text-lg sm:text-xl font-bold text-navy-900">
-          Interactive All-In Net Cost Comparison
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-          Combine verified 6-passenger flights + 6-day minivan rental. Toggle options below to recalculate live.
-        </p>
-      </div>
-
-      <!-- Interactive Toggle Controls -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Toggle 1: FLL Minivan Choice -->
-        <div class="bg-sand-50 rounded-2xl p-3.5 border border-sand-200 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">1. FLL Minivan Choice</span>
-            <span id="van-savings-pill" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-              Saves $144.04 vs Enterprise
-            </span>
-          </div>
-          <div class="grid grid-cols-2 gap-1.5 bg-sand-200/70 p-1 rounded-xl">
-            <button
-              type="button"
-              data-van="avis"
-              class="van-toggle-btn py-2.5 px-3 rounded-lg text-xs font-bold transition-all bg-white text-ocean-800 shadow-sm"
-            >
-              Avis ($421.34) ★
-            </button>
-            <button
-              type="button"
-              data-van="budget"
-              class="van-toggle-btn py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-navy-900"
-            >
-              Budget ($404.50)
-            </button>
-          </div>
-          <p class="text-[11px] text-slate-500">
-            Reference: Enterprise State of MN benchmark was $565.38. DJT uses DJT Avis ($423.91).
-          </p>
-        </div>
-
-        <!-- Toggle 2: DJT Flight Pricing Scenario -->
-        <div class="bg-sand-50 rounded-2xl p-3.5 border border-sand-200 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">2. DJT (#4) Flight Scenario</span>
-            <span class="text-[11px] font-medium text-slate-500">West Palm Beach</span>
-          </div>
-          <div class="grid grid-cols-3 gap-1 bg-sand-200/70 p-1 rounded-xl">
-            <button
-              type="button"
-              data-djt="split"
-              class="djt-toggle-btn py-2.5 px-2 rounded-lg text-xs font-bold transition-all bg-white text-ocean-800 shadow-sm"
-            >
-              Split 3+3<br/><span class="font-normal">$4,541</span>
-            </button>
-            <button
-              type="button"
-              data-djt="full"
-              class="djt-toggle-btn py-2.5 px-2 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-navy-900"
-            >
-              All 6 Full<br/><span class="font-normal">$4,841</span>
-            </button>
-            <button
-              type="button"
-              data-djt="drop"
-              class="djt-toggle-btn py-2.5 px-2 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-navy-900"
-            >
-              All 6 Drop<br/><span class="font-normal">$4,242</span>
-            </button>
-          </div>
-          <p class="text-[11px] text-slate-500">
-            Updates Option #4 flight cost, all-in total, and difference vs. #1.
+          <h2 id="comparison-table-title" class="section-title">Side-by-Side Cost &amp; Delta Breakdown</h2>
+          <p class="section-desc" id="active-anchor-caption">
+            Active minivan anchor: Cheapest Pay-Later Budget ($404.50 FLL / $327.23 DJT).
           </p>
         </div>
       </div>
 
-      <!-- Dynamic Comparison Table -->
-      <div class="overflow-x-auto -mx-2 px-2">
-        <table class="w-full text-left border-collapse min-w-[620px]">
+      <div class="table-wrap">
+        <table class="comp-table">
           <thead>
-            <tr class="border-b border-sand-200 text-xs font-bold uppercase tracking-wider text-slate-500">
-              <th class="py-3 pr-3">Option</th>
-              <th class="py-3 px-2">Flights (6)</th>
-              <th class="py-3 px-2">Minivan</th>
-              <th class="py-3 px-2">All-In Total</th>
-              <th class="py-3 pl-2 text-right">Diff vs. #1</th>
+            <tr>
+              <th>Option</th>
+              <th>Flights (6)</th>
+              <th>Minivan</th>
+              <th>Selected Total</th>
+              <th style="text-align: right;">Diff vs. #1</th>
             </tr>
           </thead>
-          <tbody id="comparison-tbody" class="divide-y divide-sand-100 text-sm">
-            <!-- Populated dynamically by JS -->
-          </tbody>
+          <tbody id="cost-table-body"></tbody>
         </table>
       </div>
 
-      <!-- Visual Bars Comparing Against Target Flight Budget -->
-      <div class="pt-3 border-t border-sand-200 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-600">All-In Visual Comparison</span>
-          <span class="text-xs text-slate-500">Flight target trigger: <strong>$4,200&ndash;$4,500</strong> (flights only)</span>
-        </div>
-        <div id="comparison-bars" class="space-y-3">
-          <!-- Populated dynamically by JS -->
-        </div>
-      </div>
+      <div class="bar-list" id="cost-bars"></div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- SECTION 4: MINIVAN RENTAL TRACKER (AUTOSLASH PAY LATER — $0 DOWN)     -->
-    <!-- ===================================================================== -->
-    <section aria-labelledby="van-tracker-heading" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-sand-200 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <!-- ===================================================================
+         4. MINIVAN & BACKUP NOTES (FLL + DJT PAY-LATER AUTOSLASH)
+         =================================================================== -->
+    <section class="surface-card stack-md" aria-labelledby="minivan-notes-title">
+      <div class="section-head" style="margin-bottom: 0;">
         <div>
-          <h2 id="van-tracker-heading" class="text-lg sm:text-xl font-bold text-navy-900">
-            Minivan Rental Tracker
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-500">
-            AutoSlash &ldquo;Pay Later with Priceline&rdquo; &middot; $0 Down &middot; Free Cancellation &middot; FLL On-Airport Rental Car Center
+          <span class="badge badge-teal" style="margin-bottom: 6px;">AutoSlash &ldquo;Pay Later with Priceline&rdquo;</span>
+          <h2 id="minivan-notes-title" class="section-title">Minivan &amp; Backup Notes (FLL &amp; DJT)</h2>
+          <p class="section-desc">
+            $0 down, free cancellation, and free spouse driver on qualifying quotes. Always choose &ldquo;Pay later with Priceline&rdquo; over &ldquo;Pay now with AutoSlash&rdquo;.
           </p>
-        </div>
-        <span class="inline-flex items-center self-start sm:self-center gap-1.5 bg-ocean-50 border border-ocean-200 text-ocean-800 text-xs font-bold px-3 py-1 rounded-full">
-          <span>🚐</span> Beat Enterprise by $144&ndash;$161
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <!-- Avis (Recommended) -->
-        <div class="bg-ocean-50/60 border-2 border-ocean-500 rounded-2xl p-4 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-navy-900">Avis (FLL)</span>
-              <span class="text-[11px] font-bold bg-ocean-600 text-white px-2 py-0.5 rounded-full">Recommended</span>
-            </div>
-            <span class="text-lg font-extrabold text-ocean-700">$421.34</span>
-          </div>
-          <p class="text-xs text-slate-700 leading-relaxed">
-            <strong>+$16.84 vs Budget</strong> (saves $144.04 vs Enterprise). 7-pass Pacifica, spouse drives free, free cancel, add <strong>Avis Preferred</strong> for smoother FLL pickup.
-          </p>
-        </div>
-
-        <!-- Budget (Lowest Price) -->
-        <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-navy-900">Budget (FLL)</span>
-              <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Lowest Price</span>
-            </div>
-            <span class="text-lg font-extrabold text-navy-900">$404.50</span>
-          </div>
-          <p class="text-xs text-slate-700 leading-relaxed">
-            <strong>-$160.88 vs Enterprise.</strong> 7-pass Pacifica, spouse drives free, free cancel, add <strong>Budget Fastbreak</strong> at checkout.
-          </p>
-        </div>
-
-        <!-- Alamo -->
-        <div class="bg-white border border-sand-200 rounded-2xl p-4 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-navy-900 text-sm">Alamo (FLL)</span>
-            <span class="font-bold text-slate-700">$496.23</span>
-          </div>
-          <p class="text-xs text-slate-600">Pick your own van from the aisle, spouse drives free.</p>
-        </div>
-
-        <!-- Enterprise Benchmark -->
-        <div class="bg-white border border-sand-200 rounded-2xl p-4 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-600 text-sm">Enterprise (FLL — State of MN)</span>
-            <span class="font-bold text-slate-500 line-through">$565.38</span>
-          </div>
-          <p class="text-xs text-slate-500">Original 8-pass Odyssey benchmark — beaten by $144&ndash;$161.</p>
         </div>
       </div>
 
-      <!-- DJT Backup Note -->
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-700 flex items-start gap-2.5">
-        <span class="text-base leading-5">📌</span>
-        <p><strong>DJT Backup Note:</strong> Avis at West Palm Beach (DJT) is <strong>$423.91</strong> (off-airport shuttle, spouse drives free), making minivan costs essentially a wash between FLL and DJT.</p>
+      <!-- FLL Minivan Tracker -->
+      <div class="stack-sm">
+        <div class="control-label">Fort Lauderdale (FLL) Minivan Quotes</div>
+        <div class="van-grid">
+          <div class="van-item featured-teal">
+            <div class="van-item-head">
+              <div>
+                <strong>Budget (FLL)</strong>
+                <span class="badge badge-teal" style="margin-left: 6px;">Cheapest FLL</span>
+              </div>
+              <span class="van-price">$404.50</span>
+            </div>
+            <div style="font-size: 12.5px; color: var(--text-slate);">
+              7-pass Pacifica or similar, spouse drives free, free cancel, add <strong>Budget Fastbreak</strong> at checkout. Saves $160.88 vs. Enterprise.
+            </div>
+          </div>
+
+          <div class="van-item">
+            <div class="van-item-head">
+              <div>
+                <strong>Avis (FLL)</strong>
+                <span class="badge badge-emerald" style="margin-left: 6px;">FLL Runner-Up</span>
+              </div>
+              <span class="van-price">$421.34</span>
+            </div>
+            <div style="font-size: 12.5px; color: var(--text-slate);">
+              Only +$16.84 vs. FLL Budget; spouse drives free, free cancel, add <strong>Avis Preferred</strong>. Saves $144.04 vs. Enterprise.
+            </div>
+          </div>
+
+          <div class="van-item">
+            <div class="van-item-head">
+              <strong>Alamo (FLL)</strong>
+              <span class="van-price">$496.23</span>
+            </div>
+            <div style="font-size: 12.5px; color: var(--text-slate);">
+              Spouse drives free, free cancel, aisle pickup convenience, but $91.73 more than FLL Budget.
+            </div>
+          </div>
+
+          <div class="van-item">
+            <div class="van-item-head">
+              <strong>Enterprise (FLL &mdash; State of MN)</strong>
+              <span class="van-price" style="color: var(--text-muted); text-decoration: line-through;">$565.38</span>
+            </div>
+            <div style="font-size: 12.5px; color: var(--text-muted);">
+              Prior baseline quote (8-pass Odyssey class) &mdash; beaten by $144&ndash;$161 on FLL Budget/Avis.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DJT Minivan Notes -->
+      <div class="stack-sm">
+        <div class="control-label">West Palm Beach (DJT) Minivan Quotes</div>
+        <div class="van-grid">
+          <div class="van-item featured-amber">
+            <div class="van-item-head">
+              <div>
+                <strong>Budget (DJT)</strong>
+                <span class="badge badge-amber" style="margin-left: 6px;">Best Van Deal</span>
+              </div>
+              <span class="van-price">$327.23</span>
+            </div>
+            <div style="font-size: 12.5px; color: var(--text-slate);">
+              Free spouse driver, free cancel, <strong>Budget Fastbreak</strong> eligible. Beats FLL Budget by $77.27 and DJT Avis by $96.68.
+            </div>
+          </div>
+
+          <div class="van-item">
+            <div class="van-item-head">
+              <strong>Avis (DJT)</strong>
+              <span class="van-price">$423.91</span>
+            </div>
+            <div style="font-size: 12.5px; color: var(--text-slate);">
+              Spouse drives free, free cancel, Avis Preferred eligible &mdash; $96.68 more than DJT Budget.
+            </div>
+          </div>
+
+          <div class="van-item">
+            <div class="van-item-head">
+              <strong>Alamo (DJT)</strong>
+              <span class="van-price">$494.78</span>
+            </div>
+            <div style="font-size: 12.5px; color: var(--text-slate);">
+              Spouse drives free, free cancel, but $167.55 higher than DJT Budget.
+            </div>
+          </div>
+
+          <div class="van-item">
+            <div class="van-item-head">
+              <strong>Hertz (DJT)</strong>
+              <span class="van-price">$510.09</span>
+            </div>
+            <div style="font-size: 12.5px; color: var(--text-slate);">
+              Free cancel, Hertz Gold+ eligible, but $182.86 higher than DJT Budget.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="warning-banner">
+        <strong>Skip &amp; Verify Reminders:</strong> Skip off-airport / low-rated options like <strong>Ace ($459.99 FLL / $486.24 DJT)</strong> and <strong>NextCar ($526.44 FLL)</strong>, and always skip pricier <em>&ldquo;Pay now with AutoSlash&rdquo;</em> prepaid rates. At <strong>DJT</strong>, all listed options use an off-airport shuttle, and the quote was pulled for <strong>12:00 PM &ndash; 12:00 PM</strong>&mdash;verify exact pickup/drop-off times (e.g., 3:00 PM Sat / 8:30 AM Fri) still hold the $327.23 rate at checkout.
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- SECTION 5: COLLAPSIBLE FAQ & BOOKING GAME PLAN                        -->
-    <!-- ===================================================================== -->
-    <section aria-labelledby="faq-heading" class="space-y-3">
-      <h2 id="faq-heading" class="text-lg sm:text-xl font-bold text-navy-900 px-1">
-        FAQ &amp; Booking Game Plan
-      </h2>
-
-      <!-- FAQ 1 -->
-      <div class="bg-white rounded-2xl border border-sand-200 overflow-hidden shadow-sm">
-        <button
-          type="button"
-          class="faq-trigger w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left font-semibold text-navy-900 hover:bg-sand-50/70 transition-colors"
-          aria-expanded="false"
-        >
-          <span class="text-sm sm:text-base">Why book #1 ($3,915.66) now instead of waiting?</span>
-          <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-        <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5 text-sm text-slate-600 leading-relaxed border-t border-sand-100 pt-3">
-          Google Flights flags $3,915.66 as <strong>$1,111 below usual</strong> for peak Spring Break. Because we need <strong>6 seats</strong> on the prime Saturday nonstop (<code>DL 1148</code>), one other family booking can wipe out the current fare bucket and jump the total by $540+. Booking Main Classic directly with Delta gives us built-in <strong>$0-fee eCredit protection</strong> if fares drop—or if we decide to upgrade to #2 or the nonstop later—plus a <strong>24-hour risk-free cash refund</strong> window.
+    <!-- ===================================================================
+         5. BOOKING & PRICE-WATCH CHECKLIST FOR CHRIS & HEATHER
+         =================================================================== -->
+    <section class="surface-card stack-md" aria-labelledby="checklist-title">
+      <div class="section-head" style="margin-bottom: 0;">
+        <div>
+          <span class="badge badge-emerald" style="margin-bottom: 6px;">Action Plan</span>
+          <h2 id="checklist-title" class="section-title">Booking &amp; Price-Watch Checklist</h2>
+          <p class="section-desc">Tap any item to mark it done as Chris and Heather lock things in.</p>
         </div>
+        <span class="badge badge-muted" id="checklist-progress">0 / 5 Completed</span>
       </div>
 
-      <!-- FAQ 2 -->
-      <div class="bg-white rounded-2xl border border-sand-200 overflow-hidden shadow-sm">
-        <button
-          type="button"
-          class="faq-trigger w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left font-semibold text-navy-900 hover:bg-sand-50/70 transition-colors"
-          aria-expanded="false"
-        >
-          <span class="text-sm sm:text-base">Why book direct on Delta.com (instead of AAA or Capital One)?</span>
-          <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-        <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5 text-sm text-slate-600 leading-relaxed border-t border-sand-100 pt-3">
-          It is the <strong>exact same published Main Classic fare</strong>, but booking direct on Delta.com / the Delta app earns <strong>2x SkyMiles</strong> on our Delta Gold card (instead of 1x as a travel agency), unlocks instant 2-minute <strong>eCredit repricing</strong> right in the app if prices drop, and gives us much smoother rebooking control if late-March snow hits MSP.
-        </div>
+      <ul class="checklist" id="booking-checklist">
+        <li class="check-item" data-check-id="1">
+          <button type="button" class="check-box-btn" aria-label="Mark step 1 complete" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </button>
+          <span class="check-text">
+            <strong>Book Main Classic Directly on Delta.com / Delta App:</strong> Pay with the <strong>Delta SkyMiles Gold Amex</strong> to earn <strong>2x miles</strong>, get <strong>free checked bags</strong> both ways, and keep easy <strong>$0-fee eCredit repricing</strong> if fares dip.
+          </span>
+        </li>
+
+        <li class="check-item" data-check-id="2">
+          <button type="button" class="check-box-btn" aria-label="Mark step 2 complete" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </button>
+          <span class="check-text">
+            <strong>If Choosing #2 DJT (3+3 Split):</strong> Book two separate reservations ($1,912.80 for 3 + $2,212.80 for 3), keep <strong>one adult (Chris or Heather) on each reservation</strong>, and message Delta chat right after booking to <strong>link both confirmation numbers</strong>.
+          </span>
+        </li>
+
+        <li class="check-item" data-check-id="3">
+          <button type="button" class="check-box-btn" aria-label="Mark step 3 complete" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </button>
+          <span class="check-text">
+            <strong>Lock In Pay-Later Minivan ($0 Down):</strong> Reserve <strong>FLL Budget ($404.50)</strong> or <strong>DJT Budget ($327.23)</strong> via AutoSlash &ldquo;Pay later with Priceline,&rdquo; add <strong>Budget Fastbreak</strong> (or <strong>Avis Preferred</strong>), and confirm pickup/drop-off times.
+          </span>
+        </li>
+
+        <li class="check-item" data-check-id="4">
+          <button type="button" class="check-box-btn" aria-label="Mark step 4 complete" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </button>
+          <span class="check-text">
+            <strong>Enable AutoSlash Rental Price Tracking:</strong> Submit the rental confirmation into AutoSlash&rsquo;s <strong>&ldquo;Track a Rental&rdquo;</strong> tool so it watches automatically for lower rates between now and March 20, 2027.
+          </span>
+        </li>
+
+        <li class="check-item" data-check-id="5">
+          <button type="button" class="check-box-btn" aria-label="Mark step 5 complete" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </button>
+          <span class="check-text">
+            <strong>Maintain Google Flights Price Watches:</strong> Keep alerts active for <strong>6 passengers, Economy (exclude Basic)</strong> across FLL and DJT so you catch any price drops or nonstop sales.
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================================================================
+         6. COLLAPSIBLE FAQ ACCORDIONS
+         =================================================================== -->
+    <section class="stack-md" aria-labelledby="faq-section-title">
+      <div class="surface-card" style="padding-bottom: 16px;">
+        <h2 id="faq-section-title" class="section-title">Frequently Asked Questions</h2>
+        <p class="section-desc">Key rules for split bookings, eCredits, airport logistics, and booking direct.</p>
       </div>
 
-      <!-- FAQ 3 -->
-      <div class="bg-white rounded-2xl border border-sand-200 overflow-hidden shadow-sm">
-        <button
-          type="button"
-          class="faq-trigger w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left font-semibold text-navy-900 hover:bg-sand-50/70 transition-colors"
-          aria-expanded="false"
-        >
-          <span class="text-sm sm:text-base">How does Lago Mar&rsquo;s 11:00 AM check-out fit each return flight?</span>
-          <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <div class="faq-item">
+        <button type="button" class="faq-btn" aria-expanded="false">
+          <span>How do split-booking rules work for #2 DJT (3+3 Split) and #5 DJT Nonstop?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
-        <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5 text-sm text-slate-600 leading-relaxed border-t border-sand-100 pt-3">
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>8:35 AM FLL (#1 &amp; #3):</strong> Leave Lago Mar around ~6:15 AM (no check-out gap, early wake-up).</li>
-            <li><strong>10:35 AM FLL (#2):</strong> Leave Lago Mar around ~8:30 AM (relaxed morning before 11:00 AM check-out).</li>
-            <li><strong>3:51 PM DJT (#4):</strong> Check out at 11:00 AM, grab lunch, and drive up I-95 around 12:30 PM.</li>
-            <li><strong>6:15 PM FLL (#5):</strong> Check out at 11:00 AM, store bags at the bell desk or in the van, and enjoy a bonus pool/beach afternoon until ~4:00 PM.</li>
+        <div class="faq-panel" hidden>
+          When a flight only has a few seats left in a lower fare bucket ($637.60/pp on #2 DJT), searching for all 6 seats at once pushes every ticket into the higher fare bucket ($737.60/pp). Booking in two smaller groups captures the lower seats first.
+          <ul>
+            <li><strong>Adult on every booking:</strong> Always put an adult (Chris on one, Heather on the other) on each confirmation so no minor is ever treated as an unaccompanied minor.</li>
+            <li><strong>Link the PNRs:</strong> Ask Delta via chat after booking to link both confirmation numbers in their system to help keep the family coordinated during schedule adjustments.</li>
+            <li><strong>Checked bags:</strong> Delta SkyMiles Gold card benefits cover checked bags on eligible reservations&mdash;double-check seat assignments and bag allowances per confirmation after linking.</li>
           </ul>
         </div>
       </div>
 
-      <!-- FAQ 4 -->
-      <div class="bg-white rounded-2xl border border-sand-200 overflow-hidden shadow-sm">
-        <button
-          type="button"
-          class="faq-trigger w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left font-semibold text-navy-900 hover:bg-sand-50/70 transition-colors"
-          aria-expanded="false"
-        >
-          <span class="text-sm sm:text-base">Minivan booking &amp; tracking tips</span>
-          <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <div class="faq-item">
+        <button type="button" class="faq-btn" aria-expanded="false">
+          <span>How do Delta eCredits vs. the 24-hour cancellation window work?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
-        <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5 text-sm text-slate-600 leading-relaxed border-t border-sand-100 pt-3">
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li>Always select <strong>&ldquo;Pay later with Priceline&rdquo;</strong> via AutoSlash for $0 down and free cancellation—skip the pricier &ldquo;Pay now with AutoSlash&rdquo; buttons.</li>
-            <li>Add your free <strong>Avis Preferred</strong> or <strong>Budget Fastbreak</strong> member number at checkout to skip the rental counter lines.</li>
-            <li>Once booked, plug the confirmation into AutoSlash&rsquo;s <strong>&ldquo;Track a Rental&rdquo;</strong> so it automatically emails us if a lower rate drops before March.</li>
-            <li>The drive from FLL to Lago Mar is <strong>toll-free</strong> as long as we stay out of the I-95 Express Lanes.</li>
+        <div class="faq-panel" hidden>
+          <ul>
+            <li><strong>First 24 hours:</strong> Delta&rsquo;s 24-hour risk-free policy allows full cancellation for a refund to the original payment method (for flights booked at least 7 days before departure).</li>
+            <li><strong>After 24 hours (Main Classic):</strong> Main Classic tickets have $0 change/cancellation fees for domestic travel, but cancelling or repricing after 24 hours issues an <strong>eCredit</strong> (typically valid for 1 year from issuance) rather than cash back.</li>
+            <li><strong>Repricing &amp; upgrading:</strong> If your booked fare drops later, you can reprice in the Delta app/site and bank the difference as an eCredit, or apply the ticket value toward a higher-tier option like #3/#4 FLL or #6 FLL Prime Nonstop.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-btn" aria-expanded="false">
+          <span>What are the shuttle, driving, and Lago Mar timing trade-offs between FLL and DJT?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="faq-panel" hidden>
+          Lago Mar Beach Resort &amp; Club sits on the beach in Fort Lauderdale (check-in <strong>4:00 PM</strong>, check-out <strong>11:00 AM</strong>).
+          <ul>
+            <li><strong>FLL (~15-min drive):</strong> Very quick hop from Fort Lauderdale airport to Lago Mar (stay out of paid I-95 Express Lanes to avoid tolls). At FLL, rental car pickup uses the airport rental car shuttle/center; skip low-rated/off-airport agencies like Ace or NextCar.</li>
+            <li><strong>DJT (~55-min I-95 drive):</strong> Palm Beach (DJT) adds roughly 40 minutes of driving each way compared to FLL, and all quoted DJT minivans use an off-airport shuttle. On the plus side, DJT Budget at <strong>$327.23</strong> saves $77.27 over FLL Budget.</li>
+            <li><strong>Friday check-out timing:</strong> For 8:35 AM FLL flights (#1 &amp; #4), expect an early ~6:15 AM departure; for 10:23 AM DJT (#2), ~7:15&ndash;7:30 AM; for 10:35 AM FLL (#3), ~8:30 AM; and for afternoon/evening returns (#5 &amp; #6), you can enjoy Lago Mar until 11:00 AM check-out (and store bags for afternoon beach/pool time).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-btn" aria-expanded="false">
+          <span>Why does booking direct with Delta beat AAA or Capital One Travel?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="faq-panel" hidden>
+          Third-party portals generally publish the same base Delta Main Classic fares without special discounts that beat booking direct, while adding middleman friction.
+          <ul>
+            <li><strong>Easier repricing &amp; credits:</strong> Direct Delta bookings can be repriced or changed straight through Delta without calling an agency or navigating portal credit rules.</li>
+            <li><strong>Card rewards &amp; perks:</strong> Paying Delta directly on the Delta SkyMiles Gold card earns 2x miles on Delta purchases and keeps benefits directly tied to your SkyMiles account.</li>
+            <li><strong>Disruption handling:</strong> If weather delays or schedule changes hit in late March, managing rebooking directly with Delta is cleaner than going through an external travel agency.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="text-center text-xs text-slate-400 pt-2 pb-6">
-      Spring Break 2027 Planning &middot; Verified Dec 6, 2026 &middot; All-Delta Main Classic (6 Travelers)
-    </footer>
+    <p class="footer-note">
+      Prepared for Chris &amp; Heather Stanley &middot; Spring Break 2027 (Mar 20&ndash;26, 2027) &middot; Lago Mar, FL
+    </p>
+  </main>
 
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- VANILLA JS: LIVE INTERACTIVE TOGGLES, CARD HIGHLIGHT & ACCORDIONS       -->
-  <!-- ======================================================================= -->
   <script>
     (function () {
-      // State
-      const state = {
-        van: 'avis',    // 'avis' ($421.34) | 'budget' ($404.50)
-        djt: 'split'    // 'split' ($4541)  | 'full' ($4841) | 'drop' ($4242)
+      /* -------------------------------------------------------------------
+         1. DATA MODEL FOR ALL 6 OPTIONS & MINIVAN ANCHOR SETS
+         ------------------------------------------------------------------- */
+      const FLIGHT_OPTIONS = [
+        { id: 1, label: "#1 FLL Value", sub: "Nonstop Out / 1-Stop Back", airport: "FLL", flight: 3915.66, barColor: "#0d9488", rowClass: "row-base" },
+        { id: 2, label: "#2 DJT (3+3 Split)", sub: "Best of Both ($1,912.80 + $2,212.80)", airport: "DJT", flight: 4125.60, barColor: "#d97706", rowClass: "row-djt2" },
+        { id: 3, label: "#3 FLL Balanced", sub: "10:35 AM Fri Return (1h 10m ATL)", airport: "FLL", flight: 4455.66, barColor: "#0f766e", rowClass: "" },
+        { id: 4, label: "#4 FLL Early Sat", sub: "10:10 AM Sat Nonstop / 8:35 AM Fri", airport: "FLL", flight: 4455.66, barColor: "#14b8a6", rowClass: "" },
+        { id: 5, label: "#5 DJT Nonstop", sub: "Split 3+3 Nonstop Both Ways", airport: "DJT", flight: 4541.00, barColor: "#e05a47", rowClass: "" },
+        { id: 6, label: "#6 FLL Prime Nonstop", sub: "12:35 PM Sat / 6:15 PM Fri Nonstop", airport: "FLL", flight: 5022.00, barColor: "#64748b", rowClass: "" }
+      ];
+
+      const ANCHOR_SETS = {
+        budget: {
+          name: "Cheapest Pay-Later Budget ($404.50 FLL / $327.23 DJT)",
+          FLL: { amount: 404.50, tag: "FLL Budget" },
+          DJT: { amount: 327.23, tag: "DJT Budget" }
+        },
+        avis: {
+          name: "Avis Pay-Later ($421.34 FLL / $423.91 DJT)",
+          FLL: { amount: 421.34, tag: "FLL Avis" },
+          DJT: { amount: 423.91, tag: "DJT Avis" }
+        },
+        flights: {
+          name: "Flights Only ($0 Van Included)",
+          FLL: { amount: 0.00, tag: "Flights Only" },
+          DJT: { amount: 0.00, tag: "Flights Only" }
+        }
       };
 
-      const vanRates = {
-        avis: { name: 'Avis (FLL)', price: 421.34, savingsVsEnterprise: 144.04 },
-        budget: { name: 'Budget (FLL)', price: 404.50, savingsVsEnterprise: 160.88 }
+      let currentAnchorKey = "budget";
+      let currentFilter = "all";
+
+      const formatMoney = (num) =>
+        "$" + Number(num).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+
+      const formatSignedDiff = (diff) => {
+        if (Math.abs(diff) < 0.005) return "Baseline ($0.00)";
+        return (diff > 0 ? "+" : "-") + formatMoney(Math.abs(diff));
       };
 
-      const djtVanRate = { name: 'Avis (DJT)', price: 423.91 };
+      /* -------------------------------------------------------------------
+         2. RENDER TABLE, BARS, AND CARD TOTALS/DELTAS
+         ------------------------------------------------------------------- */
+      function recalculateAndRender() {
+        const anchor = ANCHOR_SETS[currentAnchorKey];
+        const captionEl = document.getElementById("active-anchor-caption");
+        if (captionEl) {
+          captionEl.textContent = "Active minivan anchor: " + anchor.name + ".";
+        }
 
-      const djtScenarios = {
-        split: { label: 'Split 3+3', badge: 'Split 3+3 Default', flight: 4541.00 },
-        full:  { label: 'All 6 Full', badge: 'All 6 Full Price', flight: 4841.00 },
-        drop:  { label: 'All 6 Drop', badge: 'If All 6 Drop', flight: 4242.00 }
-      };
+        const computed = FLIGHT_OPTIONS.map((opt) => {
+          const vanInfo = anchor[opt.airport];
+          const total = opt.flight + vanInfo.amount;
+          return {
+            ...opt,
+            vanAmount: vanInfo.amount,
+            vanTag: vanInfo.tag,
+            total: total
+          };
+        });
 
-      // Format currency with cents
-      const fmt = (val) => '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const baseTotal = computed[0].total;
+        const maxTotal = Math.max(...computed.map((item) => item.total));
 
-      // Build current options dataset
-      function getOptions() {
-        const fllVan = vanRates[state.van];
-        const djtData = djtScenarios[state.djt];
+        // Update card combined total & delta labels
+        computed.forEach((item) => {
+          const diff = item.total - baseTotal;
+          const allInEl = document.querySelector(`[data-allin-opt="${item.id}"]`);
+          const deltaEl = document.querySelector(`[data-delta-opt="${item.id}"]`);
 
-        return [
-          {
-            id: 1,
-            name: '#1 FLL — Value',
-            sub: 'Nonstop Out / 1-Stop Back',
-            flight: 3915.66,
-            van: fllVan.price,
-            vanLabel: fllVan.name,
-            highlight: true,
-            barColor: 'bg-ocean-600'
-          },
-          {
-            id: 2,
-            name: '#2 FLL — Balanced',
-            sub: 'Easier Friday (+$540)',
-            flight: 4455.66,
-            van: fllVan.price,
-            vanLabel: fllVan.name,
-            highlight: false,
-            barColor: 'bg-teal-500'
-          },
-          {
-            id: 3,
-            name: '#3 FLL — Early Sat',
-            sub: 'Earlier Saturday (+$540)',
-            flight: 4455.66,
-            van: fllVan.price,
-            vanLabel: fllVan.name,
-            highlight: false,
-            barColor: 'bg-teal-500'
-          },
-          {
-            id: 4,
-            name: `#4 DJT Nonstop`,
-            sub: `Backup (${djtData.label})`,
-            flight: djtData.flight,
-            van: djtVanRate.price,
-            vanLabel: djtVanRate.name,
-            highlight: false,
-            barColor: 'bg-amber-500'
-          },
-          {
-            id: 5,
-            name: '#5 FLL Prime Nonstop',
-            sub: 'Watchlist',
-            flight: 5022.00,
-            van: fllVan.price,
-            vanLabel: fllVan.name,
-            highlight: false,
-            barColor: 'bg-slate-400'
+          if (allInEl) {
+            allInEl.textContent =
+              currentAnchorKey === "flights"
+                ? "Flights only: " + formatMoney(item.total)
+                : "All-in (" + item.vanTag + "): " + formatMoney(item.total);
           }
-        ];
+
+          if (deltaEl) {
+            deltaEl.textContent =
+              item.id === 1 ? "Baseline" : formatSignedDiff(diff) + " vs #1";
+          }
+        });
+
+        // Render comparison table rows (respecting airport filter)
+        const tbody = document.getElementById("cost-table-body");
+        const filtered = computed.filter(
+          (item) => currentFilter === "all" || item.airport === currentFilter
+        );
+
+        if (tbody) {
+          tbody.innerHTML = filtered
+            .map((item) => {
+              const diff = item.total - baseTotal;
+              const diffBadge =
+                item.id === 1
+                  ? '<span class="badge badge-teal">Baseline</span>'
+                  : `<span style="font-weight: 800; color: ${diff > 0 ? "#b45309" : "#0f766e"};">${formatSignedDiff(diff)}</span>`;
+
+              return `
+                <tr class="${item.rowClass}">
+                  <td>
+                    <div style="font-weight: 800; color: var(--text-navy);">${item.label}</div>
+                    <div style="font-size: 11.5px; color: var(--text-muted);">${item.sub}</div>
+                  </td>
+                  <td style="font-weight: 700;">${formatMoney(item.flight)}</td>
+                  <td>
+                    <div style="font-weight: 600;">${formatMoney(item.vanAmount)}</div>
+                    <div style="font-size: 11px; color: var(--text-muted);">${item.vanTag}</div>
+                  </td>
+                  <td style="font-weight: 800; color: ${item.id === 1 ? "var(--teal-dark)" : "var(--text-navy)"};">
+                    ${formatMoney(item.total)}
+                  </td>
+                  <td style="text-align: right;">${diffBadge}</td>
+                </tr>
+              `;
+            })
+            .join("");
+        }
+
+        // Render visual progress bars
+        const barsEl = document.getElementById("cost-bars");
+        if (barsEl) {
+          barsEl.innerHTML = filtered
+            .map((item) => {
+              const pct = Math.max(12, Math.round((item.total / maxTotal) * 100));
+              const diff = item.total - baseTotal;
+              const diffSuffix =
+                item.id === 1 ? " (Baseline)" : " (" + formatSignedDiff(diff) + ")";
+              return `
+                <div>
+                  <div class="bar-row-top">
+                    <span style="font-weight: 700; color: var(--text-navy);">${item.label}</span>
+                    <span style="font-weight: 800; color: var(--text-slate);">
+                      ${formatMoney(item.total)}<span style="font-weight: 600; font-size: 11.5px; color: var(--text-muted);">${diffSuffix}</span>
+                    </span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width: ${pct}%; background: ${item.barColor};"></div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+        }
       }
 
-      // Render all dynamic elements
-      function render() {
-        const options = getOptions();
-        const baseAllIn = options[0].flight + options[0].van;
-        const maxAllIn = Math.max(...options.map((o) => o.flight + o.van));
-        const djtData = djtScenarios[state.djt];
-        const fllVan = vanRates[state.van];
-
-        // 1. Update FLL Van Toggle styling & savings pill
-        document.querySelectorAll('.van-toggle-btn').forEach((btn) => {
-          const active = btn.dataset.van === state.van;
-          btn.classList.toggle('bg-white', active);
-          btn.classList.toggle('text-ocean-800', active);
-          btn.classList.toggle('font-bold', active);
-          btn.classList.toggle('shadow-sm', active);
-          btn.classList.toggle('text-slate-600', !active);
-          btn.classList.toggle('font-semibold', !active);
-        });
-        document.getElementById('van-savings-pill').textContent =
-          `Saves ${fmt(fllVan.savingsVsEnterprise)} vs Enterprise`;
-
-        // 2. Update DJT Toggle styling & Card #4
-        document.querySelectorAll('.djt-toggle-btn').forEach((btn) => {
-          const active = btn.dataset.djt === state.djt;
-          btn.classList.toggle('bg-white', active);
-          btn.classList.toggle('text-ocean-800', active);
-          btn.classList.toggle('font-bold', active);
-          btn.classList.toggle('shadow-sm', active);
-          btn.classList.toggle('text-slate-600', !active);
-          btn.classList.toggle('font-semibold', !active);
-        });
-        document.getElementById('card4-total').textContent = fmt(djtData.flight);
-        document.getElementById('card4-pp').textContent = `${fmt(djtData.flight / 6)} / person`;
-        document.getElementById('card4-badge').textContent = djtData.badge;
-
-        // 3. Render Comparison Table
-        const tbody = document.getElementById('comparison-tbody');
-        tbody.innerHTML = options.map((opt) => {
-          const allIn = opt.flight + opt.van;
-          const diff = allIn - baseAllIn;
-          const diffText = opt.id === 1
-            ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-ocean-100 text-ocean-800">Baseline</span>'
-            : `<span class="font-bold text-slate-700">+${fmt(diff)}</span>`;
-
-          return `
-            <tr class="${opt.highlight ? 'bg-ocean-50/60' : ''}">
-              <td class="py-3.5 pr-3">
-                <div class="font-bold ${opt.highlight ? 'text-ocean-900' : 'text-navy-900'}">${opt.name}</div>
-                <div class="text-xs text-slate-500">${opt.sub}</div>
-              </td>
-              <td class="py-3.5 px-2 font-semibold text-navy-900">${fmt(opt.flight)}</td>
-              <td class="py-3.5 px-2">
-                <div class="text-slate-700 font-medium">${fmt(opt.van)}</div>
-                <div class="text-[11px] text-slate-400">${opt.vanLabel}</div>
-              </td>
-              <td class="py-3.5 px-2 font-extrabold ${opt.highlight ? 'text-ocean-700' : 'text-navy-900'}">${fmt(allIn)}</td>
-              <td class="py-3.5 pl-2 text-right">${diffText}</td>
-            </tr>
-          `;
-        }).join('');
-
-        // 4. Render Visual Comparison Bars
-        const barsContainer = document.getElementById('comparison-bars');
-        barsContainer.innerHTML = options.map((opt) => {
-          const allIn = opt.flight + opt.van;
-          const widthPct = Math.round((allIn / maxAllIn) * 100);
-          return `
-            <div class="space-y-1">
-              <div class="flex items-baseline justify-between text-xs sm:text-sm">
-                <span class="font-semibold text-navy-900">${opt.name}</span>
-                <span class="font-bold ${opt.highlight ? 'text-ocean-700' : 'text-navy-800'}">${fmt(allIn)}</span>
-              </div>
-              <div class="w-full bg-sand-100 rounded-full h-3 overflow-hidden">
-                <div class="${opt.barColor} h-3 rounded-full transition-all duration-300" style="width: ${widthPct}%;"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // Attach Toggle Listeners
-      document.querySelectorAll('.van-toggle-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.van = btn.dataset.van;
-          render();
-        });
-      });
-
-      document.querySelectorAll('.djt-toggle-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.djt = btn.dataset.djt;
-          render();
-        });
-      });
-
-      // Interactive Card Selection Highlight
-      const cards = document.querySelectorAll('.option-card');
-      cards.forEach((card) => {
-        card.addEventListener('click', () => {
-          cards.forEach((c) => {
-            c.classList.remove('border-2', 'border-ocean-600', 'ring-4', 'ring-ocean-100/70');
-            c.classList.add('border', 'border-sand-200');
+      /* -------------------------------------------------------------------
+         3. ANCHOR TOGGLES, AIRPORT FILTER & CARD SELECTION
+         ------------------------------------------------------------------- */
+      document.querySelectorAll("[data-anchor]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentAnchorKey = btn.getAttribute("data-anchor");
+          document.querySelectorAll("[data-anchor]").forEach((b) => {
+            b.classList.toggle("active", b === btn);
           });
-          card.classList.remove('border', 'border-sand-200');
-          card.classList.add('border-2', 'border-ocean-600', 'ring-4', 'ring-ocean-100/70');
+          recalculateAndRender();
         });
       });
 
-      // Collapsible FAQ Accordions
-      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-          const content = trigger.nextElementSibling;
-          const chevron = trigger.querySelector('.faq-chevron');
-          const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+      const flightCards = Array.from(document.querySelectorAll(".flight-card"));
 
-          trigger.setAttribute('aria-expanded', String(!isOpen));
-          content.classList.toggle('hidden', isOpen);
-          chevron.classList.toggle('rotate-180', !isOpen);
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll("[data-filter]").forEach((b) => {
+            b.classList.toggle("active", b === btn);
+          });
+
+          flightCards.forEach((card) => {
+            const cardAirport = card.getAttribute("data-airport");
+            const show = currentFilter === "all" || cardAirport === currentFilter;
+            card.classList.toggle("is-hidden", !show);
+          });
+
+          recalculateAndRender();
+        });
+      });
+
+      flightCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          flightCards.forEach((c) => c.classList.remove("is-highlighted"));
+          if (!card.classList.contains("is-top-pick")) {
+            card.classList.add("is-highlighted");
+          }
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         4. INTERACTIVE BOOKING CHECKLIST COUNTER
+         ------------------------------------------------------------------- */
+      const checkItems = Array.from(document.querySelectorAll(".check-item"));
+      const progressBadge = document.getElementById("checklist-progress");
+
+      function updateChecklistProgress() {
+        const doneCount = checkItems.filter((item) => item.classList.contains("is-done")).length;
+        if (progressBadge) {
+          progressBadge.textContent = `${doneCount} / ${checkItems.length} Completed`;
+          if (doneCount === checkItems.length) {
+            progressBadge.className = "badge badge-emerald";
+          } else {
+            progressBadge.className = "badge badge-muted";
+          }
+        }
+      }
+
+      checkItems.forEach((item) => {
+        const btn = item.querySelector(".check-box-btn");
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          const nextDone = !item.classList.contains("is-done");
+          item.classList.toggle("is-done", nextDone);
+          btn.classList.toggle("checked", nextDone);
+          btn.setAttribute("aria-pressed", String(nextDone));
+          updateChecklistProgress();
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         5. COLLAPSIBLE FAQ ACCORDIONS
+         ------------------------------------------------------------------- */
+      document.querySelectorAll(".faq-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const isExpanded = btn.getAttribute("aria-expanded") === "true";
+          const panel = btn.nextElementSibling;
+          btn.setAttribute("aria-expanded", String(!isExpanded));
+          if (panel) {
+            panel.hidden = isExpanded;
+          }
         });
       });
 
       // Initial render
-      render();
+      recalculateAndRender();
+      updateChecklistProgress();
     })();
   </script>
 </body>
