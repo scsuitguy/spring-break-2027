@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="lago-mar-beach-resort-wide.jpg">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   try {
@@ -24,7 +25,7 @@
 <style>
   :root{
     --ocean:#0284c7; --coral:#f97316; --sand:#fffbf5; --navy:#0f172a; --teal:#0d9488;
-    --ink2:#334155; --muted:#5b6b80; --line:#e9e2d5; --radius:22px;
+    --ink2:#334155; --muted:#5b6b80; --line:#e9e2d5; --radius:16px;
     --shadow:0 14px 34px -16px rgba(15,23,42,.22),0 2px 6px rgba(15,23,42,.05);
   }
   *,*::before,*::after{box-sizing:border-box}
@@ -55,44 +56,58 @@
   .navlinks a.active{background:var(--navy);color:#fff}
   @media (max-width:640px){.brand-text{display:none}}
 
-  /* ---------- Hero ---------- */
-  .hero{position:relative;min-height:92vh;min-height:92svh;display:flex;align-items:center;color:#fff;overflow:hidden;padding:72px 0 120px;
-    background:radial-gradient(120% 80% at 80% 10%,rgba(251,191,36,.35),transparent 55%),linear-gradient(160deg,#075985 0%,#0284c7 35%,#0d9488 70%,#f97316 125%)}
-  .hero-bg{position:absolute;inset:0}
-  .hero-bg img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);animation:heroZoom 18s ease-out forwards}
-  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.62) 0%,rgba(15,23,42,.38) 38%,rgba(15,23,42,.55) 70%,rgba(15,23,42,.88) 100%)}
-  .hero-inner{position:relative;z-index:2;width:100%}
-  .hero-kicker{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:8px 16px;border-radius:999px;font-weight:700;font-size:.9rem;letter-spacing:.02em;backdrop-filter:blur(8px)}
-  .hero h1{font-size:clamp(2.6rem,7.5vw,5.4rem);font-weight:800;margin:20px 0 6px;text-shadow:0 4px 30px rgba(0,0,0,.35);max-width:15ch}
-  .hero h1 em{font-style:italic;color:#fed7aa}
-  .hero-sub{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:600;max-width:40ch;text-shadow:0 2px 14px rgba(0,0,0,.4)}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
-  .hero-meta span{display:inline-flex;align-items:center;gap:8px;background:rgba(15,23,42,.5);border:1px solid rgba(255,255,255,.18);padding:8px 14px;border-radius:12px;font-weight:600;font-size:.95rem}
-  .cd-label{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:#fde68a;margin-bottom:10px}
-  .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:540px}
-  .cd div{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:14px 4px 10px;text-align:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .cd b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.8rem,6vw,3rem);line-height:1;font-variant-numeric:tabular-nums}
-  .cd small{display:block;margin-top:6px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
-  .cd-note{margin-top:10px;font-size:.92rem;opacity:.9}
-  .cd-done{font-family:"Playfair Display",serif;font-size:clamp(1.6rem,4vw,2.4rem);background:rgba(249,115,22,.85);display:inline-block;padding:12px 22px;border-radius:18px}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-  .pills a{color:#fff;text-decoration:none;font-weight:600;font-size:.88rem;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(15,23,42,.35);transition:background .2s}
-  .pills a:hover{background:rgba(255,255,255,.22)}
-  .wave{position:absolute;left:0;right:0;bottom:-1px;z-index:3;line-height:0}
-  .wave svg{width:100%;height:80px;display:block}
-  @keyframes heroZoom{to{transform:scale(1)}}
-  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-  .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-  .d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}.d5{animation-delay:.7s}
-  .confetti{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-  .confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;opacity:.85;animation:fall linear forwards}
-  @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+  /* ---------- Hero: large-letter postcard ---------- */
+  .hero{position:relative;background:var(--sand);color:var(--navy);padding:clamp(40px,7vw,88px) 0 clamp(40px,6vw,72px);overflow:hidden}
+  .pc-kicker{font-weight:700;color:var(--ocean);font-size:1.05rem}
+  .pc-title{margin:14px 0 0;font-weight:800}
+  .pc-lead{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(1.4rem,3.4vw,2.4rem);line-height:1.2;color:var(--navy)}
+  .pc-big{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:clamp(3.3rem,16.5vw,11.6rem);line-height:.86;overflow-wrap:normal;word-break:keep-all;letter-spacing:-.025em;margin-top:.12em;color:var(--ocean);
+    background-image:url("lago-mar-beach-resort-wide.jpg"),linear-gradient(115deg,#0369a1 0%,#0284c7 35%,#0d9488 65%,#f97316 100%);
+    background-size:cover,cover;background-position:center 45%,center;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    -webkit-text-stroke:1px rgba(15,23,42,.18);filter:drop-shadow(0 3px 0 rgba(2,132,199,.18));animation:develop 9s ease-out both}
+  .pc-big span{display:block}
+  @supports not ((-webkit-background-clip:text) or (background-clip:text)){.pc-big{color:var(--ocean);-webkit-text-fill-color:currentColor;background:none}}
+  @media (forced-colors:active){.pc-big{color:CanvasText;-webkit-text-fill-color:CanvasText;background:none}}
+  @keyframes develop{from{background-position:center 20%,center}to{background-position:center 45%,center}}
+  .pc-foot{display:grid;gap:28px;margin-top:clamp(26px,4vw,44px);align-items:start}
+  @media (min-width:920px){.pc-foot{grid-template-columns:minmax(0,1fr) minmax(0,470px)}}
+  @media (max-width:919px){.pc-foot .stub{order:-1}}
+  .pc-sub{font-size:clamp(1.08rem,1.6vw,1.25rem);color:var(--ink2);max-width:46ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px}
+  .pills a{color:var(--navy);font-weight:600;font-size:.95rem;text-underline-offset:4px;text-decoration-color:rgba(2,132,199,.45)}
+  .pills a:hover{color:var(--ocean)}
+  /* boarding stub */
+  .stub{background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 40px -26px rgba(15,23,42,.45);overflow:hidden}
+  .stub-air{height:8px;background:repeating-linear-gradient(135deg,var(--coral) 0 14px,#fff 14px 22px,var(--ocean) 22px 36px,#fff 36px 44px)}
+  .stub-main{padding:18px 22px 16px}
+  .route{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .route b{font-size:clamp(2.1rem,6vw,2.7rem);font-weight:800;letter-spacing:.02em;line-height:1}
+  .route small{display:block;font-size:.82rem;color:var(--muted);font-weight:600;margin-top:4px}
+  .route .plane{flex:1;display:flex;align-items:center;gap:8px;color:var(--ocean);font-size:1.3rem}
+  .route .plane::before,.route .plane::after{content:"";flex:1;border-top:2px dotted #cbd5e1}
+  .route .r{text-align:right}
+  .stub-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 0}
+  .stub-fields dt{font-size:.78rem;color:var(--muted);font-weight:600}
+  .stub-fields dd{margin:0;font-weight:800;font-size:.98rem}
+  .stub-cd{border-top:2px dashed var(--line);padding:14px 22px 18px;background:#f5fbff;position:relative}
+  .stub-cd::before,.stub-cd::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--sand);border:1px solid var(--line)}
+  .stub-cd::before{left:-11px}.stub-cd::after{right:-11px}
+  .cd-label{font-size:.85rem;font-weight:700;color:var(--teal);margin-bottom:8px}
+  .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .cd div{text-align:center}
+  .cd b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.8rem,5.4vw,2.5rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--navy)}
+  .cd small{display:block;margin-top:4px;font-size:.8rem;color:var(--muted);font-weight:600}
+  .cd-done{font-family:"Playfair Display",serif;font-size:1.5rem;color:var(--coral);margin:0}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .d1{animation-delay:.12s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}
 
   /* ---------- Sections ---------- */
   section.block{padding:88px 0;scroll-margin-top:66px}
   section.alt{background:#fff}
-  section.tint{background:linear-gradient(180deg,#f0f9ff 0%,var(--sand) 100%)}
+  section.tint{background:#eef7fc}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
   .eyebrow::before{content:"";width:26px;height:2px;background:var(--coral);border-radius:2px}
   .h2{font-size:clamp(2rem,4.6vw,3.15rem);font-weight:800;margin:.4rem 0 .8rem}
@@ -100,8 +115,8 @@
   .sec-head{margin-bottom:28px}
   .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr))}
   .grid-sm{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
-  .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(15,23,42,.05);display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,box-shadow .25s}
-  .card.lift:hover{transform:translateY(-4px);box-shadow:0 22px 40px -18px rgba(15,23,42,.3)}
+  .card{background:#fff;border-radius:var(--radius);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+  @media (min-width:640px){.card.feature{grid-column:span 2}.card.feature .media{aspect-ratio:16/9}.card.feature h3{font-size:1.7rem}}
   .card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
   .card h3{font-size:1.32rem;font-weight:700}
   .card p{color:var(--ink2)}
@@ -128,7 +143,7 @@
   .chip:hover{border-color:var(--ocean);color:var(--ocean)}
   .chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
   .count-note{font-size:.9rem;color:var(--muted);margin:-14px 0 18px}
-  .banner{display:flex;gap:14px;align-items:flex-start;border-radius:18px;padding:16px 18px;margin:0 0 24px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px -14px rgba(15,23,42,.35)}
+  .banner{display:flex;gap:14px;align-items:flex-start;border-radius:14px;padding:16px 18px;margin:0 0 24px;background:#fff;border:1px solid var(--line)}
   .banner .ico{flex-shrink:0;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;background:#e0f2fe}
   .banner.coral .ico{background:#ffedd5}
   .banner.teal .ico{background:#ccfbf1}
@@ -140,21 +155,28 @@
   .storage-note{font-size:.86rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start;margin-top:12px}
 
   /* reveal */
-  html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-  html.js .reveal.in{opacity:1;transform:none}
 
   /* media + fallbacks */
   .media{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#0284c7 0%,#0d9488 60%,#f97316 140%);overflow:hidden}
-  .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+  .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
   .media .fb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;font-weight:700;background:radial-gradient(80% 60% at 75% 20%,rgba(255,255,255,.25),transparent 60%)}
   .media .fb small{font-weight:600;opacity:.9;font-size:.8rem}
   .card-btn{all:unset;display:block;cursor:zoom-in;position:relative}
   .card-btn:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
   .card-btn:hover img{transform:scale(1.05)}
-  .zoom-badge{position:absolute;top:12px;right:12px;background:rgba(15,23,42,.65);color:#fff;font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:999px;z-index:2}
+  .zoom-badge{position:absolute;bottom:12px;right:12px;background:rgba(15,23,42,.65);color:#fff;font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:999px;z-index:2}
   .art-water{background:linear-gradient(160deg,#38bdf8 0%,#0284c7 45%,#0d9488 100%)}
   .art-beach{background:linear-gradient(180deg,#7dd3fc 0%,#38bdf8 38%,#0ea5e9 52%,#fde68a 53%,#fcd34d 100%)}
 
+  /* sneak peek strip */
+  .peek{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:56px}
+  @media (min-width:768px){.peek{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .peek a{position:relative;display:block;aspect-ratio:1/1;border-radius:26px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0284c7,#0d9488 60%,#f97316 140%);box-shadow:var(--shadow)}
+  .peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .peek a:hover img{transform:scale(1.06)}
+  .peek span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;font-weight:800;font-size:1rem;background:linear-gradient(180deg,transparent,rgba(15,23,42,.85))}
+  .day-photo{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#0284c7,#0d9488);margin-bottom:6px;position:relative}
+  .day-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   /* video */
   .video-shell{position:relative;width:100%;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#0f172a,#0369a1 60%,#0d9488);box-shadow:0 30px 60px -28px rgba(15,23,42,.6)}
   .video-shell iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
@@ -169,6 +191,7 @@
   .stay-card.suite p,.stay-card.suite li{color:#e2e8f0}
   .stay-num{font-family:"Playfair Display",serif;font-size:3.2rem;line-height:1;color:var(--coral);font-weight:800}
   .stay-card h3{font-size:1.6rem}
+  .stay-card .tag{align-self:flex-start}
   .amen{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
   .amen li{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:10px 12px;border-radius:14px;font-weight:600}
   .stay-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--teal);font-weight:800;text-align:center;font-size:.9rem;padding:4px}
@@ -272,7 +295,8 @@
   .day-head{padding:22px;background:linear-gradient(160deg,#e0f2fe,#ccfbf1);display:flex;flex-direction:column;gap:6px}
   .day.travel .day-head{background:linear-gradient(160deg,#ffedd5,#fef3c7)}
   .day.tentative{border:2px dashed #fdba74}
-  .day-date{font-weight:800;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+  .day-date{font-weight:700;font-size:.95rem;color:var(--teal)}
+  .day-num{font-family:"Playfair Display",Georgia,serif;font-size:2.4rem;font-weight:800;line-height:1;color:var(--navy);opacity:.9}
   .day.travel .day-date{color:#c2410c}
   .day-head h3{font-size:1.35rem}
   .slots{list-style:none;margin:0;padding:18px 22px;display:flex;flex-direction:column;gap:12px}
@@ -280,7 +304,7 @@
   @media (max-width:520px){.slots li{grid-template-columns:1fr;gap:2px}}
   .slot-t{font-weight:800;color:var(--ocean);font-size:.9rem;padding-top:2px}
   .slot-x{color:var(--ink2)}
-  .opt{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
+  .opt{display:inline-block;font-size:.78rem;font-weight:800;background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
 
   /* parents */
   .parents{background:var(--navy);color:#e2e8f0;padding:56px 0 40px;scroll-margin-top:66px}
@@ -302,7 +326,7 @@
   .ref-row{display:flex;gap:8px;align-items:flex-end;margin-bottom:12px}
   .ref-row .field{flex:1;min-width:0}
   .check-group{margin-bottom:14px}
-  .check-group h5{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#7dd3fc;margin:0 0 8px;font-weight:800}
+  .check-group h5{font-size:.95rem;color:#7dd3fc;margin:0 0 8px;font-weight:800}
   .checks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
   .checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:#e2e8f0;font-size:.95rem;padding:6px 8px;border-radius:10px}
   .checks label:hover{background:#13213d}
@@ -328,8 +352,6 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-    html.js .reveal{opacity:1;transform:none}
-    .confetti{display:none}
   }
 </style>
 </head>
@@ -357,45 +379,53 @@
 
 <!-- ===================== 1. HERO / BIG REVEAL ===================== -->
 <header id="top" class="hero">
-  <div class="hero-bg" aria-hidden="true">
-    <img src="1000012582.jpg" alt="" referrerpolicy="no-referrer" fetchpriority="high" decoding="async" onerror="this.style.display='none'">
-  </div>
-  <div class="hero-shade" aria-hidden="true"></div>
-  <div class="confetti" id="confetti" aria-hidden="true"></div>
-  <div class="wrap hero-inner">
-    <p class="hero-kicker rise">🌴 Surprise! Pack your sunglasses</p>
-    <h1 class="rise d1">Stanley Family Spring Break <em>2027</em></h1>
-    <p class="hero-sub rise d2">Our Fort Lauderdale Adventure! Your spring break adventure starts here — five nights of sunshine, sand &amp; family fun.</p>
-    <div class="hero-meta rise d3">
-      <span>🏖️ Lago Mar Beach Resort &amp; Club</span>
-      <span>📍 Fort Lauderdale, Florida</span>
-      <span>🗓️ March 20–25, 2027</span>
-    </div>
-    <div class="rise d4">
-      <p class="cd-label" id="cdLabel">Countdown to takeoff</p>
-      <div class="cd" id="countdown" role="timer" aria-live="off" aria-labelledby="cdLabel">
-        <div><b id="cdD">--</b><small>Days</small></div>
-        <div><b id="cdH">--</b><small>Hours</small></div>
-        <div><b id="cdM">--</b><small>Minutes</small></div>
-        <div><b id="cdS">--</b><small>Seconds</small></div>
+  <div class="wrap">
+    <p class="pc-kicker rise">Stanley Family Spring Break 2027</p>
+    <h1 class="pc-title">
+      <span class="pc-lead rise">Pack your sunglasses. We’re going to</span>
+      <span class="pc-big rise d1" role="img" aria-label="Fort Lauderdale"><span aria-hidden="true">Fort</span><span aria-hidden="true">Lauderdale</span></span>
+    </h1>
+    <div class="pc-foot">
+      <div class="rise d2">
+        <p class="pc-sub">Our Fort Lauderdale adventure: five nights of sunshine, sand and family fun at Lago Mar Beach Resort &amp; Club, March 20–25, 2027.</p>
+        <div class="hero-cta">
+          <a class="btn btn-coral" href="#video">Explore our adventure</a>
+          <a class="btn btn-ghost" href="#adventures">Vote on adventures</a>
+        </div>
+        <nav class="pills" aria-label="Quick jump">
+          <a href="#stay">Where we’re staying</a>
+          <a href="#explore">Photo tour</a>
+          <a href="#dining">What we’ll eat</a>
+          <a href="#snacks">Snacks</a>
+          <a href="#schedule">Day by day</a>
+        </nav>
       </div>
-      <p class="cd-done" id="cdDone" hidden>✈️ We’re on our way to Florida!</p>
-      <p class="cd-note">Wheels up from Minneapolis–St. Paul on Delta flight 1148 · Sat, Mar 20 at 12:35 PM Central</p>
+      <aside class="stub rise d3" aria-label="Our flight and countdown">
+        <div class="stub-air" aria-hidden="true"></div>
+        <div class="stub-main">
+          <div class="route">
+            <div><b>MSP</b><small>Minneapolis–St. Paul</small></div>
+            <span class="plane" aria-hidden="true">✈</span>
+            <div class="r"><b>FLL</b><small>Fort Lauderdale</small></div>
+          </div>
+          <dl class="stub-fields">
+            <div><dt>Flight</dt><dd>Delta 1148</dd></div>
+            <div><dt>Date</dt><dd>Sat, Mar 20</dd></div>
+            <div><dt>Departs (CT)</dt><dd>12:35 PM</dd></div>
+          </dl>
+        </div>
+        <div class="stub-cd">
+          <p class="cd-label" id="cdLabel">Time until takeoff</p>
+          <div class="cd" id="countdown" role="timer" aria-live="off" aria-labelledby="cdLabel">
+            <div><b id="cdD">--</b><small>days</small></div>
+            <div><b id="cdH">--</b><small>hours</small></div>
+            <div><b id="cdM">--</b><small>minutes</small></div>
+            <div><b id="cdS">--</b><small>seconds</small></div>
+          </div>
+          <p class="cd-done" id="cdDone" hidden>We’re on our way to Florida!</p>
+        </div>
+      </aside>
     </div>
-    <div class="hero-cta rise d5">
-      <a class="btn btn-coral" href="#video">Explore Our Adventure ↓</a>
-      <a class="btn btn-glass" href="#adventures">Vote for Our Next Adventure!</a>
-    </div>
-    <nav class="pills rise d5" aria-label="Quick jump">
-      <a href="#stay">Where we’re staying</a>
-      <a href="#explore">Resort photo tour</a>
-      <a href="#dining">What should we eat?</a>
-      <a href="#snacks">Snacks</a>
-      <a href="#schedule">Day-by-day</a>
-    </nav>
-  </div>
-  <div class="wave" aria-hidden="true">
-    <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#fffbf5" d="M0,48 C180,80 360,10 540,28 C720,46 900,78 1080,58 C1260,38 1350,20 1440,30 L1440,80 L0,80 Z"/></svg>
   </div>
 </header>
 
@@ -404,18 +434,23 @@
 <!-- ===================== 2. VIDEO ===================== -->
 <section id="video" class="block" aria-labelledby="videoTitle">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Official resort video</p>
+    <div class="peek" aria-label="Sneak peek of resort fun">
+      <a href="#explore"><img src="Jenga.jpg" alt="Giant beach Jenga under yellow umbrellas" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span>Giant Jenga 🧱</span></a>
+      <a href="#explore"><img src="big-chess.jpg" alt="Giant beachfront chess board" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span>Giant Chess ♟️</span></a>
+      <a href="#explore"><img src="playground-on-the-beach.jpg" alt="Shaded beachfront playground" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span>Beach Playground 🛝</span></a>
+      <a href="#explore"><img src="Basketball.jpg" alt="Beachfront basketball court" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span>Ocean-View Hoops 🏀</span></a>
+    </div>
+    <div class="sec-head">
       <h2 class="h2" id="videoTitle">Discover Our Resort</h2>
       <p class="lede">Press play for a sneak peek of the beach, pools and palm trees waiting for us at Lago Mar.</p>
     </div>
-    <div class="video-shell reveal">
+    <div class="video-shell">
       <div class="video-fb">Loading the resort video… If it doesn’t appear, tap “Watch on YouTube” below.</div>
       <iframe src="https://www.youtube.com/embed/U6eC6REwv4E" title="Lago Mar Beach Resort &amp; Club highlight video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
     <div class="video-row">
       <p class="muted">Official Lago Mar highlight video, hosted on YouTube.</p>
-      <a class="btn btn-ocean btn-sm" href="https://www.youtube.com/watch?v=U6eC6REwv4E" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
+      <a class="btn btn-ocean btn-sm" href="https://www.youtube.com/watch?v=U6eC6REwv4E" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
     </div>
   </div>
 </section>
@@ -423,26 +458,25 @@
 <!-- ===================== 3. STAY ===================== -->
 <section id="stay" class="block alt" aria-labelledby="stayTitle">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">How our stay works</p>
+    <div class="sec-head">
       <h2 class="h2" id="stayTitle">Our Home Away From Home</h2>
       <p class="lede">Two stops, one family. We spend our first night together in a cozy standard room, then all six of us move into a spacious Executive Suite for the rest of the trip.</p>
     </div>
     <div class="stay-grid">
-      <article class="stay-card reveal" aria-labelledby="night1">
+      <article class="stay-card" aria-labelledby="night1">
         <span class="stay-num" aria-hidden="true">1</span>
-        <span class="tag coral">Saturday night · March 20</span>
+        <span class="tag coral">Saturday night, March 20</span>
         <h3 id="night1">Arrival Night: Standard Room</h3>
         <p>We touch down, grab our van and settle in together. Two queen beds and an early night, because the beach is waiting.</p>
         <p class="muted">💼 Parent tip: keep overnight bags handy so Sunday’s move is quick and easy.</p>
       </article>
-      <div class="stay-arrow reveal" aria-hidden="true">
+      <div class="stay-arrow" aria-hidden="true">
         <span class="circle">➜</span>
         <span>Sunday<br>move-in day!</span>
       </div>
-      <article class="stay-card suite reveal" aria-labelledby="suiteT">
+      <article class="stay-card suite" aria-labelledby="suiteT">
         <span class="stay-num" aria-hidden="true">2+</span>
-        <span class="tag teal">Sunday, March 21 onward · Nights 2–5 (or 2–6)</span>
+        <span class="tag teal">From Sunday, March 21: nights 2–5 (or 2–6)</span>
         <h3 id="suiteT">Our Family Home Base: The Executive Suite</h3>
         <p>Our big upgrade! A suite with room to spread out, our basecamp for beach days, game nights and suite lunches.</p>
         <ul class="amen">
@@ -455,15 +489,14 @@
         </ul>
       </article>
     </div>
-    <p class="together reveal">All six of us, <span>together</span>, the whole trip. 💛</p>
+    <p class="together">All six of us, together, the whole trip.</p>
   </div>
 </section>
 
 <!-- ===================== 4. RESORT PHOTO TOUR ===================== -->
 <section id="explore" class="block" aria-labelledby="exploreTitle">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Resort photo tour &amp; amenities</p>
+    <div class="sec-head">
       <h2 class="h2" id="exploreTitle">Explore Our Beachfront Paradise</h2>
       <p class="lede">Beach, pools, a playground, hoops, giant chess, giant Jenga, shuffleboard, putting, tennis and pickleball. Tap any photo to see it full-screen.</p>
     </div>
@@ -480,8 +513,7 @@
 <!-- ===================== 5. ON-SITE DINING ===================== -->
 <section id="dining" class="block alt" aria-labelledby="diningTitle">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Family-friendly on-site dining</p>
+    <div class="sec-head">
       <h2 class="h2" id="diningTitle">What Should We Eat?</h2>
       <p class="lede">Six ways to eat without leaving the resort, from pizza by the playground to a sit-down family dinner. Filter by what we’re in the mood for.</p>
     </div>
@@ -493,12 +525,11 @@
 <!-- ===================== 6. UBEREATS ===================== -->
 <section id="delivery" class="block tint" aria-labelledby="deliveryTitle">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Fast delivery ideas</p>
+    <div class="sec-head">
       <h2 class="h2" id="deliveryTitle">Food Delivered to Paradise</h2>
       <p class="lede">Too sandy to go out? Here are 23 well-rated spots we spotted on UberEats that usually deliver to Lago Mar quickly.</p>
     </div>
-    <div class="banners reveal">
+    <div class="banners">
       <div class="banner teal"><span class="ico" aria-hidden="true">🛎️</span><div><h4>Lobby handoff</h4><p>Set the drop-off for the Lago Mar lobby and meet the driver there.</p></div></div>
       <div class="banner coral"><span class="ico" aria-hidden="true">🚦</span><div><h4>Beat the 5:00 PM rush</h4><p>Order before 4:00 PM or after 6:15 PM. Rush hour on SE 17th St &amp; US-1 (about 4:30–6:00 PM) and the 17th Street Drawbridge, which opens on the hour and half-hour, can slow drivers down.</p></div></div>
     </div>
@@ -512,12 +543,11 @@
 <!-- ===================== 7. SNACKS & GROCERY LIST ===================== -->
 <section id="snacks" class="block alt" aria-labelledby="snacksTitle">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">DIY pool drinks &amp; quick snacks</p>
+    <div class="sec-head">
       <h2 class="h2" id="snacksTitle">Poolside Snacks &amp; Drinks</h2>
       <p class="lede">Easy grocery-store treats we can stock in the suite. Tap “Add to list” to build our Family Grocery Run List.</p>
     </div>
-    <div class="banner reveal">
+    <div class="banner">
       <span class="ico" aria-hidden="true">📋</span>
       <div>
         <h4>Resort rules &amp; our suite setup</h4>
@@ -558,12 +588,11 @@
 <!-- ===================== 8. NEARBY ESSENTIALS ===================== -->
 <section id="essentials" class="block" aria-labelledby="essTitle">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Nearby grocery &amp; convenience stops</p>
+    <div class="sec-head">
       <h2 class="h2" id="essTitle">Nearby Essentials</h2>
       <p class="lede">Everything we need is about 5–8 minutes away along SE 17th Street and the Harbor Shops.</p>
     </div>
-    <div class="banner coral reveal">
+    <div class="banner coral">
       <span class="ico" aria-hidden="true">🚗</span>
       <div><h4>Smart driving tip</h4><p>Plan store runs before 4:00 PM or after 6:15 PM. Traffic on SE 17th St &amp; US-1 peaks around 4:30–6:00 PM, and the 17th Street Drawbridge opens on the hour and half-hour.</p></div>
     </div>
@@ -574,14 +603,13 @@
 <!-- ===================== 9. ADVENTURES & VOTING ===================== -->
 <section id="adventures" class="block tint" aria-labelledby="advTitle">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Choose our adventures</p>
+    <div class="sec-head">
       <h2 class="h2" id="advTitle">Vote for Our Next Adventure!</h2>
       <p class="lede">Seven possible outings around Fort Lauderdale. Pick who’s voting, then choose up to three favorites. The top picks may make it into our schedule!</p>
       <p class="not-booked">🗳️ These are ideas, not bookings. Nothing here is reserved yet.</p>
     </div>
 
-    <div class="vote-box reveal">
+    <div class="vote-box">
       <h3 id="voterLabel">Who’s voting?</h3>
       <div class="voters" id="voters" role="group" aria-labelledby="voterLabel"></div>
       <div class="panel-actions">
@@ -611,14 +639,13 @@
 <!-- ===================== 10. ITINERARY ===================== -->
 <section id="schedule" class="block alt" aria-labelledby="schedTitle">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Day-by-day itinerary</p>
+    <div class="sec-head">
       <h2 class="h2" id="schedTitle">Our Spring Break Schedule</h2>
       <p class="lede">A loose, flexible game plan: beach mornings, pool afternoons and room for whatever adventure wins the vote.</p>
     </div>
     <div class="toggle" role="group" aria-label="Choose trip length">
-      <button type="button" id="plan5" aria-pressed="true">5 Nights · Mar 20–25 (Confirmed)</button>
-      <button type="button" id="plan6" class="tent" aria-pressed="false">6 Nights · Mar 20–26 (Tentative)</button>
+      <button type="button" id="plan5" aria-pressed="true">5 nights, Mar 20–25 (booked)</button>
+      <button type="button" id="plan6" class="tent" aria-pressed="false">6 nights, Mar 20–26 (tentative)</button>
     </div>
     <p class="plan-note muted" id="planNote" aria-live="polite"></p>
     <div class="days" id="days"></div>
@@ -709,7 +736,7 @@
   <figure>
     <div class="lb-stage">
       <img id="lbImg" alt="" referrerpolicy="no-referrer">
-      <div class="lb-fb" id="lbFb" hidden>This photo file isn’t available here. Keep the image files next to index.html.</div>
+      <div class="lb-fb" id="lbFb" hidden>This photo file isn’t available here. Keep the image files in the same folder as this page.</div>
     </div>
     <figcaption><strong id="lbTitle"></strong><span id="lbCap"></span></figcaption>
     <p class="lb-count" id="lbCount"></p>
@@ -837,33 +864,19 @@
   }
   tick(); cdTimer = setInterval(tick, 1000);
 
-  // Celebratory confetti burst (skipped for reduced motion)
-  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var conf = $('confetti'), colors = ['#f97316', '#fbbf24', '#38bdf8', '#5eead4', '#ffffff', '#fb7185'];
-    for (var c = 0; c < 46; c++) {
-      var p = document.createElement('i');
-      p.style.left = (Math.random() * 100) + '%';
-      p.style.background = colors[c % colors.length];
-      p.style.animationDuration = (3.2 + Math.random() * 3) + 's';
-      p.style.animationDelay = (Math.random() * 1.6) + 's';
-      p.style.transform = 'rotate(' + Math.floor(Math.random() * 360) + 'deg)';
-      conf.appendChild(p);
-    }
-    setTimeout(function () { conf.textContent = ''; }, 9000);
-  }
 
   /* ---------------- 4. Gallery + Lightbox ---------------- */
   var PHOTOS = [
-    { src: '1000012582.jpg', cat: 'water', icon: '🌴', title: 'Aerial View: Resort, Pools & Beach', cap: 'The big picture: pools, palms and the Atlantic in one view. This is home base for spring break.' },
-    { src: '1000012599.jpg', cat: 'games', icon: '🛝', title: 'Shaded Beachfront Playground', cap: 'A shady playground right by the sand and the Oceanfront Pool.' },
-    { src: '1000012598.jpg', cat: 'games', icon: '🏀', title: 'Beachfront Basketball Court', cap: 'Shoot hoops with an ocean breeze. Parents vs. kids, anyone?' },
-    { src: '1000012586.jpg', cat: 'games', icon: '♟️', title: 'Giant Beachfront Chess Board', cap: 'Chess pieces you move with both hands. Who’s the family grandmaster?' },
-    { src: '1000012579.jpg', cat: 'games', icon: '🧱', title: 'Giant Beach Jenga Under Yellow Umbrellas', cap: 'Build it tall, pull carefully, and brace for the big crash.' },
-    { src: '1000012575.jpg', cat: 'games', icon: '🥏', title: 'Tropical Shuffleboard Court', cap: 'Slide, score and start a family shuffleboard tournament.' },
-    { src: '1000012577.jpg', cat: 'games', icon: '⛳', title: '9-Hole Putting Course', cap: 'Nine holes of putting for serious bragging rights.' },
-    { src: '1000012584.jpg', cat: 'games', icon: '🎾', title: 'Tennis & Pickleball Courts', cap: 'Rally up for tennis or try pickleball as a family.' },
+    { src: 'lago-mar-beach-resort-wide.jpg', feature: true, cat: 'water', icon: '🌴', title: 'Aerial View: Resort, Pools & Beach', cap: 'The big picture: pools, palms and the Atlantic in one view. This is home base for spring break.' },
+    { src: 'playground-on-the-beach.jpg', cat: 'games', icon: '🛝', title: 'Shaded Beachfront Playground', cap: 'A shady playground right by the sand and the Oceanfront Pool.' },
+    { src: 'Basketball.jpg', cat: 'games', icon: '🏀', title: 'Beachfront Basketball Court', cap: 'Shoot hoops with an ocean breeze. Parents vs. kids, anyone?' },
+    { src: 'big-chess.jpg', cat: 'games', icon: '♟️', title: 'Giant Beachfront Chess Board', cap: 'Chess pieces you move with both hands. Who’s the family grandmaster?' },
+    { src: 'Jenga.jpg', cat: 'games', icon: '🧱', title: 'Giant Beach Jenga Under Yellow Umbrellas', cap: 'Build it tall, pull carefully, and brace for the big crash.' },
+    { src: 'Shuffleboard.jpg', cat: 'games', icon: '🥏', title: 'Tropical Shuffleboard Court', cap: 'Slide, score and start a family shuffleboard tournament.' },
+    { src: 'Minigolf.jpg', cat: 'games', icon: '⛳', title: '9-Hole Putting Course', cap: 'Nine holes of putting for serious bragging rights.' },
+    { src: 'Pickleball.jpg', cat: 'games', icon: '🎾', title: 'Tennis & Pickleball Courts', cap: 'Rally up for tennis or try pickleball as a family.' },
     { src: null, art: 'art-water', cat: 'water', icon: '💦', title: 'Lagoon Pool', cap: 'Our midday splash spot: a cool-off swim between morning and late-afternoon beach sessions.' },
-    { src: null, art: 'art-beach', cat: 'water', icon: '🏖️', title: 'Private Beach', cap: 'Sand right outside the resort. Early mornings and late afternoons are prime time for blankets, sandcastles and shell hunts.' }
+    { src: 'lago-mar-beach-resort-wide.jpg', pos: 'center 80%', cat: 'water', icon: '🏖️', title: 'Private Beach', cap: 'Shown in our aerial photo: sand right outside the resort. Early mornings and late afternoons are prime time for blankets, sandcastles and shell hunts.' }
   ];
   var galleryFilter = 'all', lbList = [], lbIndex = 0, lbReturn = null;
 
@@ -876,15 +889,15 @@
       if (p.src) {
         media = el('div', { class: 'media' },
           el('div', { class: 'fb' }, el('span', { text: p.icon + ' ' + p.title }), el('small', { text: 'Photo file not found next to this page' })),
-          imgWithFallback(p.src, p.title));
+          (function () { var im = imgWithFallback(p.src, p.title); if (p.pos) im.style.objectPosition = p.pos; return im; })());
         var idx = lbList.indexOf(p);
         media = el('button', { type: 'button', class: 'card-btn', 'aria-label': 'Open full-screen photo: ' + p.title, onclick: function (e) { openLB(idx, e.currentTarget); } },
-          el('span', { class: 'zoom-badge', 'aria-hidden': 'true', text: '⤢ View' }), media);
+          el('span', { class: 'zoom-badge', 'aria-hidden': 'true', text: 'View larger' }), media);
       } else {
         media = el('div', { class: 'media ' + p.art, role: 'img', 'aria-label': p.title + ' (illustration)' },
           el('div', { class: 'fb' }, el('span', { text: p.icon + ' ' + p.title }), el('small', { text: 'Illustration · no photo yet' })));
       }
-      grid.appendChild(el('article', { class: 'card lift' }, media,
+      grid.appendChild(el('article', { class: 'card' + (p.feature ? ' feature' : '') }, media,
         el('div', { class: 'card-body' },
           el('div', { class: 'tags' }, el('span', { class: 'tag ' + (p.cat === 'water' ? '' : 'coral'), text: p.cat === 'water' ? 'Water & Beach' : 'Games & Sports' })),
           el('h3', { text: p.title }), el('p', { text: p.cap }))));
@@ -946,7 +959,7 @@
   var DINING = [
     { name: 'The Promenade Bar', icon: '🍕', bg: '#ffedd5', hours: '11 AM – 9 PM', best: ['poolside', 'quick'], desc: 'Poolside pizza, wings and a kids’ menu with a view of the playground. Live music Fridays & Saturdays, 4:30–8:30 PM.' },
     { name: 'The Amber Ocean Grill', icon: '🍔', bg: '#e0f2fe', hours: null, best: ['poolside', 'quick'], desc: 'Casual beachside burgers and hot dogs. Swimsuits welcome, so no need to change!' },
-    { name: 'Palm Garden & Seagrape Terrace', icon: '🥞', bg: '#ccfbf1', hours: 'Breakfast buffet · Lunch 12–2:30 PM', best: ['breakfast'], desc: 'A shaded, pool-view breakfast buffet ($20.95 adults / $9.95 kids) plus lunch. Resort casual, no swimwear.' },
+    { name: 'Palm Garden & Seagrape Terrace', icon: '🥞', bg: '#ccfbf1', hours: 'Breakfast buffet, lunch 12–2:30 PM', best: ['breakfast'], desc: 'A shaded, pool-view breakfast buffet ($20.95 adults / $9.95 kids) plus lunch. Resort casual, no swimwear.' },
     { name: 'The Soda Shop', icon: '🍦', bg: '#fce7f3', hours: '7:30 AM – 8 PM', best: ['treats', 'breakfast'], desc: 'Retro ice cream, waffles, coffee and deli bites. Our special treat run, saved for a big moment.' },
     { name: 'Acquario', icon: '🍝', bg: '#ede9fe', hours: '6 – 10 PM', best: ['dinner'], desc: 'A sit-down bistro dinner with a kids’ menu, perfect for a dressed-up family night. Reserve ahead.' },
     { name: 'In-Room Dining', icon: '🛎️', bg: '#fef3c7', hours: 'Breakfast 8 – 11 AM', best: ['breakfast', 'dinner'], desc: 'Breakfast and meals delivered right to our suite, made for pajama mornings and movie nights.' }
@@ -1127,18 +1140,18 @@
         s.hours ? el('p', { class: 'hours', text: '🕒 ' + s.hours }) : null,
         el('p', { text: s.desc }),
         el('div', { style: 'margin-top:auto;padding-top:6px' },
-          el('a', { class: 'btn btn-ghost btn-sm', href: 'https://www.google.com/maps/search/?api=1&query=' + q, target: '_blank', rel: 'noopener noreferrer', text: 'Open in Google Maps ↗' })))));
+          el('a', { class: 'btn btn-ghost btn-sm', href: 'https://www.google.com/maps/search/?api=1&query=' + q, target: '_blank', rel: 'noopener noreferrer', text: 'Open in Google Maps' })))));
     });
   })();
 
   /* ---------------- 9. Adventures + voting ---------------- */
   var ADV = [
-    { id: 'lox', cat: 'nature', color: '#0d9488', title: 'DIY Everglades at Loxahatchee', place: 'Arthur R. Marshall Loxahatchee National Wildlife Refuge', drive: '~45–55 min', cost: '$ · about $10 per van', desc: 'Walk the 0.4-mile Cypress Swamp Boardwalk and the Marsh Trail levee for a real Everglades feel, no airboat needed.', fun: 'A wildlife scavenger hunt: keep your eyes peeled for birds, turtles and maybe a gator.' },
+    { id: 'lox', cat: 'nature', color: '#0d9488', title: 'DIY Everglades at Loxahatchee', place: 'Arthur R. Marshall Loxahatchee National Wildlife Refuge', drive: '~45–55 min', cost: '$, about $10 per van', desc: 'Walk the 0.4-mile Cypress Swamp Boardwalk and the Marsh Trail levee for a real Everglades feel, no airboat needed.', fun: 'A wildlife scavenger hunt: keep your eyes peeled for birds, turtles and maybe a gator.' },
     { id: 'river', cat: 'town', color: '#0284c7', title: 'Riverwalk Stroll + Free Water Trolley', place: 'Esplanade Park → Las Olas · LauderGO! Water Trolley', drive: '~15 min', cost: 'Free', desc: 'Start at the Esplanade Park playground, walk 1.5 flat miles along the New River to Las Olas, then ride the free LauderGO! Water Trolley back toward the van.', fun: 'Boats, bridges, a playground, and a free boat ride at the end.' },
     { id: 'woods', cat: 'nature', color: '#16a34a', title: 'Secret Woods Nature Center', place: 'Secret Woods Nature Center', drive: '~15 min', cost: 'Free', desc: 'A 3,200-foot shaded boardwalk and a Monarch butterfly center.', fun: 'A cool, shady jungle walk, great when the sun is strongest.' },
-    { id: 'snorkel', cat: 'water', color: '#0369a1', title: 'Shipwreck Snorkeling', place: 'Lauderdale-by-the-Sea (Datura Ave)', drive: '~20 min', cost: '$ · low cost', desc: 'Shore snorkel from Datura Ave to a shipwreck. We bring our own masks and rent a $10 dive flag locally (Florida requires one, and Lago Mar doesn’t provide snorkel gear).', fun: 'A real shipwreck and tropical fish mean instant bragging rights. Best for confident swimmers on a calm day.' },
-    { id: 'paddle', cat: 'water', color: '#0891b2', title: 'Lagoon Paddling Adventure', place: 'Hugh Taylor Birch State Park', drive: '~15 min', cost: '$ · about $6 per van to enter', desc: 'Paddle a calm lagoon inside a leafy state park.', fun: 'Everyone gets a paddle! Check paddle-rental options before we go.' },
-    { id: 'flamingo', cat: 'nature', color: '#db2777', title: 'Flamingo Gardens', place: 'Flamingo Gardens Wildlife Sanctuary', drive: '~30 min', cost: '$$ · paid admission', desc: 'A wildlife sanctuary where we can see flamingos and Florida animals up close.', fun: 'Pink flamingos!' },
+    { id: 'snorkel', cat: 'water', color: '#0369a1', title: 'Shipwreck Snorkeling', place: 'Lauderdale-by-the-Sea (Datura Ave)', drive: '~20 min', cost: '$, low cost', desc: 'Shore snorkel from Datura Ave to a shipwreck. We bring our own masks and rent a $10 dive flag locally (Florida requires one, and Lago Mar doesn’t provide snorkel gear).', fun: 'A real shipwreck and tropical fish mean instant bragging rights. Best for confident swimmers on a calm day.' },
+    { id: 'paddle', cat: 'water', color: '#0891b2', title: 'Lagoon Paddling Adventure', place: 'Hugh Taylor Birch State Park', drive: '~15 min', cost: '$, about $6 per van to enter', desc: 'Paddle a calm lagoon inside a leafy state park.', fun: 'Everyone gets a paddle! Check paddle-rental options before we go.' },
+    { id: 'flamingo', cat: 'nature', color: '#db2777', title: 'Flamingo Gardens', place: 'Flamingo Gardens Wildlife Sanctuary', drive: '~30 min', cost: '$$, paid admission', desc: 'A wildlife sanctuary where we can see flamingos and Florida animals up close.', fun: 'Pink flamingos!' },
     { id: 'lasolas', cat: 'town', color: '#f97316', title: 'Las Olas Stroll & Ice Cream', place: 'Las Olas Boulevard', drive: '~12 min', cost: 'Free to stroll', desc: 'Window-shop along a lively boulevard and finish with ice cream.', fun: 'An evening walk that ends with dessert. Need we say more?' }
   ];
   var ACATS = { nature: '🦩 Nature & Wildlife', water: '🌊 On the Water', town: '🏙️ Town & Treats' };
@@ -1162,7 +1175,7 @@
         onclick: function () { activeVoter = i; store.set('activeVoter', i); renderVoters(); renderAdv(); toast(name + ' is voting now'); } },
         el('span', { class: 'av', style: 'background:' + AVCOL[i], 'aria-hidden': 'true', text: initials(name) }),
         el('span', { text: name }),
-        el('span', { class: 'left', text: '· ' + left + ' left' })));
+        el('span', { class: 'left', text: left + ' left' })));
     });
   }
   function renderNameEditor() {
@@ -1244,53 +1257,53 @@
   /* ---------------- 10. Itinerary ---------------- */
   var O = '__opt__';
   var BASE = [
-    { date: 'Sat, Mar 20', title: 'Wheels Up, Florida Bound!', travel: true, slots: [
+    { img: 'lago-mar-beach-resort-wide.jpg', date: 'Sat, Mar 20', title: 'Wheels Up, Florida Bound!', travel: true, slots: [
       ['12:35 PM', 'Delta 1148 takes off from MSP, nonstop to sunshine.'],
       ['5:10 PM', 'Touch down at FLL (Eastern time, so clocks jump ahead an hour).'],
       ['5:30 PM', 'Pick up our minivan and head to Lago Mar. It’s rush hour, so we’ll take it easy.'],
       ['Evening', 'Settle in together in our Standard Room. Dinner at The Promenade Bar (live music Saturdays 4:30–8:30 PM) or UberEats to the lobby.'],
       ['After 6:15 PM', O + 'Quick Publix run for breakfast basics.']
     ] },
-    { date: 'Sun, Mar 21', title: 'Move-In Day: Hello, Suite!', slots: [
+    { img: 'playground-on-the-beach.jpg', date: 'Sun, Mar 21', title: 'Move-In Day: Hello, Suite!', slots: [
       ['8:30–11 AM', 'First beach morning: towels, blanket and sandcastles.'],
       ['Late morning', 'All six of us move into the Executive Suite, our home base for the rest of the trip.'],
       ['Midday', 'Lagoon Pool splash and lunch in the suite.'],
       ['Afternoon', 'Oceanfront Pool, playground and basketball court.'],
       ['Evening', 'Stock the suite (store run before 4 PM or after 6:15 PM) and pick a family dinner.']
     ] },
-    { date: 'Mon, Mar 22', title: 'Adventure Day', slots: [
+    { img: 'Basketball.jpg', date: 'Mon, Mar 22', title: 'Adventure Day', slots: [
       ['Morning', 'Breakfast buffet at Palm Garden, or Keurig and fruit on the balcony.'],
       ['Midday', O + 'Top-voted outing, like Loxahatchee or Flamingo Gardens.'],
       ['3:30–5:30 PM', 'Late-afternoon beach session.'],
       ['Evening', O + 'Sit-down dinner at Acquario (reserve ahead) or a pizza night in.']
     ] },
-    { date: 'Tue, Mar 23', title: 'Resort Games Day', slots: [
+    { img: 'big-chess.jpg', date: 'Tue, Mar 23', title: 'Resort Games Day', slots: [
       ['8:30–11 AM', 'Beach morning.'],
       ['Midday', 'Suite lunch and a Lagoon Pool cool-down.'],
       ['Afternoon', 'Family tournament: giant chess, giant Jenga, shuffleboard, putting and pickleball.'],
       ['Evening', O + 'Riverwalk + free Water Trolley, or a Las Olas stroll and ice cream.']
     ] },
-    { date: 'Wed, Mar 24', title: 'Big Beach Day', slots: [
+    { img: 'Jenga.jpg', date: 'Wed, Mar 24', title: 'Big Beach Day', slots: [
       ['Morning', 'Our dedicated beach day: shade for the parents, blankets and towels for the crew.'],
       ['Midday', O + 'Shipwreck snorkeling or lagoon paddling at Hugh Taylor Birch.'],
       ['Afternoon', 'Soda Shop treat run! 🍦'],
       ['Evening', 'Everyone’s-pick family dinner.']
     ] }
   ];
-  var END5 = [{ date: 'Thu, Mar 25', title: 'Last Splash & Fly Home', travel: true, slots: [
+  var END5 = [{ img: 'Shuffleboard.jpg', date: 'Thu, Mar 25', title: 'Last Splash & Fly Home', travel: true, slots: [
     ['Morning', 'One last beach session and breakfast.'],
     ['Midday', 'Pack up and say goodbye to the suite.'],
     ['By 4:00 PM', 'Return the minivan at FLL.'],
     ['6:15 PM', 'Delta 1148 departs FLL, home to MSP at 9:15 PM.']
   ] }];
   var END6 = [
-    { date: 'Thu, Mar 25', title: 'Bonus Explorer Day', tentative: true, slots: [
+    { img: 'Pickleball.jpg', date: 'Thu, Mar 25', title: 'Bonus Explorer Day', tentative: true, slots: [
       ['8:30–11 AM', 'Beach morning.'],
       ['Midday', O + 'Another adventure from the voting board (Secret Woods is free and shady).'],
       ['Afternoon', 'Pool time and resort games rematch.'],
       ['Evening', O + 'Las Olas stroll and ice cream.']
     ] },
-    { date: 'Fri, Mar 26', title: 'Last Splash & Fly Home', travel: true, tentative: true, slots: [
+    { img: 'Minigolf.jpg', date: 'Fri, Mar 26', title: 'Last Splash & Fly Home', travel: true, tentative: true, slots: [
       ['Morning', 'One last beach session and breakfast.'],
       ['Midday', 'Pack up and say goodbye to the suite.'],
       ['Afternoon', 'Return the minivan (time TBD).'],
@@ -1305,9 +1318,11 @@
       ? '✅ This is our booked trip: 5 nights, Saturday to Thursday. Optional outings are marked as ideas.'
       : '🟠 Tentative: we’re still deciding on a bonus 6th night (decision by early February). Nothing extra is booked yet.';
     var days = BASE.concat(plan === 5 ? END5 : END6), box = $('days'); box.textContent = '';
-    days.forEach(function (d) {
+    days.forEach(function (d, i) {
       box.appendChild(el('article', { class: 'day' + (d.travel ? ' travel' : '') + (d.tentative ? ' tentative' : '') },
         el('div', { class: 'day-head' },
+          d.img ? el('div', { class: 'day-photo', 'aria-hidden': 'true' }, imgWithFallback(d.img, '')) : null,
+          el('span', { class: 'day-num', text: 'Day ' + (i + 1) }),
           el('span', { class: 'day-date', text: d.date }),
           el('h3', { text: d.title }),
           d.tentative ? el('span', { class: 'tag coral', text: 'Tentative' }) : (d.travel ? el('span', { class: 'tag gold', text: 'Travel day' }) : null)),
