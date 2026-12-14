@@ -62,7 +62,7 @@
   @media (max-width:720px){.navlinks{display:none}.brand .long{display:none}}
 
   /* ---------------- hero ---------------- */
-  .hero{position:relative;overflow:hidden;padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,80px)}
+  .hero{position:relative;overflow:hidden;overflow:clip;padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,80px)}
   .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:0}
   .orb.a{width:420px;height:420px;background:#7dd3fc;top:-120px;left:-80px;animation:drift 18s ease-in-out infinite alternate}
   .orb.b{width:380px;height:380px;background:#fdba74;bottom:-140px;right:-60px;animation:drift 22s ease-in-out infinite alternate-reverse}
@@ -80,7 +80,7 @@
   .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:var(--r-xl);border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(15,23,42,.45),0 2px 0 rgba(15,23,42,.03);text-align:left}
   .front{display:grid;grid-template-columns:minmax(0,1fr) 150px;overflow:visible}
   .back{transform:rotateY(180deg);padding:var(--s5) var(--s6) var(--s6);display:flex;flex-direction:column;gap:var(--s4)}
-  .pass-main{padding:var(--s5) var(--s6) var(--s5);min-width:0}
+  .pass-main{padding:var(--s5) var(--s6) var(--s5);min-width:0;display:flex;flex-direction:column}
   .pass-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);font-weight:700;color:var(--muted);font-size:.9rem}
   .pass-top b{color:var(--ink)}
   .route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--s4);margin:var(--s4) 0 var(--s2)}
@@ -96,7 +96,7 @@
   .fields dd{margin:2px 0 0;font-weight:800;font-size:1.02rem;overflow-wrap:anywhere}
   .masked{display:inline-block;transition:filter .6s,opacity .6s}
   html.sealed .masked{filter:blur(6px);opacity:.75;user-select:none}
-  .barcode{display:block;width:100%;height:46px;margin-top:var(--s4);color:var(--ink)}
+  .barcode{display:block;width:100%;height:46px;margin-top:auto;padding-top:var(--s4);color:var(--ink)}
   /* stub */
   .stub{position:relative;border-left:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s4);border-radius:0 var(--r-xl) var(--r-xl) 0;background:linear-gradient(180deg,#fff7ed,#ffedd5);transform-origin:left center;transition:transform .9s var(--ease-tear),opacity .7s ease}
   .stub::before,.stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:var(--canvas);border:1px solid var(--line)}
@@ -111,7 +111,7 @@
   html.revealed .front:not(.torn){grid-template-columns:minmax(0,1fr) 0px}
   html.revealed .front:not(.torn) .stub{display:none}
   @media (max-width:640px){
-    .front{grid-template-columns:1fr!important}
+    .front{grid-template-columns:1fr!important;grid-template-rows:1fr auto}
     .stub{border-left:0;border-top:2px dashed var(--line);border-radius:0 0 var(--r-xl) var(--r-xl);flex-direction:row;transform-origin:top center;padding:var(--s3)}
     .stub::before,.stub::after{top:-13px;left:auto}
     .stub::before{left:-13px}.stub::after{right:-13px;bottom:auto}
@@ -120,6 +120,19 @@
     .pass-main{padding:var(--s4) var(--s4) var(--s4)}
     .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
     .back{padding:var(--s4)}
+    .hero{padding-top:18px}
+    .hero-inner{gap:var(--s4)}
+    .hero h1{font-size:2.15rem}
+    .hero .intro{font-size:.98rem;margin-top:var(--s2)}
+    .route{margin:var(--s3) 0 0;gap:var(--s3)}
+    .code{font-size:3rem}
+    .fields{gap:var(--s2) var(--s3);margin-top:var(--s3)}
+    .fields dd{font-size:.95rem}
+    .barcode{height:30px;padding-top:var(--s3)}
+    .pass-top{font-size:.82rem}
+    .pass-top span:last-child{display:none}
+    html.sealed .barcode{display:none}
+    html.sealed .stub{position:sticky;bottom:12px;z-index:5;box-shadow:0 -10px 30px -12px rgba(15,23,42,.35);border-radius:var(--r-lg);border:1px solid #fdba74}
   }
   .back h3{font-size:1.6rem}
   .back-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
@@ -173,7 +186,7 @@
   html.js .reveal.in{opacity:1;transform:none}
 
   /* bento */
-  .bento{display:grid;gap:var(--s4);grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px}
+  .bento{display:grid;gap:var(--s4);grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;grid-auto-flow:dense}
   .tile{position:relative;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(135deg,#38bdf8,#0d9488 60%,#f97316 140%);border:1px solid var(--line);transition:box-shadow .3s,border-color .3s}
   .tile.photo{cursor:zoom-in}
   .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-tear)}
@@ -184,23 +197,26 @@
   .tile.big{grid-column:span 2;grid-row:span 2}
   .tile.wide{grid-column:span 2}
   .tile.tall{grid-row:span 2}
-  .tile.info{background:#fff;padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);cursor:default}
-  .tile.info h3{font-size:1.6rem}
-  .tile.info p{color:var(--ink2)}
-  .stay-steps{display:grid;gap:var(--s2);margin-top:auto}
-  .stay-step{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-items:start;background:var(--canvas);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3)}
-  .stay-step b{display:block}
-  .stay-step .n{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:850}
-  .stay-step.suite .n{background:var(--sky)}
-  .perks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .stay{display:grid;gap:var(--s4);grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr);align-items:stretch;margin-bottom:var(--s5)}
+  .stay-intro{display:flex;flex-direction:column;justify-content:center;gap:var(--s2)}
+  .stay-intro h3{font-size:clamp(1.6rem,3vw,2rem);font-stretch:74%;font-weight:900}
+  .stay-intro p{color:var(--ink2)}
+  .stay-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s3);align-items:start;background:var(--canvas);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s4) var(--s5)}
+  .stay-card b{display:block;font-size:1.08rem}
+  .stay-card p{color:var(--ink2);margin-top:2px}
+  .stay-card .n{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:850}
+  .stay-card.suite .n{background:var(--sky)}
+  .perks{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s2)}
   .perks span{font-size:.8rem;font-weight:700;background:var(--sky-soft);color:var(--sky-ink);border-radius:var(--pill);padding:3px 9px}
-  .tile.video{cursor:pointer}
-  .tile.video .play{position:absolute;inset:0;display:grid;place-items:center}
-  .tile.video .play i{width:74px;height:74px;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(15,23,42,.6)}
-  .tile.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .tile.video .vlink{position:absolute;top:12px;right:12px;background:#fff;color:var(--ink);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:var(--pill);text-decoration:none;z-index:2}
-  @media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.tile.info{grid-column:span 2;grid-row:auto}}
-  @media (max-width:520px){.bento{grid-auto-rows:150px}.tile.big{grid-row:span 2}}
+  @media (max-width:900px){.stay{grid-template-columns:minmax(0,1fr)}}
+  .video-block{margin-top:var(--s7);display:grid;gap:var(--s3)}
+  .video-block h3{font-size:clamp(1.6rem,3vw,2rem);font-stretch:74%;font-weight:900}
+  .video-shell{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(135deg,#0f172a,#0369a1 60%,#0d9488)}
+  .video-shell iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+  .video-fb{position:absolute;inset:0;display:grid;place-items:center;color:#e2e8f0;text-align:center;padding:20px;font-weight:600;z-index:1}
+  .video-row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;justify-content:space-between;color:var(--muted);font-size:.92rem}
+  @media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}}
+  @media (max-width:520px){.tile .cap span{font-size:.82rem;padding:5px 10px}.bento{grid-auto-rows:150px}.tile.big{grid-row:span 2}}
 
   /* stepper */
   .stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);margin-bottom:var(--s5);position:relative}
@@ -424,7 +440,7 @@
   <div class="wrap hero-inner">
     <div>
       <h1 id="heroTitle"><span class="sealed-only">Something big is boarding soon.</span><span class="spoiler">We’re going to Fort Lauderdale!</span></h1>
-      <p class="intro sealed-only">Your boarding pass is ready, but the destination is under wraps. Tear off the stub to find out where the Stanley crew is headed for spring break.</p>
+      <p class="intro sealed-only">Your boarding pass is ready. The destination is top secret, so tear off the stub to find out where the Stanley crew is headed.</p>
       <p class="intro spoiler">Five nights of sun, sand and a beachfront resort, with all six of us together. Flip your pass for your seat info and a secret trip challenge.</p>
     </div>
 
@@ -517,33 +533,35 @@
       <h2 id="resortTitle">Our beachfront home base</h2>
       <p>Lago Mar Beach Resort &amp; Club sits right on the sand, with pools, a playground and giant lawn games. Tap any photo to see it big.</p>
     </div>
+    <div class="stay reveal" aria-labelledby="stayTitle">
+      <div class="stay-intro"><h3 id="stayTitle">How our stay works</h3><p>All six of us stay together the whole trip, in two stops.</p></div>
+      <div class="stay-card"><span class="n" aria-hidden="true">1</span><div><b>Saturday night, Mar 20</b><p>Standard room with two queen beds. Keep overnight bags handy for a quick move in the morning.</p></div></div>
+      <div class="stay-card suite"><span class="n" aria-hidden="true">2</span><div><b>Sunday onward</b><p>We move into the Executive Suite, our home base for the rest of the trip.</p>
+        <div class="perks"><span>Living area</span><span>Private balcony</span><span>Wet bar</span><span>Mini-fridge</span><span>Keurig</span><span>Microwave</span></div></div></div>
+    </div>
     <div class="bento reveal" id="bento">
       <button type="button" class="tile photo big" data-i="0" aria-label="Open photo: aerial view of the resort, pools and beach">
         <img src="lago-mar-beach-resort-wide.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
         <span class="cap"><span>The whole resort from above</span></span>
       </button>
-      <div class="tile info tall">
-        <h3>How our stay works</h3>
-        <p>All six of us stay together the whole trip, in two stops.</p>
-        <div class="stay-steps">
-          <div class="stay-step"><span class="n">1</span><div><b>Saturday night</b>Standard room with two queen beds. Keep overnight bags handy.</div></div>
-          <div class="stay-step suite"><span class="n">2</span><div><b>Sunday onward</b>We move into the Executive Suite.
-            <div class="perks"><span>Living area</span><span>Balcony</span><span>Wet bar</span><span>Mini-fridge</span><span>Keurig</span><span>Microwave</span></div></div></div>
-        </div>
-      </div>
-      <div class="tile video" id="videoTile">
-        <img src="lago-mar-beach-resort-wide.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" style="object-position:center 70%">
-        <a class="vlink" href="https://www.youtube.com/watch?v=U6eC6REwv4E" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
-        <button type="button" class="play" id="playVideo" aria-label="Play the official resort video"><i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="#0F172A"><path d="M8 5v14l11-7z"/></svg></i></button>
-        <span class="cap"><span>Resort video</span></span>
-      </div>
       <button type="button" class="tile photo" data-i="1" aria-label="Open photo: giant beach Jenga"><img src="Jenga.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="cap"><span>Giant Jenga</span></span></button>
       <button type="button" class="tile photo tall" data-i="2" aria-label="Open photo: giant beachfront chess board"><img src="big-chess.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="cap"><span>Giant chess</span></span></button>
       <button type="button" class="tile photo" data-i="3" aria-label="Open photo: beachfront basketball court"><img src="Basketball.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="cap"><span>Ocean-view hoops</span></span></button>
-      <button type="button" class="tile photo wide" data-i="4" aria-label="Open photo: shaded beachfront playground"><img src="playground-on-the-beach.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="cap"><span>Beach playground</span></span></button>
+      <button type="button" class="tile photo" data-i="4" aria-label="Open photo: shaded beachfront playground"><img src="playground-on-the-beach.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="cap"><span>Beach playground</span></span></button>
       <button type="button" class="tile photo" data-i="5" aria-label="Open photo: tennis and pickleball courts"><img src="Pickleball.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="cap"><span>Pickleball</span></span></button>
       <button type="button" class="tile photo" data-i="6" aria-label="Open photo: 9-hole putting course"><img src="Minigolf.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="cap"><span>9-hole putting</span></span></button>
-      <button type="button" class="tile photo wide" data-i="7" aria-label="Open photo: tropical shuffleboard court"><img src="Shuffleboard.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="cap"><span>Shuffleboard</span></span></button>
+      <button type="button" class="tile photo" data-i="7" aria-label="Open photo: tropical shuffleboard court"><img src="Shuffleboard.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="cap"><span>Shuffleboard</span></span></button>
+    </div>
+    <div class="video-block reveal">
+      <h3>Take the resort tour</h3>
+      <div class="video-shell">
+        <div class="video-fb">Loading the resort video… If it doesn’t appear, tap “Watch on YouTube” below.</div>
+        <iframe src="https://www.youtube.com/embed/U6eC6REwv4E" title="Lago Mar Beach Resort &amp; Club highlight video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="video-row">
+        <p>Official Lago Mar highlight video, hosted on YouTube.</p>
+        <a class="btn btn-ink btn-sm" href="https://www.youtube.com/watch?v=U6eC6REwv4E" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+      </div>
     </div>
   </div>
 </section>
@@ -892,7 +910,6 @@
   /* ---------- everything below the hero is built after the reveal ---------- */
   var built = false;
   function initRevealedUI() { if (built) return; built = true; buildBento(); buildPlan(); buildTrips(); buildReady(); buildFood(); buildParents(); observe(); }
-  if (html.classList.contains('revealed')) { applyRevealedText(); initRevealedUI(); var dr = $('arcDraw'); dr.style.strokeDasharray = 'none'; $('plane').setAttribute('transform', 'translate(600,120) rotate(40)'); }
 
   /* ---------- bento + lightbox ---------- */
   var PHOTOS = [
@@ -908,12 +925,6 @@
   var lbI = 0, lbFrom = null;
   function buildBento() {
     document.querySelectorAll('#bento .tile.photo').forEach(function (b) { b.addEventListener('click', function () { openLB(+b.getAttribute('data-i'), b); }); });
-    $('playVideo').addEventListener('click', function () {
-      var tile = $('videoTile');
-      var f = el('iframe', { src: 'https://www.youtube.com/embed/U6eC6REwv4E?autoplay=1', title: 'Lago Mar Beach Resort & Club highlight video', allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' });
-      tile.querySelectorAll('img,.play,.cap').forEach(function (n) { n.remove(); });
-      tile.appendChild(f); tile.style.cursor = 'default';
-    });
   }
   var lb = $('lb'), lbImg = $('lbImg');
   lbImg.addEventListener('error', function () { lbImg.hidden = true; $('lbFb').hidden = false; });
@@ -944,7 +955,7 @@
       pack: ['Reef-safe sunscreen', 'Sand-free beach blanket', 'Beach toys', 'Favorite K-Cups'], wear: ['Swimsuit and cover-up', 'Hat', 'Flip-flops'] },
     { n: 'Phase 3', name: 'Big Adventures', when: 'Mon–Wed, Mar 22–24', img: 'big-chess.jpg', title: 'Beach mornings, big afternoons',
       sched: [['Mornings', 'Beach from 8:30 to 11 before it gets hot.'], ['Midday', O + 'Top-voted side trips from the list below.'], ['Afternoons', 'Resort games tournament: giant chess, Jenga, shuffleboard, putting and pickleball.'], ['One day', 'Soda Shop treat run.'], ['One night', O + 'Sit-down dinner at Acquario (reserve ahead).']],
-      pack: ['Snorkel masks', 'Comfy walking shoes', 'Bug spray for nature trails'], wear: ['Quick-dry clothes', 'Water-friendly sandals'] },
+      pack: ['Comfy walking shoes', 'Bug spray for nature trails', 'Small backpack for outings'], wear: ['Quick-dry clothes', 'Water-friendly sandals'] },
     { n: 'Phase 4', name: 'Sunset Finale', when: 'Thu, Mar 25', img: 'Shuffleboard.jpg', title: 'One last splash',
       five: [['Morning', 'Final beach session and breakfast.'], ['Midday', 'Pack up and say goodbye to the suite.'], ['By 4:00 PM', 'Return the minivan at FLL.'], ['6:15 PM', 'Delta 1148 departs FLL; home at MSP at 9:15 PM.']],
       six: [['Thu, Mar 25', 'Bonus day: beach morning, another side trip, pool time and a sunset stroll.'], ['Fri, Mar 26', 'Final beach session, pack up and return the van.'], ['Later', 'Fly home. The Friday flight isn’t booked, so times are TBD.']],
@@ -999,18 +1010,6 @@
       rating: { s: 4.7, n: '2.2k reviews', src: 'Airial', url: 'https://airial.travel/attractions/united-states/boynton-beach/arthur-r-marshall-loxahatchee-national-wildlife-refuge-U6EzeuZ3' },
       official: 'https://www.fws.gov/refuge/arthur-r-marshall-loxahatchee', map: 'Arthur R. Marshall Loxahatchee National Wildlife Refuge, 10216 Lee Rd, Boynton Beach, FL',
       photo: 'Loxahatchee_boardwalk.jpg', credit: 'Wikimedia Commons', pos: 'center 40%' },
-    { id: 'snorkel', cat: 'water', icon: '🤿', title: 'Snorkel a replica shipwreck trail', place: 'Lauderdale-by-the-Sea, Datura Ave', drive: '~20 min', cost: '$ low cost',
-      desc: 'Swim from the Datura Avenue beach to the Shipwreck Snorkel Trail, an artificial reef shaped like a wreck in about 10 feet of water, with natural reefs close by. We bring our own masks and rent a $10 dive flag (Florida requires one).',
-      fun: 'Tropical fish and maybe a sea turtle, steps from the beach. Best for confident swimmers on a calm day.',
-      rating: { s: 4.5, n: '13 reviews', src: 'Tripadvisor' },
-      official: 'https://www.discoverlbts.com/diving-snorkeling/', map: 'Datura Ave and El Mar Dr, Lauderdale-By-The-Sea, FL',
-      photo: 'Enjoying_the_Beach_at_Lauderdale-by-the-Sea_Florida_01.jpg', credit: 'Wikimedia Commons', caption: 'The beach at Lauderdale-by-the-Sea' },
-    { id: 'paddle', cat: 'water', icon: '🛶', title: 'Kayak a hidden lagoon', place: 'Hugh Taylor Birch State Park', drive: '~15 min', cost: '$6/van entry',
-      desc: 'Paddle the calm freshwater lagoon in a leafy state park between the Intracoastal and the ocean. Kayak rentals are at The Grove inside the park, priced separately.',
-      fun: 'Everyone gets a paddle. Watch for iguanas, turtles and herons along the banks.',
-      rating: { s: 4.2, n: '330+ reviews', src: 'Expedia', url: 'https://www.expedia.com/Hugh-Taylor-Birch-State-Park-Fort-Lauderdale.d6063575.Vacation-Attraction' },
-      official: 'https://www.floridastateparks.org/parks-and-trails/hugh-taylor-birch-state-park', map: 'Hugh Taylor Birch State Park, 3109 E Sunrise Blvd, Fort Lauderdale, FL',
-      photo: 'Aerial_view_of_the_Intracoastal_Waterway_and_Hugh_Taylor_Birch_State_Park_in_Fort_Lauderdale_Florida_by_Don_Ramey_Logan.jpg', credit: 'Don Ramey Logan' },
     { id: 'flamingo', cat: 'nature', icon: '🦩', title: 'Flamingos up close', place: 'Flamingo Gardens, Davie', drive: '~30 min', cost: '$$ admission',
       desc: 'A wildlife sanctuary and botanical garden with flamingos, a walk-through aviary and rescued Florida animals. A narrated tram tour covers the grounds.',
       fun: 'Pink flamingos, a free-flight aviary and shady jungle paths.',
@@ -1029,10 +1028,10 @@
     { id: 'woods', cat: 'nature', icon: '🦋', title: 'Secret Woods butterfly trail', place: 'Secret Woods Nature Center', drive: '~15 min', cost: 'Free',
       desc: 'A 3,200-foot shaded boardwalk through mangroves and cypress, plus a butterfly garden. A cool, quiet break on a hot afternoon.',
       fun: 'Butterflies, crabs and birds on a trail that feels like a jungle in the middle of the city.',
-      rating: null, map: 'Secret Woods Nature Center, 2701 W State Road 84, Fort Lauderdale, FL',
+      rating: null, official: 'https://floridahikes.com/secretwoods/', officialLabel: 'Trail guide', map: 'Secret Woods Nature Center, 2701 W State Road 84, Fort Lauderdale, FL',
       photo: 'Danaus_eresimus_Secret_Woods.JPG', credit: 'Korall', caption: 'A soldier butterfly at Secret Woods' }
   ];
-  var TCATS = { nature: 'Wildlife & nature', water: 'On the water', town: 'Town & treats' };
+  var TCATS = { nature: 'Wildlife & nature', town: 'Town & treats' };
   var MAXV = 3, tripFilter = 'all';
   var votes = store.get('votes', null, function (v) { return isArr(v) && v.length === 6 && v.every(isStrArr); }) || [[], [], [], [], [], []];
   var ids = TRIPS.map(function (t) { return t.id; });
@@ -1041,7 +1040,7 @@
   function votersOf(id) { var o = []; votes.forEach(function (l, i) { if (l.indexOf(id) > -1) o.push(i); }); return o; }
   function buildTrips() {
     var f = $('tripFilters');
-    [['all', 'All 7']].concat(Object.keys(TCATS).map(function (k) { return [k, TCATS[k]]; })).forEach(function (c, i) {
+    [['all', 'All 5']].concat(Object.keys(TCATS).map(function (k) { return [k, TCATS[k]]; })).forEach(function (c, i) {
       f.appendChild(el('button', { type: 'button', class: 'chip', 'aria-pressed': String(i === 0), text: c[1], onclick: function (e) { f.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); e.currentTarget.setAttribute('aria-pressed', 'true'); tripFilter = c[0]; renderTrips(); } }));
     });
     $('resetVotes').addEventListener('click', function () {
@@ -1085,12 +1084,12 @@
       box.appendChild(el('article', { class: 'trip' },
         el('div', { class: 'trip-photo' }, el('span', { class: 'fb', 'aria-hidden': 'true', text: t.icon }), img,
           el('div', { class: 'pills' }, el('span', { text: t.cost }), el('span', { text: '🚐 ' + t.drive }))),
-        el('p', { class: 'credit' }, (t.caption ? t.caption + '. ' : '') + 'Photo: ', el('a', { href: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(t.photo), target: '_blank', rel: 'noopener noreferrer', text: t.credit + ' / Wikimedia Commons' })),
+        el('p', { class: 'credit' }, (t.caption ? t.caption + '. ' : '') + 'Photo: ', el('a', { href: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(t.photo), target: '_blank', rel: 'noopener noreferrer', text: t.credit === 'Wikimedia Commons' ? 'Wikimedia Commons' : t.credit + ' / Wikimedia Commons' })),
         el('div', { class: 'trip-body' },
           el('h3', { text: t.title }), el('p', { class: 'muted', style: 'font-weight:700;color:var(--muted);margin-top:-6px', text: t.place }),
           ratingRow, el('p', { text: t.desc }), el('p', { class: 'fun', text: t.fun }),
           el('div', { class: 'trip-links' },
-            t.official ? el('a', { href: t.official, target: '_blank', rel: 'noopener noreferrer', text: 'Official site' }) : null,
+            t.official ? el('a', { href: t.official, target: '_blank', rel: 'noopener noreferrer', text: t.officialLabel || 'Official site' }) : null,
             el('a', { href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(t.map), target: '_blank', rel: 'noopener noreferrer', text: 'Map' })),
           el('div', { class: 'vote-row' },
             el('div', { class: 'voters-mini', 'aria-label': who.length ? 'Voted: ' + who.map(function (i) { return PEOPLE[i]; }).join(', ') : 'No votes yet' },
@@ -1104,12 +1103,11 @@
     else { if (mine.length >= MAXV) { toast(PEOPLE[voter] + ' has used all 3 votes. Tap a ✓ to swap one.'); if (btn) { btn.classList.remove('bounce'); void btn.offsetWidth; btn.classList.add('bounce'); } return; }
       mine.push(id); toast(PEOPLE[voter] + ' voted for ' + t.title + '!'); }
     store.set('votes', votes); renderVoters(); renderPodium(); renderTrips();
-    var nb = document.querySelector('#trips .vote-btn[aria-pressed="' + (at === -1) + '"]');
     var cards = document.querySelectorAll('#trips .trip'); cards.forEach(function (c) { var h = c.querySelector('h3'); if (h && h.textContent === t.title) { var b = c.querySelector('.vote-btn'); b.classList.add('bounce'); b.focus({ preventScroll: true }); } });
   }
 
   /* ---------- readiness checklist ---------- */
-  var READY = [['masks', 'Snorkel masks'], ['blanket', 'Sand-free beach blanket'], ['sunscreen', 'Reef-safe sunscreen'], ['kcups', 'Favorite K-Cups (and decaf)'],
+  var READY = [['blanket', 'Sand-free beach blanket'], ['sunscreen', 'Reef-safe sunscreen'], ['kcups', 'Favorite K-Cups (and decaf)'],
     ['eko', '4th-grade Every Kid Outdoors pass, if eligible'], ['apps', 'Delta and Budget apps downloaded'], ['overnight', 'Overnight bags packed for Night 1'],
     ['swim', 'Swimsuits for everyone'], ['shades', 'Sunglasses and hats'], ['chargers', 'Chargers and earbuds']];
   var ready = store.get('ready', {}, function (v) { return v && typeof v === 'object' && !isArr(v); });
@@ -1238,6 +1236,9 @@
     var so = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === e.target.id); }); }); }, { rootMargin: '-45% 0px -50% 0px' });
     Object.keys(links).forEach(function (k) { so.observe($(k)); });
   }
+
+  /* returning visitor who already revealed: build everything now that all data is defined */
+  if (html.classList.contains('revealed')) { applyRevealedText(); initRevealedUI(); $('arcDraw').style.strokeDasharray = 'none'; $('plane').setAttribute('transform', 'translate(600,120) rotate(40)'); }
 })();
 </script>
 </body>
