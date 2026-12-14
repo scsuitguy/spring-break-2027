@@ -397,6 +397,12 @@
   footer.finale p{color:#cbd5e1;margin-top:var(--s3)}
   footer.finale .sun{width:120px;height:60px;border-radius:120px 120px 0 0;background:linear-gradient(180deg,#fdba74,#f97316);margin:0 auto var(--s4)}
 
+  /* sync status */
+  .sync-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#cbd5e1;margin-right:6px;vertical-align:1px}
+  html.sync-live .sync-dot{background:var(--green)}
+  html.sync-off .sync-dot{background:var(--coral)}
+  .code-form{margin-top:var(--s3);background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3) var(--s4)}
+  .code-form label{font-weight:700;font-size:.92rem}
   /* rainy day */
   .rain-flag{background:#e0e7ff;color:#3730a3}
   .rainy{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
@@ -607,14 +613,18 @@
         <div class="podium" id="podium" aria-live="polite"></div>
         <div class="chips" role="group" aria-label="Filter side trips" id="tripFilters"></div>
         <div class="trips" id="trips"></div>
-        <p class="side-note">Votes save in this browser only and don’t sync between phones. Pass one device around for the family vote. <button type="button" class="linkbtn" id="resetVotes">Reset all votes</button></p>
+        <p class="side-note"><span class="sync-dot" aria-hidden="true"></span><span data-sync>Votes save on this device only.</span> <button type="button" class="linkbtn" id="resetVotes">Reset all votes</button></p>
+        <form class="code-form" id="codeForm" hidden autocomplete="off">
+          <label for="codeInput">Enter the family code to sync votes and checklists</label>
+          <div class="addrow"><input id="codeInput" type="text" inputmode="numeric" maxlength="20"><button class="btn btn-coral btn-sm" type="submit">Unlock</button></div>
+        </form>
       </div>
       <aside class="reveal" aria-labelledby="readyTitle">
         <div class="ready">
           <h3 id="readyTitle">Trip readiness</h3>
           <div class="meter"><div class="track" aria-hidden="true"><i id="readyBar"></i></div><b id="readyPct">0%</b></div>
           <ul class="checks" id="readyList"></ul>
-          <p class="store-note">Checks save in this browser only.</p>
+          <p class="store-note"><span class="sync-dot" aria-hidden="true"></span><span data-sync>Checks save on this device only.</span></p>
         </div>
       </aside>
     </div>
@@ -732,6 +742,7 @@
         <div class="pcard" style="grid-column:1/-1">
           <h4>Parent to-dos</h4>
           <ul class="checks" id="parentList"></ul>
+          <p class="store-note"><span class="sync-dot" aria-hidden="true"></span><span data-sync>Checks save on this device only.</span></p>
           <div class="row-actions"><button type="button" class="linkbtn" id="resealBtn2">Re-seal the boarding pass for a fresh reveal</button></div>
         </div>
       </div>
@@ -768,6 +779,12 @@
   function $(id) { return document.getElementById(id); }
 
   /* ---------- storage ---------- */
+  /* =========== FAMILY SYNC (Google Sheet) ===========
+     Paste your Apps Script web-app URL (it ends in /exec) between the quotes below.
+     Leave it empty to keep votes and checklists on each device only. */
+  var SYNC_URL = 'https://script.google.com/macros/s/AKfycbx3UUpvxfzPY6HGt9cMLLZpKECeozNa9wvTXYxbr8eCNmoHKZBkB1oYUh0rP-bdUyk/exec';
+  /* ================================================== */
+
   var NS = 'sb27.';
   var canStore = (function () { try { localStorage.setItem(NS + 't', '1'); localStorage.removeItem(NS + 't'); return true; } catch (e) { return false; } })();
   var store = {
@@ -1119,8 +1136,8 @@
     $('resetVotes').addEventListener('click', function () {
       var before = votes.map(function (l) { return l.slice(); });
       if (!before.some(function (l) { return l.length; })) { toast('No votes yet.'); return; }
-      votes = [[], [], [], [], [], []]; store.set('votes', votes); renderVoting();
-      toast('All votes cleared.', { action: 'Undo', onAction: function () { votes = before; store.set('votes', votes); renderVoting(); } });
+      votes = [[], [], [], [], [], []]; store.set('votes', votes); renderVoting(); syncPush({ action: 'setVotes', votes: votesObj(votes) });
+      toast('All votes cleared.', { action: 'Undo', onAction: function () { votes = before; store.set('votes', votes); renderVoting(); syncPush({ action: 'setVotes', votes: votesObj(votes) }); } });
     });
     renderVoting();
   }
@@ -1177,6 +1194,7 @@
     else { if (mine.length >= MAXV) { toast(PEOPLE[voter] + ' has used all 3 votes. Tap a ✓ to swap one.'); if (btn) { btn.classList.remove('bounce'); void btn.offsetWidth; btn.classList.add('bounce'); } return; }
       mine.push(id); toast(PEOPLE[voter] + ' voted for ' + t.title + '!'); }
     store.set('votes', votes); renderVoters(); renderPodium(); renderTrips();
+    syncPush({ action: 'vote', person: PEOPLE[voter], trip: id, on: at === -1 });
     var cards = document.querySelectorAll('#trips .trip'); cards.forEach(function (c) { var h = c.querySelector('h3'); if (h && h.textContent === t.title) { var b = c.querySelector('.vote-btn'); b.classList.add('bounce'); b.focus({ preventScroll: true }); } });
   }
 
@@ -1198,7 +1216,7 @@
     { em: '🕹️', name: 'Off The Wall Gamezone', place: 'Davie, 9130 W State Rd 84', drive: '~25 min', cost: 'Pay per game',
       d: 'A family arcade and game center with a card you load with credits, plus prize tickets to cash in.',
       tip: 'Open Mon–Thu noon–10 PM, Fri noon–11 PM, Sat 10 AM–11 PM, Sun 10 AM–9 PM.',
-      rating: { s: 4.7, n: '1,544 reviews', src: 'Groupon' }, site: null, map: 'Off The Wall Gamezone, 9130 W State Rd 84, Davie, FL 33324' },
+      rating: { s: 4.7, n: '1,544 reviews', src: 'Groupon' }, site: 'https://www.offthewallgamezone.com/at/davie', map: 'Off The Wall Gamezone, 9130 W State Rd 84, Davie, FL 33324' },
     { em: '🍿', name: 'Regal Dania Pointe', place: '128 Sunset Dr, Dania Beach', drive: '~15 min', cost: 'Tuesday deal ~$5–8',
       d: 'A newer theater with a 4DX auditorium (moving seats and weather effects), a ScreenX wraparound screen, RPX and VIP recliners.',
       tip: 'Discount Tuesday falls on Tue, Mar 23. Join Regal Crown Club (free) for Value Day tickets and 50% off popcorn.',
@@ -1225,22 +1243,23 @@
     ['eko', '4th-grade Every Kid Outdoors pass, if eligible'], ['apps', 'Delta and Budget apps downloaded'], ['overnight', 'Overnight bags packed for Night 1'],
     ['swim', 'Swimsuits for everyone'], ['shades', 'Sunglasses and hats'], ['chargers', 'Chargers and earbuds']];
   var ready = store.get('ready', {}, function (v) { return v && typeof v === 'object' && !isArr(v); });
-  function checkItem(key, label, state, save, after) {
+  function checkItem(key, label, state, save, after, list) {
     var b = el('button', { type: 'button', class: 'check', role: 'checkbox', 'aria-checked': String(state[key] === true) },
       el('span', { class: 'box', 'aria-hidden': 'true' }, svgCheck()), el('span', { class: 'lbl', text: label }));
-    b.addEventListener('click', function () { state[key] = !(state[key] === true); b.setAttribute('aria-checked', String(state[key])); save(); after && after(); });
+    b.addEventListener('click', function () { state[key] = !(state[key] === true); b.setAttribute('aria-checked', String(state[key])); save(); after && after(); if (list) syncPush({ action: 'check', list: list, item: key, done: state[key] }); });
     return el('li', null, b);
   }
   function svgCheck() { var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path'); s.setAttribute('viewBox', '0 0 16 16'); p.setAttribute('d', 'M3 8.5l3.2 3L13 4.5'); s.appendChild(p); return s; }
-  function buildReady() {
-    var ul = $('readyList');
-    READY.forEach(function (r) { ul.appendChild(checkItem(r[0], r[1], ready, function () { store.set('ready', ready); }, meter)); });
-    meter();
+  function buildReady() { renderReady(); }
+  function renderReady() {
+    var ul = $('readyList'); ul.textContent = '';
+    READY.forEach(function (r) { ul.appendChild(checkItem(r[0], r[1], ready, function () { store.set('ready', ready); }, function () { meter(true); }, 'ready')); });
+    meter(false);
   }
-  function meter() {
+  function meter(fromTap) {
     var n = READY.filter(function (r) { return ready[r[0]] === true; }).length, pct = Math.round(n / READY.length * 100);
     $('readyBar').style.width = pct + '%'; $('readyPct').textContent = pct + '%';
-    if (pct === 100) toast('Trip readiness: 100%. Florida, here we come!');
+    if (fromTap && pct === 100) toast('Trip readiness: 100%. Florida, here we come!');
   }
 
   /* ---------- food & supplies ---------- */
@@ -1329,15 +1348,90 @@
     ['autoslash', 'Submit the direct Budget confirmation to autoslash.com/track (optional Alamo Pay Later backup for Mar 20–26)'],
     ['delta', 'Through Jan 10, 2027: watch Delta Friday (Mar 26) return prices'], ['carcheck', 'Mid-to-late Jan 2027: quick check of budget.com (via Rakuten) and alamo.com for minivan dips'],
     ['decide', 'By Feb 5, 2027: decide 5 vs. 6 nights and cancel the car placeholder we don’t need']];
+  var ptodo = store.get('ptodo', {}, function (v) { return v && typeof v === 'object' && !isArr(v); });
+  function renderPtodo() {
+    var ul = $('parentList'); ul.textContent = '';
+    PTODO.forEach(function (t) { ul.appendChild(checkItem(t[0], t[1], ptodo, function () { store.set('ptodo', ptodo); }, null, 'ptodo')); });
+  }
   function buildParents() {
-    var p = store.get('ptodo', {}, function (v) { return v && typeof v === 'object' && !isArr(v); }), ul = $('parentList');
-    PTODO.forEach(function (t) { ul.appendChild(checkItem(t[0], t[1], p, function () { store.set('ptodo', p); })); });
+    renderPtodo();
     ['refDelta', 'refBudget'].forEach(function (id) {
       var i = $(id); i.value = store.get('ref.' + id, '', function (v) { return typeof v === 'string'; });
       i.addEventListener('change', function () { var v = i.value.trim(); i.value = v; if (v) store.set('ref.' + id, v); else store.raw('ref.' + id, null); toast(v ? 'Saved in this browser.' : 'Cleared.'); });
     });
     document.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { var i = $(b.getAttribute('data-copy')), v = i.value.trim(); if (!v) { toast('Enter the ' + b.getAttribute('data-name') + ' first.'); i.focus(); return; } copyText(v).then(function (ok) { toast(ok ? b.getAttribute('data-name') + ' copied.' : 'Couldn’t copy here.'); }); }); });
     $('clearRefs').addEventListener('click', function () { store.raw('ref.refDelta', null); store.raw('ref.refBudget', null); $('refDelta').value = ''; $('refBudget').value = ''; toast('Saved codes removed.'); });
+  }
+
+
+  /* ---------- family sync through the Google Sheet ---------- */
+  var SY = { pending: store.get('pending', [], isArr), busy: false, again: false, code: store.get('code', '', function (v) { return typeof v === 'string'; }) };
+  function votesObj(v) { var o = {}; PEOPLE.forEach(function (p, i) { o[p] = v[i].slice(); }); return o; }
+  function setSync(state) {
+    html.classList.remove('sync-live', 'sync-off');
+    var text = 'Saves on this device only.';
+    if (SYNC_URL && state === 'live') { html.classList.add('sync-live'); text = 'Synced live with the family Google Sheet.'; }
+    else if (SYNC_URL && state === 'off') { html.classList.add('sync-off'); text = 'Can’t reach the family Sheet right now. Saved on this phone; it will sync when it reconnects.'; }
+    else if (SYNC_URL && state === 'code') { html.classList.add('sync-off'); text = 'Enter the family code in Side trips to sync.'; }
+    else if (SYNC_URL) text = 'Connecting to the family Sheet…';
+    document.querySelectorAll('[data-sync]').forEach(function (n) { n.textContent = text; });
+  }
+  function cleanChecks(obj, list) { var o = {}; list.forEach(function (r) { if (obj && obj[r[0]] === true) o[r[0]] = true; }); return o; }
+  function applyRemote(st) {
+    if (!st || !st.votes || !st.checks) return;
+    var nv = PEOPLE.map(function (p) { var l = isArr(st.votes[p]) ? st.votes[p] : []; return l.filter(function (x, i, a) { return ids.indexOf(x) > -1 && a.indexOf(x) === i; }).slice(0, MAXV); });
+    var nr = cleanChecks(st.checks.ready, READY), np = cleanChecks(st.checks.ptodo, PTODO);
+    var vChanged = JSON.stringify(nv) !== JSON.stringify(votes);
+    var rChanged = JSON.stringify(nr) !== JSON.stringify(cleanChecks(ready, READY));
+    var pChanged = JSON.stringify(np) !== JSON.stringify(cleanChecks(ptodo, PTODO));
+    if (vChanged) { votes = nv; store.set('votes', votes); if (built) renderVoting(); }
+    if (rChanged) { ready = nr; store.set('ready', ready); if (built) renderReady(); }
+    if (pChanged) { ptodo = np; store.set('ptodo', ptodo); if (built) renderPtodo(); }
+  }
+  function needCode() { setSync('code'); var f = $('codeForm'); if (f) f.hidden = false; }
+  function postOp(op) {
+    var body = {}; Object.keys(op).forEach(function (k) { body[k] = op[k]; }); body.code = SY.code;
+    return fetch(SYNC_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+  }
+  function flush() {
+    if (!SYNC_URL) return;
+    if (SY.busy) { SY.again = true; return; }
+    if (!SY.pending.length) { pull(); return; }
+    SY.busy = true;
+    var op = SY.pending[0];
+    postOp(op).then(function (res) {
+      SY.busy = false;
+      if (!res || res.error === 'code') { needCode(); return; }
+      SY.pending.shift(); store.set('pending', SY.pending);
+      if (!res.ok && res.error === 'max') toast(op.person + ' already has 3 votes saved. Tap a ✓ to swap one.');
+      setSync('live');
+      if (SY.pending.length || SY.again) { SY.again = false; flush(); return; }
+      applyRemote(res.state);
+    }, function () { SY.busy = false; setSync('off'); });
+  }
+  function pull() {
+    if (!SYNC_URL || SY.busy) return;
+    SY.busy = true;
+    fetch(SYNC_URL + (SYNC_URL.indexOf('?') > -1 ? '&' : '?') + 'action=state&code=' + encodeURIComponent(SY.code)).then(function (r) { return r.json(); }).then(function (res) {
+      SY.busy = false;
+      if (res && res.error === 'code') { needCode(); return; }
+      if (res && res.ok) { setSync('live'); if (!SY.pending.length) applyRemote(res.state); else flush(); }
+    }, function () { SY.busy = false; setSync('off'); });
+  }
+  function syncPush(op) {
+    if (!SYNC_URL) return;
+    SY.pending.push(op); store.set('pending', SY.pending); flush();
+  }
+  function startSync() {
+    setSync(SYNC_URL ? 'connecting' : 'local');
+    if (!SYNC_URL) return;
+    $('codeForm').addEventListener('submit', function (e) {
+      e.preventDefault(); SY.code = $('codeInput').value.trim(); store.set('code', SY.code);
+      $('codeForm').hidden = true; setSync('connecting'); flush();
+    });
+    flush();
+    setInterval(function () { if (!document.hidden) flush(); }, 20000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) flush(); });
   }
 
   /* ---------- scroll reveals + active nav ---------- */
@@ -1354,6 +1448,7 @@
   /* returning visitor who already revealed: build everything now that all data is defined */
   sizePass();
   if (html.classList.contains('revealed')) { applyRevealedText(); initRevealedUI(); sizePass(); $('arcDraw').style.strokeDasharray = 'none'; $('plane').setAttribute('transform', 'translate(600,120) rotate(40)'); }
+  startSync();
 })();
 </script>
 </body>
