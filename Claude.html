@@ -397,6 +397,20 @@
   footer.finale p{color:#cbd5e1;margin-top:var(--s3)}
   footer.finale .sun{width:120px;height:60px;border-radius:120px 120px 0 0;background:linear-gradient(180deg,#fdba74,#f97316);margin:0 auto var(--s4)}
 
+  /* rainy day */
+  .rain-flag{background:#e0e7ff;color:#3730a3}
+  .rainy{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+  .rcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column}
+  .rhead{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s4) var(--s4) var(--s3);background:linear-gradient(135deg,#e0e7ff,#e0f2fe)}
+  .rhead .em{font-size:2.2rem;line-height:1}
+  .rhead .pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+  .rhead .pills span{background:#fff;color:var(--ink);font-weight:800;font-size:.78rem;padding:4px 10px;border-radius:var(--pill)}
+  .rbody{padding:var(--s3) var(--s4) var(--s4);display:flex;flex-direction:column;gap:10px;flex:1}
+  .rbody h3{font-size:1.4rem;font-stretch:76%;font-weight:900}
+  .rbody p{color:var(--ink2);font-size:.97rem}
+  .rbody .tipline{background:#fef3c7;color:#78350f;border-radius:var(--r-sm);padding:8px 12px;font-size:.92rem;font-weight:650}
+  .rbody .trip-links{margin-top:auto}
+
   /* toasts */
   #toasts{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:250;display:grid;gap:8px;width:min(92vw,420px);pointer-events:none}
   .toast{pointer-events:auto;background:var(--ink);color:#fff;border-radius:14px;padding:11px 10px 11px 16px;display:flex;gap:10px;align-items:center;font-weight:650;font-size:.95rem;box-shadow:0 18px 40px -12px rgba(2,6,23,.6);animation:fadein .25s ease both}
@@ -425,6 +439,7 @@
       <a href="#resort">Resort</a>
       <a href="#plan">Game plan</a>
       <a href="#sidetrips">Side trips</a>
+      <a href="#rainy">Rainy day</a>
       <a href="#food">Food</a>
     </div>
     <div class="cd-pill" role="timer" aria-live="off" aria-label="Countdown to departure">
@@ -603,6 +618,18 @@
         </div>
       </aside>
     </div>
+  </div>
+</section>
+
+<!-- =============== RAINY DAY =============== -->
+<section id="rainy" class="block" aria-labelledby="rainyTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="optional-flag rain-flag">Backup plans, nothing booked</span>
+      <h2 id="rainyTitle">Rainy day? We’ve got backups</h2>
+      <p>Florida storms usually pass quickly, but if one parks over us, here are five indoor ideas. We’ll pick on the day.</p>
+    </div>
+    <div class="rainy reveal" id="rainyGrid"></div>
   </div>
 </section>
 
@@ -925,7 +952,7 @@
 
   /* ---------- everything below the hero is built after the reveal ---------- */
   var built = false;
-  function initRevealedUI() { if (built) return; built = true; buildBento(); buildPlan(); buildTrips(); buildReady(); buildFood(); buildParents(); observe(); }
+  function initRevealedUI() { if (built) return; built = true; buildBento(); buildPlan(); buildTrips(); buildRainy(); buildReady(); buildFood(); buildParents(); observe(); }
 
   /* ---------- bento + lightbox ---------- */
   var PHOTOS = [
@@ -1032,25 +1059,31 @@
       rating: { s: 4.4, n: '3,241 reviews', src: 'Tripadvisor', url: 'https://www.tripster.com/detail/everglades-tour-weston' },
       official: 'https://evergladestours.com/', map: 'Sawgrass Recreation Park, 1006 N US Highway 27, Weston, FL',
       photo: 'Everglades-airboat.jpg', credit: 'Cacophony', caption: 'An Everglades airboat tour' },
-    { id: 'snorkel', cat: 'water', icon: '🤿', title: 'Guided reef snorkel with a local', place: 'Snorkel with Mike, Lauderdale-by-the-Sea', drive: '~20 min', cost: 'Price: check listing',
+    { id: 'snorkel', cat: 'water', icon: '🤿', title: 'Guided reef snorkel with a local', place: 'Snorkel with Mike, Lauderdale-by-the-Sea', drive: '~20 min', cost: '$$ $65/person',
       desc: 'A 2-hour small-group snorkel (max 8) on the reef off Lauderdale-by-the-Sea. The guide points out turtles, stingrays and tropical fish, and snorkel gear is included. The listing says ages 8–70.',
       fun: 'A guide who knows where the sea turtles hang out. Swimmers only, on a calm day.',
       rating: { s: 5.0, n: '36 reviews', src: 'Tripadvisor', url: 'https://www.tripadvisor.com/AttractionProductReview-g34381-d26247144-Guided_Snorkel_Experience_in_Fort_Lauderdale-Lauderdale_By_The_Sea_Broward_County_F.html' },
       book: 'https://www.tripadvisor.com/AttractionProductReview-g34381-d26247144-Guided_Snorkel_Experience_in_Fort_Lauderdale-Lauderdale_By_The_Sea_Broward_County_F.html', map: 'Lauderdale-By-The-Sea, FL',
-      photo: "Lauderdale_By_The_Sea_-_Anglin's_Pier_9_of_9_(50661033743).jpg", credit: 'Rob Olivera', caption: 'Lauderdale-by-the-Sea' },
+      photo: 'Underwater_portrait_of_a_female_snorkeler.jpg', credit: 'Wikimedia Commons', caption: 'A snorkeler underwater', pos: 'center 30%' },
     { id: 'raccoon', cat: 'water', icon: '🦝', title: 'Private boat to Raccoon Island & sandbar', place: 'Dolphin Water Sport, Miami Beach', drive: '~40 min (est.)', cost: '$$$ from $150/group',
       desc: 'Our own private boat (up to 6, which is exactly us) to Raccoon Island, where wild raccoons live, then a shallow sandbar to swim and snorkel. 2 or 4 hours. Snorkel gear, water and life jackets included; the captain’s fee of $50/hour is extra.',
       fun: 'Raccoons on a tropical island, a sandbar in the middle of the bay, and the whole boat to ourselves.',
       rating: { s: 4.8, n: '103 reviews', src: 'Tripadvisor', url: 'https://www.tripadvisor.com/AttractionProductReview-g34438-d23720092-Miami_Boat_Tour_to_Raccoon_Island_and_Sandbar_Private_2_or_4_Hr-Miami_Florida.html' },
       book: 'https://www.tripadvisor.com/AttractionProductReview-g34438-d23720092-Miami_Boat_Tour_to_Raccoon_Island_and_Sandbar_Private_2_or_4_Hr-Miami_Florida.html', map: '10800 Collins Ave, Miami Beach, FL 33154',
-      photo: 'Biscayne_Bay_sandbar_North_Miami_-_Haulover.jpg', credit: 'Wikimedia Commons', caption: 'The Haulover sandbar in Biscayne Bay' },
+      photo: 'Raccoon_face_close_up_procyon_lotor.jpg', credit: 'Bill Buchanan, U.S. Fish & Wildlife Service', caption: 'A wild raccoon up close', pos: 'center 35%' },
     { id: 'jungle', cat: 'water', icon: '⛴️', title: 'Jungle Queen riverboat cruise', place: 'Bahia Mar Yachting Center', drive: '~10 min', cost: '$$ ~$31 adult, ~$21 kid',
       desc: 'A 90-minute narrated cruise up the New River, the “Venice of America,” past Millionaire’s Row mansions and giant yachts. Covered decks, restrooms on board. Arrive 45 minutes early; parking is about $13.',
       fun: 'Mansions, megayachts and drawbridges, with a captain telling the stories.',
       rating: { s: 4.0, n: '3,440 reviews', src: 'Tripadvisor' },
       book: 'https://www.travelocity.com/things-to-do/jungle-queen-riverboat-90-minute-narrated-sightseeing-cruise-in-fort-lauderdale.a690067.activity-details', map: 'Jungle Queen Riverboat, 801 Seabreeze Blvd, Fort Lauderdale, FL',
       photo: 'Fort_Lauderdale-harbor.jpg', credit: 'Kolossos', caption: 'Fort Lauderdale’s waterways from the 17th Street Bridge' },
-    { id: 'flamingo', cat: 'nature', icon: '🦩', title: 'Flamingos up close', place: 'Flamingo Gardens, Davie', drive: '~30 min', cost: '$$ admission',
+    { id: 'kayak', cat: 'water', icon: '🛶', title: 'Kayak a calm park lake', place: 'Hugh Taylor Birch State Park', drive: '~15 min', cost: '$ ~$25/kayak/hr + $6/van',
+      desc: 'Rent kayaks at The Grove by the park’s Beach Gate and paddle calm, beginner-friendly Long Lake in a leafy park between the Intracoastal and the ocean. Park open 8 AM to sunset.',
+      fun: 'Everyone gets a paddle. Watch for iguanas, turtles and herons along the banks.',
+      rating: { s: 4.2, n: '330+ reviews', src: 'Expedia', url: 'https://www.expedia.com/Hugh-Taylor-Birch-State-Park-Fort-Lauderdale.d6063575.Vacation-Attraction' },
+      official: 'https://www.floridastateparks.org/HughTaylorBirch', map: 'Hugh Taylor Birch State Park, 3109 E Sunrise Blvd, Fort Lauderdale, FL',
+      photo: 'Aerial_view_of_the_Intracoastal_Waterway_and_Hugh_Taylor_Birch_State_Park_in_Fort_Lauderdale_Florida_by_Don_Ramey_Logan.jpg', credit: 'Don Ramey Logan', caption: 'Hugh Taylor Birch State Park from above' },
+    { id: 'flamingo', cat: 'nature', icon: '🦩', title: 'Flamingos up close', place: 'Flamingo Gardens, Davie', drive: '~30 min', cost: '$$ $24/person',
       desc: 'A wildlife sanctuary and botanical garden with flamingos, a walk-through aviary and rescued Florida animals. A narrated tram tour covers the grounds.',
       fun: 'Pink flamingos, a free-flight aviary and shady jungle paths.',
       rating: { s: 4.4, n: '#1 of 55 in Davie', src: 'Tripadvisor', url: 'https://www.tripadvisor.com/--d289030.html' },
@@ -1080,7 +1113,7 @@
   function votersOf(id) { var o = []; votes.forEach(function (l, i) { if (l.indexOf(id) > -1) o.push(i); }); return o; }
   function buildTrips() {
     var f = $('tripFilters');
-    [['all', 'All 9']].concat(Object.keys(TCATS).map(function (k) { return [k, TCATS[k]]; })).forEach(function (c, i) {
+    [['all', 'All 10']].concat(Object.keys(TCATS).map(function (k) { return [k, TCATS[k]]; })).forEach(function (c, i) {
       f.appendChild(el('button', { type: 'button', class: 'chip', 'aria-pressed': String(i === 0), text: c[1], onclick: function (e) { f.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); e.currentTarget.setAttribute('aria-pressed', 'true'); tripFilter = c[0]; renderTrips(); } }));
     });
     $('resetVotes').addEventListener('click', function () {
@@ -1145,6 +1178,46 @@
       mine.push(id); toast(PEOPLE[voter] + ' voted for ' + t.title + '!'); }
     store.set('votes', votes); renderVoters(); renderPodium(); renderTrips();
     var cards = document.querySelectorAll('#trips .trip'); cards.forEach(function (c) { var h = c.querySelector('h3'); if (h && h.textContent === t.title) { var b = c.querySelector('.vote-btn'); b.classList.add('bounce'); b.focus({ preventScroll: true }); } });
+  }
+
+
+  /* ---------- rainy day ---------- */
+  var RAINY = [
+    { em: '🔐', name: 'Escapology escape rooms', place: 'Beach Place, 17 S Fort Lauderdale Beach Blvd', drive: '~10 min', cost: '~$40–45/person',
+      d: 'A private, themed escape room for just our group: find clues, crack codes and get out before the clock runs out. A game master gives hints if we get stuck. Rooms vary in difficulty, and some have scary themes.',
+      tip: 'Book a family-friendly room ahead online. Open Mon–Thu 12–10 PM, Fri 11 AM–11 PM.',
+      rating: { s: 4.8, n: '1,042 reviews', src: 'Tripadvisor' }, site: 'https://www.escapology.com/fort-lauderdale-fl', map: '17 S Fort Lauderdale Beach Blvd Suite 300, Fort Lauderdale, FL 33316' },
+    { em: '🎣', name: 'Bass Pro Shops', place: 'Dania Beach', drive: '~15 min', cost: 'Free to explore',
+      d: 'A giant outdoor store that’s half museum: a 30,000-gallon aquarium of native fish, indoor waterfalls, wildlife displays and boats to climb around. The Islamorada Fish Company restaurant inside is built around an aquarium.',
+      tip: 'Free to wander. A good pick for a short storm or a rainy lunch.',
+      rating: null, site: 'https://stores.basspro.com/us/fl/dania-beach/200-gulf-stream-way.html', map: '200 Gulf Stream Way, Dania Beach, FL 33004' },
+    { em: '🏎️', name: 'Xtreme Action Park', place: '5300 Powerline Rd, Fort Lauderdale', drive: '~25 min', cost: 'Pay per activity',
+      d: 'Florida’s largest indoor entertainment venue: gas-powered go-karts up to 45 mph on an indoor track, bowling, a ropes course, trampolines, roller skating, laser tag and a huge arcade.',
+      tip: 'Arcade games are half price on Wednesdays. Check go-kart height rules before we go.',
+      rating: { s: 4.6, n: '17k reviews', src: 'Google' }, site: 'https://xtremeactionpark.com/', map: 'Xtreme Action Park, 5300 Powerline Rd, Fort Lauderdale, FL 33309' },
+    { em: '🕹️', name: 'Off The Wall Gamezone', place: 'Davie, 9130 W State Rd 84', drive: '~25 min', cost: 'Pay per game',
+      d: 'A family arcade and game center with a card you load with credits, plus prize tickets to cash in.',
+      tip: 'Open Mon–Thu noon–10 PM, Fri noon–11 PM, Sat 10 AM–11 PM, Sun 10 AM–9 PM.',
+      rating: { s: 4.7, n: '1,544 reviews', src: 'Groupon' }, site: null, map: 'Off The Wall Gamezone, 9130 W State Rd 84, Davie, FL 33324' },
+    { em: '🍿', name: 'Regal Dania Pointe', place: '128 Sunset Dr, Dania Beach', drive: '~15 min', cost: 'Tuesday deal ~$5–8',
+      d: 'A newer theater with a 4DX auditorium (moving seats and weather effects), a ScreenX wraparound screen, RPX and VIP recliners.',
+      tip: 'Discount Tuesday falls on Tue, Mar 23. Join Regal Crown Club (free) for Value Day tickets and 50% off popcorn.',
+      rating: null, site: 'https://www.regmovies.com/theatres/regal-dania-pointe-1474', map: 'Regal Dania Pointe, 128 Sunset Dr, Dania Beach, FL 33004' }
+  ];
+  function buildRainy() {
+    var g = $('rainyGrid');
+    RAINY.forEach(function (r) {
+      var rt = r.rating;
+      g.appendChild(el('article', { class: 'rcard' },
+        el('div', { class: 'rhead' }, el('span', { class: 'em', 'aria-hidden': 'true', text: r.em }), el('div', { class: 'pills' }, el('span', { text: r.cost }), el('span', { text: '🚐 ' + r.drive }))),
+        el('div', { class: 'rbody' },
+          el('h3', { text: r.name }), el('p', { style: 'font-weight:700;color:var(--muted);margin-top:-6px', text: r.place }),
+          rt ? el('div', { class: 'rating' }, el('span', { class: 'stars', 'aria-hidden': 'true', text: '★'.repeat(Math.round(rt.s)) + '☆'.repeat(5 - Math.round(rt.s)) }), rt.s.toFixed(1), el('span', { class: 'src', text: rt.src + ', ' + rt.n })) : null,
+          el('p', { text: r.d }), el('p', { class: 'tipline', text: r.tip }),
+          el('div', { class: 'trip-links' },
+            r.site ? el('a', { href: r.site, target: '_blank', rel: 'noopener noreferrer', text: 'Website' }) : null,
+            el('a', { href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.map), target: '_blank', rel: 'noopener noreferrer', text: 'Map' })))));
+    });
   }
 
   /* ---------- readiness checklist ---------- */
