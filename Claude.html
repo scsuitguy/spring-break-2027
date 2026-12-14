@@ -75,11 +75,11 @@
   /* boarding pass */
   .pass-area{width:min(820px,100%);display:grid;gap:var(--s4);justify-items:center}
   .pass-scene{width:100%;perspective:1600px}
-  .pass{display:grid;transform-style:preserve-3d;transition:transform .9s var(--ease-tear)}
+  .pass{display:grid;transform-style:preserve-3d;transition:transform .9s var(--ease-tear),height .5s var(--ease-tear)}
   .pass.flipped{transform:rotateY(180deg)}
-  .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:var(--r-xl);border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(15,23,42,.45),0 2px 0 rgba(15,23,42,.03);text-align:left}
+  .face{grid-area:1/1;align-self:start;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:var(--r-xl);border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(15,23,42,.45),0 2px 0 rgba(15,23,42,.03);text-align:left}
   .front{display:grid;grid-template-columns:minmax(0,1fr) 150px;overflow:visible}
-  .back{transform:rotateY(180deg);padding:var(--s5) var(--s6) var(--s6);display:flex;flex-direction:column;gap:var(--s4)}
+  .back{visibility:hidden;transform:rotateY(180deg);padding:var(--s5) var(--s6) var(--s6);display:flex;flex-direction:column;gap:var(--s4)}
   .pass-main{padding:var(--s5) var(--s6) var(--s5);min-width:0;display:flex;flex-direction:column}
   .pass-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);font-weight:700;color:var(--muted);font-size:.9rem}
   .pass-top b{color:var(--ink)}
@@ -821,6 +821,7 @@
     $('paxName').textContent = n; $('backName').textContent = n;
     $('chalLabel').textContent = n + '’s secret trip challenge';
     $('chalText').textContent = CHALLENGES[chal[pax] % CHALLENGES.length];
+    if (typeof sizePass === 'function') sizePass();
   }
   $('newChal').addEventListener('click', function () {
     var cur = chal[pax], next = cur;
@@ -876,7 +877,7 @@
     store.raw('revealed', '1');
     setTimeout(function () {
       html.classList.remove('sealed'); html.classList.add('revealed');
-      applyRevealedText(); initRevealedUI(); confetti();
+      applyRevealedText(); initRevealedUI(); confetti(); sizePass();
       setTimeout(flyPlane, 250);
       toast('Surprise! We’re going to Fort Lauderdale! 🌴');
       $('flipBtn').focus({ preventScroll: true });
@@ -885,7 +886,8 @@
   $('tearBtn').addEventListener('click', reveal);
   function reseal() {
     store.raw('revealed', null);
-    $('pass').classList.remove('flipped'); $('passFront').classList.remove('torn');
+    $('pass').classList.remove('flipped'); $('passFront').classList.remove('torn'); $('passBack').style.visibility = 'hidden'; $('passFront').style.visibility = 'visible';
+    setTimeout(sizePass, 0);
     html.classList.remove('revealed'); html.classList.add('sealed');
     $('destCode').textContent = '???'; $('destCity').textContent = 'Somewhere warm';
     document.title = 'Stanley Family Spring Break 2027: Boarding Soon';
@@ -896,9 +898,23 @@
   $('replayBtn').addEventListener('click', reseal);
   $('resealBtn2').addEventListener('click', function () { $('parentDrawer').open = false; reseal(); });
 
+  /* keep the card exactly as tall as the side that's showing */
+  var flipTimer;
+  function sizePass() {
+    var pass = $('pass'), on = pass.classList.contains('flipped');
+    pass.style.height = (on ? $('passBack') : $('passFront')).offsetHeight + 'px';
+  }
+  window.addEventListener('resize', sizePass);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizePass);
+  window.addEventListener('load', sizePass);
+
   /* flip */
   function setFlip(on) {
+    clearTimeout(flipTimer);
+    $('passBack').style.visibility = 'visible'; $('passFront').style.visibility = 'visible';
+    flipTimer = setTimeout(function () { (on ? $('passFront') : $('passBack')).style.visibility = 'hidden'; }, reduced ? 0 : 900);
     $('pass').classList.toggle('flipped', on);
+    sizePass();
     $('flipBtn').setAttribute('aria-pressed', String(on));
     $('passBack').setAttribute('aria-hidden', String(!on));
     $('passFront').setAttribute('aria-hidden', String(on));
@@ -1010,6 +1026,30 @@
       rating: { s: 4.7, n: '2.2k reviews', src: 'Airial', url: 'https://airial.travel/attractions/united-states/boynton-beach/arthur-r-marshall-loxahatchee-national-wildlife-refuge-U6EzeuZ3' },
       official: 'https://www.fws.gov/refuge/arthur-r-marshall-loxahatchee', map: 'Arthur R. Marshall Loxahatchee National Wildlife Refuge, 10216 Lee Rd, Boynton Beach, FL',
       photo: 'Loxahatchee_boardwalk.jpg', credit: 'Wikimedia Commons', pos: 'center 40%' },
+    { id: 'airboat', cat: 'nature', icon: '💨', title: 'Everglades airboat ride', place: 'Sawgrass Recreation Park, Weston', drive: '~30 min', cost: '$$ ~$27–31/adult',
+      desc: 'A 30–40 minute guided airboat ride across the Everglades “river of grass,” plus the park’s Alligator & Reptile Exhibit. Plan about 2 hours total. Tours leave every 20–30 minutes, 9 AM–5 PM.',
+      fun: 'A giant fan, real speed across the sawgrass, and gators in the wild.',
+      rating: { s: 4.4, n: '3,241 reviews', src: 'Tripadvisor', url: 'https://www.tripster.com/detail/everglades-tour-weston' },
+      official: 'https://evergladestours.com/', map: 'Sawgrass Recreation Park, 1006 N US Highway 27, Weston, FL',
+      photo: 'Everglades-airboat.jpg', credit: 'Cacophony', caption: 'An Everglades airboat tour' },
+    { id: 'snorkel', cat: 'water', icon: '🤿', title: 'Guided reef snorkel with a local', place: 'Snorkel with Mike, Lauderdale-by-the-Sea', drive: '~20 min', cost: 'Price: check listing',
+      desc: 'A 2-hour small-group snorkel (max 8) on the reef off Lauderdale-by-the-Sea. The guide points out turtles, stingrays and tropical fish, and snorkel gear is included. The listing says ages 8–70.',
+      fun: 'A guide who knows where the sea turtles hang out. Swimmers only, on a calm day.',
+      rating: { s: 5.0, n: '36 reviews', src: 'Tripadvisor', url: 'https://www.tripadvisor.com/AttractionProductReview-g34381-d26247144-Guided_Snorkel_Experience_in_Fort_Lauderdale-Lauderdale_By_The_Sea_Broward_County_F.html' },
+      book: 'https://www.tripadvisor.com/AttractionProductReview-g34381-d26247144-Guided_Snorkel_Experience_in_Fort_Lauderdale-Lauderdale_By_The_Sea_Broward_County_F.html', map: 'Lauderdale-By-The-Sea, FL',
+      photo: "Lauderdale_By_The_Sea_-_Anglin's_Pier_9_of_9_(50661033743).jpg", credit: 'Rob Olivera', caption: 'Lauderdale-by-the-Sea' },
+    { id: 'raccoon', cat: 'water', icon: '🦝', title: 'Private boat to Raccoon Island & sandbar', place: 'Dolphin Water Sport, Miami Beach', drive: '~40 min (est.)', cost: '$$$ from $150/group',
+      desc: 'Our own private boat (up to 6, which is exactly us) to Raccoon Island, where wild raccoons live, then a shallow sandbar to swim and snorkel. 2 or 4 hours. Snorkel gear, water and life jackets included; the captain’s fee of $50/hour is extra.',
+      fun: 'Raccoons on a tropical island, a sandbar in the middle of the bay, and the whole boat to ourselves.',
+      rating: { s: 4.8, n: '103 reviews', src: 'Tripadvisor', url: 'https://www.tripadvisor.com/AttractionProductReview-g34438-d23720092-Miami_Boat_Tour_to_Raccoon_Island_and_Sandbar_Private_2_or_4_Hr-Miami_Florida.html' },
+      book: 'https://www.tripadvisor.com/AttractionProductReview-g34438-d23720092-Miami_Boat_Tour_to_Raccoon_Island_and_Sandbar_Private_2_or_4_Hr-Miami_Florida.html', map: '10800 Collins Ave, Miami Beach, FL 33154',
+      photo: 'Biscayne_Bay_sandbar_North_Miami_-_Haulover.jpg', credit: 'Wikimedia Commons', caption: 'The Haulover sandbar in Biscayne Bay' },
+    { id: 'jungle', cat: 'water', icon: '⛴️', title: 'Jungle Queen riverboat cruise', place: 'Bahia Mar Yachting Center', drive: '~10 min', cost: '$$ ~$31 adult, ~$21 kid',
+      desc: 'A 90-minute narrated cruise up the New River, the “Venice of America,” past Millionaire’s Row mansions and giant yachts. Covered decks, restrooms on board. Arrive 45 minutes early; parking is about $13.',
+      fun: 'Mansions, megayachts and drawbridges, with a captain telling the stories.',
+      rating: { s: 4.0, n: '3,440 reviews', src: 'Tripadvisor' },
+      book: 'https://www.travelocity.com/things-to-do/jungle-queen-riverboat-90-minute-narrated-sightseeing-cruise-in-fort-lauderdale.a690067.activity-details', map: 'Jungle Queen Riverboat, 801 Seabreeze Blvd, Fort Lauderdale, FL',
+      photo: 'Fort_Lauderdale-harbor.jpg', credit: 'Kolossos', caption: 'Fort Lauderdale’s waterways from the 17th Street Bridge' },
     { id: 'flamingo', cat: 'nature', icon: '🦩', title: 'Flamingos up close', place: 'Flamingo Gardens, Davie', drive: '~30 min', cost: '$$ admission',
       desc: 'A wildlife sanctuary and botanical garden with flamingos, a walk-through aviary and rescued Florida animals. A narrated tram tour covers the grounds.',
       fun: 'Pink flamingos, a free-flight aviary and shady jungle paths.',
@@ -1031,7 +1071,7 @@
       rating: null, official: 'https://floridahikes.com/secretwoods/', officialLabel: 'Trail guide', map: 'Secret Woods Nature Center, 2701 W State Road 84, Fort Lauderdale, FL',
       photo: 'Danaus_eresimus_Secret_Woods.JPG', credit: 'Korall', caption: 'A soldier butterfly at Secret Woods' }
   ];
-  var TCATS = { nature: 'Wildlife & nature', town: 'Town & treats' };
+  var TCATS = { nature: 'Wildlife & nature', water: 'On the water', town: 'Town & treats' };
   var MAXV = 3, tripFilter = 'all';
   var votes = store.get('votes', null, function (v) { return isArr(v) && v.length === 6 && v.every(isStrArr); }) || [[], [], [], [], [], []];
   var ids = TRIPS.map(function (t) { return t.id; });
@@ -1040,7 +1080,7 @@
   function votersOf(id) { var o = []; votes.forEach(function (l, i) { if (l.indexOf(id) > -1) o.push(i); }); return o; }
   function buildTrips() {
     var f = $('tripFilters');
-    [['all', 'All 5']].concat(Object.keys(TCATS).map(function (k) { return [k, TCATS[k]]; })).forEach(function (c, i) {
+    [['all', 'All 9']].concat(Object.keys(TCATS).map(function (k) { return [k, TCATS[k]]; })).forEach(function (c, i) {
       f.appendChild(el('button', { type: 'button', class: 'chip', 'aria-pressed': String(i === 0), text: c[1], onclick: function (e) { f.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); e.currentTarget.setAttribute('aria-pressed', 'true'); tripFilter = c[0]; renderTrips(); } }));
     });
     $('resetVotes').addEventListener('click', function () {
@@ -1090,6 +1130,7 @@
           ratingRow, el('p', { text: t.desc }), el('p', { class: 'fun', text: t.fun }),
           el('div', { class: 'trip-links' },
             t.official ? el('a', { href: t.official, target: '_blank', rel: 'noopener noreferrer', text: t.officialLabel || 'Official site' }) : null,
+            t.book ? el('a', { href: t.book, target: '_blank', rel: 'noopener noreferrer', text: 'Tour details' }) : null,
             el('a', { href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(t.map), target: '_blank', rel: 'noopener noreferrer', text: 'Map' })),
           el('div', { class: 'vote-row' },
             el('div', { class: 'voters-mini', 'aria-label': who.length ? 'Voted: ' + who.map(function (i) { return PEOPLE[i]; }).join(', ') : 'No votes yet' },
@@ -1238,7 +1279,8 @@
   }
 
   /* returning visitor who already revealed: build everything now that all data is defined */
-  if (html.classList.contains('revealed')) { applyRevealedText(); initRevealedUI(); $('arcDraw').style.strokeDasharray = 'none'; $('plane').setAttribute('transform', 'translate(600,120) rotate(40)'); }
+  sizePass();
+  if (html.classList.contains('revealed')) { applyRevealedText(); initRevealedUI(); sizePass(); $('arcDraw').style.strokeDasharray = 'none'; $('plane').setAttribute('transform', 'translate(600,120) rotate(40)'); }
 })();
 </script>
 </body>
