@@ -62,7 +62,14 @@
   @media (max-width:720px){.navlinks{display:none}.brand .long{display:none}}
 
   /* ---------------- hero ---------------- */
-  .hero{position:relative;overflow:hidden;overflow:clip;padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,80px)}
+  .hero{position:relative;overflow:hidden;overflow:clip;padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,80px);background:linear-gradient(180deg,#e0f7ff 0%,#a5e4fb 55%,#5cc6f2 100%)}
+  .water,.splash{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+  .water{z-index:0}
+  .splash{z-index:2}
+  .hero.wet .orb{display:none}
+  .water-hint{display:inline-flex;align-items:center;gap:6px;margin-top:var(--s3);background:rgba(255,255,255,.75);color:var(--sky-ink);font-weight:800;font-size:.92rem;padding:6px 14px;border-radius:var(--pill);transition:opacity .6s,transform .6s;animation:bob 2.4s ease-in-out infinite}
+  .water-hint.gone{opacity:0;transform:translateY(-6px);pointer-events:none}
+  @keyframes bob{50%{transform:translateY(-3px)}}
   .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:0}
   .orb.a{width:420px;height:420px;background:#7dd3fc;top:-120px;left:-80px;animation:drift 18s ease-in-out infinite alternate}
   .orb.b{width:380px;height:380px;background:#fdba74;bottom:-140px;right:-60px;animation:drift 22s ease-in-out infinite alternate-reverse}
@@ -70,7 +77,8 @@
   @keyframes drift{to{transform:translate(60px,40px) scale(1.08)}}
   .hero-inner{position:relative;z-index:1;display:grid;gap:var(--s6);justify-items:center;text-align:center}
   .hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-stretch:70%;font-weight:900;max-width:16ch;text-wrap:balance}
-  .hero .intro{font-size:clamp(1.05rem,1.8vw,1.2rem);color:var(--ink2);max-width:52ch;margin-top:var(--s3)}
+  .hero h1,.hero .intro{text-shadow:0 0 14px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.9)}
+  .hero .intro{font-size:clamp(1.05rem,1.8vw,1.2rem);color:#1e293b;max-width:52ch;margin-top:var(--s3)}
 
   /* boarding pass */
   .pass-area{width:min(820px,100%);display:grid;gap:var(--s4);justify-items:center}
@@ -476,11 +484,14 @@
 <!-- =============== HERO: BOARDING PASS =============== -->
 <header id="hero" class="hero">
   <span class="orb a" aria-hidden="true"></span><span class="orb b" aria-hidden="true"></span><span class="orb c" aria-hidden="true"></span>
+  <canvas class="water" id="water" aria-hidden="true"></canvas>
+  <canvas class="splash" id="splash" aria-hidden="true"></canvas>
   <div class="wrap hero-inner">
     <div>
       <h1 id="heroTitle"><span class="sealed-only">Something big is boarding soon.</span><span class="spoiler">We’re going to Fort Lauderdale!</span></h1>
       <p class="intro sealed-only">Your boarding pass is ready. The destination is top secret, so tear off the stub to find out where the Stanley crew is headed.</p>
       <p class="intro spoiler">Five nights of sun, sand and a beachfront resort, with all six of us together. Flip your pass for your seat info and a secret trip challenge.</p>
+      <p class="water-hint" id="waterHint" hidden>💧 Psst… tap the water!</p>
     </div>
 
     <div class="pass-area">
@@ -933,8 +944,136 @@
       if (t < 3200) requestAnimationFrame(frame); else ctx.clearRect(0, 0, innerWidth, innerHeight);
     })(start);
   }
+
+  /* ---------- splashy water pool in the hero ---------- */
+  var water = (function () {
+    var noop = { bigSplash: function () {} };
+    var hero = $('hero'), cv = $('water'), fx = $('splash');
+    var ctx = cv.getContext && cv.getContext('2d'), fctx = fx.getContext && fx.getContext('2d');
+    if (reduced || !ctx || !fctx || !window.requestAnimationFrame) { cv.remove(); fx.remove(); return noop; }
+    hero.classList.add('wet');
+    var hint = $('waterHint'); hint.hidden = false;
+    var cols, rows, A, B, img, baseR, baseG, baseB, W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var drops = [], running = false, onScreen = true, nextRain = 0, lastMove = 0;
+    var STOPS = [[0, [224, 247, 255]], [0.55, [150, 222, 250]], [1, [64, 186, 240]]];
+    function mix(t) {
+      for (var k = 1; k < STOPS.length; k++) if (t <= STOPS[k][0]) {
+        var a = STOPS[k - 1], b = STOPS[k], f = (t - a[0]) / (b[0] - a[0]);
+        return [a[1][0] + (b[1][0] - a[1][0]) * f, a[1][1] + (b[1][1] - a[1][1]) * f, a[1][2] + (b[1][2] - a[1][2]) * f];
+      }
+      return STOPS[STOPS.length - 1][1];
+    }
+    function size() {
+      var r = hero.getBoundingClientRect();
+      if (!r.width || (Math.abs(r.width - W) < 2 && Math.abs(r.height - H) < 2)) return;
+      W = r.width; H = r.height;
+      var cell = W < 700 ? 3 : 5;
+      cols = Math.max(24, Math.min(300, Math.ceil(W / cell)));
+      rows = Math.max(24, Math.min(300, Math.ceil(H / cell)));
+      cv.width = cols; cv.height = rows;
+      A = new Float32Array(cols * rows); B = new Float32Array(cols * rows);
+      img = ctx.createImageData(cols, rows);
+      baseR = new Float32Array(rows); baseG = new Float32Array(rows); baseB = new Float32Array(rows);
+      for (var y = 0; y < rows; y++) { var c = mix(y / (rows - 1)); baseR[y] = c[0]; baseG[y] = c[1]; baseB[y] = c[2]; }
+      fx.width = Math.round(W * dpr); fx.height = Math.round(H * dpr);
+    }
+    function toCell(px, py) { return [px / W * cols, py / H * rows]; }
+    function disturb(px, py, radius, power) {
+      var c = toCell(px, py), cx = c[0], cy = c[1], r = Math.max(1, radius);
+      for (var y = Math.max(1, Math.floor(cy - r)); y <= Math.min(rows - 2, Math.ceil(cy + r)); y++)
+        for (var x = Math.max(1, Math.floor(cx - r)); x <= Math.min(cols - 2, Math.ceil(cx + r)); x++) {
+          var d = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
+          if (d <= r) A[y * cols + x] += power * Math.cos(d / r * Math.PI / 2);
+        }
+    }
+    function spray(px, py, n, speed) {
+      for (var i = 0; i < n; i++) {
+        var ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.1, sp = speed * (0.45 + Math.random() * 0.75);
+        drops.push({ x: px, y: py, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: 2 + Math.random() * 4.5, life: 0, max: 45 + Math.random() * 30 });
+      }
+      if (drops.length > 260) drops.splice(0, drops.length - 260);
+    }
+    function step() {
+      var c = cols, a = A, b = B;
+      for (var y = 1; y < rows - 1; y++) {
+        var o = y * c;
+        for (var x = 1; x < c - 1; x++) { var i = o + x; b[i] = ((a[i - 1] + a[i + 1] + a[i - c] + a[i + c]) * 0.5 - b[i]) * 0.984; }
+      }
+      A = b; B = a;
+    }
+    function render() {
+      var d = img.data, c = cols, a = A, p = 0;
+      for (var y = 0; y < rows; y++) {
+        var br = baseR[y], bg = baseG[y], bb = baseB[y];
+        for (var x = 0; x < c; x++, p += 4) {
+          var s = 0;
+          if (x > 0 && x < c - 1 && y > 0 && y < rows - 1) { var i = y * c + x; s = (a[i - 1] - a[i + 1] + a[i - c] - a[i + c]) * 0.42; }
+          if (s > 64) s = 64; else if (s < -38) s = -38;
+          var glint = s > 26 ? (s - 26) * 2.2 : 0;
+          d[p] = br + s + glint; d[p + 1] = bg + s + glint; d[p + 2] = bb + s * 0.55 + glint; d[p + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fctx.clearRect(0, 0, W, H);
+      for (var k = drops.length - 1; k >= 0; k--) {
+        var q = drops[k]; q.life++; q.vy += 0.32; q.vx *= 0.99; q.x += q.vx; q.y += q.vy;
+        var alpha = 1 - q.life / q.max;
+        if (alpha <= 0 || q.y > H + 20) { drops.splice(k, 1); continue; }
+        fctx.beginPath(); fctx.arc(q.x, q.y, q.r, 0, Math.PI * 2);
+        fctx.fillStyle = 'rgba(255,255,255,' + (0.9 * alpha) + ')'; fctx.fill();
+        fctx.lineWidth = 1.5; fctx.strokeStyle = 'rgba(14,165,233,' + (0.75 * alpha) + ')'; fctx.stroke();
+      }
+    }
+    function frame(t) {
+      if (!running) return;
+      if (t > nextRain) { disturb(Math.random() * W, Math.random() * H, 2 + Math.random() * 2.5, 260 + Math.random() * 380); nextRain = t + 700 + Math.random() * 1300; }
+      step(); render();
+      requestAnimationFrame(frame);
+    }
+    function start() { if (running || !onScreen || document.hidden) return; running = true; requestAnimationFrame(frame); }
+    function stop() { running = false; }
+    function local(e) { var r = hero.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    var hinted = false;
+    function tapped() { if (!hinted) { hinted = true; hint.classList.add('gone'); } }
+
+    size();
+    hero.addEventListener('pointerdown', function (e) {
+      var p = local(e); disturb(p[0], p[1], 5, 1400); spray(p[0], p[1], 16, 9); tapped(); start();
+    }, { passive: true });
+    hero.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var now = performance.now(); if (now - lastMove < 24) return; lastMove = now;
+      var p = local(e); disturb(p[0], p[1], 2.5, 240);
+    }, { passive: true });
+    hero.addEventListener('touchmove', function (e) {
+      var r = hero.getBoundingClientRect();
+      for (var i = 0; i < e.touches.length; i++) disturb(e.touches[i].clientX - r.left, e.touches[i].clientY - r.top, 3, 380);
+    }, { passive: true });
+    if ('ResizeObserver' in window) { var rt; new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(size, 120); }).observe(hero); }
+    else window.addEventListener('resize', size);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) start(); else stop(); }).observe(hero);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    start();
+
+    return {
+      bigSplash: function (clientX, clientY) {
+        var r = hero.getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top;
+        disturb(x, y, 9, 3200); spray(x, y, 46, 15); tapped();
+        [140, 300, 480].forEach(function (ms, n) { setTimeout(function () {
+          var ang = Math.random() * Math.PI * 2, dist = 60 + n * 50;
+          var sx = x + Math.cos(ang) * dist, sy = y + Math.sin(ang) * dist * 0.6;
+          disturb(sx, sy, 6, 1800); spray(sx, sy, 14, 10);
+        }, ms); });
+        start();
+      }
+    };
+  })();
+
   function reveal() {
     var front = $('passFront');
+    var sb = $('stub').getBoundingClientRect();
+    water.bigSplash(sb.left + sb.width / 2, sb.top + sb.height / 2);
     front.classList.add('torn');
     store.raw('revealed', '1');
     setTimeout(function () {
