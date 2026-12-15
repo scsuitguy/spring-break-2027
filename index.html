@@ -62,9 +62,10 @@
   @media (max-width:720px){.navlinks{display:none}.brand .long{display:none}}
 
   /* ---------------- hero ---------------- */
-  .hero{position:relative;overflow:hidden;overflow:clip;padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,80px);background:linear-gradient(180deg,#e0f7ff 0%,#a5e4fb 55%,#5cc6f2 100%)}
+  .hero{position:relative;overflow:hidden;overflow:clip;padding:clamp(36px,6vw,72px) 0 clamp(64px,8vw,104px);background:linear-gradient(180deg,#d6f2ff 0%,#7fd3f7 55%,#39c3e6 88%,#f3dcae 88%,#eacb8f 100%)}
   .water,.splash{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
   .water{z-index:0}
+  .hero .shore{z-index:0}
   .splash{z-index:2}
   .hero.wet .orb{display:none}
   .water-hint{display:inline-flex;align-items:center;gap:6px;margin-top:var(--s3);background:rgba(255,255,255,.75);color:var(--sky-ink);font-weight:800;font-size:.92rem;padding:6px 14px;border-radius:var(--pill);transition:opacity .6s,transform .6s;animation:bob 2.4s ease-in-out infinite}
@@ -485,6 +486,7 @@
 <header id="hero" class="hero">
   <span class="orb a" aria-hidden="true"></span><span class="orb b" aria-hidden="true"></span><span class="orb c" aria-hidden="true"></span>
   <canvas class="water" id="water" aria-hidden="true"></canvas>
+  <canvas class="water shore" id="shore" aria-hidden="true"></canvas>
   <canvas class="splash" id="splash" aria-hidden="true"></canvas>
   <div class="wrap hero-inner">
     <div>
@@ -948,14 +950,14 @@
   /* ---------- splashy water pool in the hero ---------- */
   var water = (function () {
     var noop = { bigSplash: function () {} };
-    var hero = $('hero'), cv = $('water'), fx = $('splash');
-    var ctx = cv.getContext && cv.getContext('2d'), fctx = fx.getContext && fx.getContext('2d');
-    if (reduced || !ctx || !fctx || !window.requestAnimationFrame) { cv.remove(); fx.remove(); return noop; }
+    var hero = $('hero'), cv = $('water'), fx = $('splash'), sh = $('shore');
+    var ctx = cv.getContext && cv.getContext('2d'), fctx = fx.getContext && fx.getContext('2d'), sctx = sh.getContext && sh.getContext('2d');
+    if (reduced || !ctx || !fctx || !sctx || !window.requestAnimationFrame) { cv.remove(); fx.remove(); sh.remove(); return noop; }
     hero.classList.add('wet');
     var hint = $('waterHint'); hint.hidden = false;
     var cols, rows, A, B, img, baseR, baseG, baseB, W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
     var drops = [], running = false, onScreen = true, nextRain = 0, lastMove = 0;
-    var STOPS = [[0, [224, 247, 255]], [0.55, [150, 222, 250]], [1, [64, 186, 240]]];
+    var STOPS = [[0, [214, 242, 255]], [0.45, [127, 211, 247]], [0.8, [64, 196, 236]], [1, [46, 200, 222]]];
     function mix(t) {
       for (var k = 1; k < STOPS.length; k++) if (t <= STOPS[k][0]) {
         var a = STOPS[k - 1], b = STOPS[k], f = (t - a[0]) / (b[0] - a[0]);
@@ -976,6 +978,7 @@
       baseR = new Float32Array(rows); baseG = new Float32Array(rows); baseB = new Float32Array(rows);
       for (var y = 0; y < rows; y++) { var c = mix(y / (rows - 1)); baseR[y] = c[0]; baseG[y] = c[1]; baseB[y] = c[2]; }
       fx.width = Math.round(W * dpr); fx.height = Math.round(H * dpr);
+      sh.width = fx.width; sh.height = fx.height;
     }
     function toCell(px, py) { return [px / W * cols, py / H * rows]; }
     function disturb(px, py, radius, power) {
@@ -1001,13 +1004,15 @@
       }
       A = b; B = a;
     }
-    function render() {
-      var d = img.data, c = cols, a = A, p = 0;
+    function render(t) {
+      var d = img.data, c = cols, a = A, p = 0, ph1 = t * 0.0012, ph2 = t * 0.0007, sx = W / cols;
       for (var y = 0; y < rows; y++) {
         var br = baseR[y], bg = baseG[y], bb = baseB[y];
         for (var x = 0; x < c; x++, p += 4) {
           var s = 0;
           if (x > 0 && x < c - 1 && y > 0 && y < rows - 1) { var i = y * c + x; s = (a[i - 1] - a[i + 1] + a[i - c] - a[i + c]) * 0.42; }
+          var px = x * sx, py = y * sx;
+          s += 13 * Math.cos(py * 0.045 + px * 0.012 - ph1 * 6) + 7 * Math.cos(py * 0.021 - px * 0.017 - ph2 * 5) + 4 * Math.cos(px * 0.06 + py * 0.03 - ph1 * 9);
           if (s > 64) s = 64; else if (s < -38) s = -38;
           var glint = s > 26 ? (s - 26) * 2.2 : 0;
           d[p] = br + s + glint; d[p + 1] = bg + s + glint; d[p + 2] = bb + s * 0.55 + glint; d[p + 3] = 255;
@@ -1025,10 +1030,56 @@
         fctx.lineWidth = 1.5; fctx.strokeStyle = 'rgba(14,165,233,' + (0.75 * alpha) + ')'; fctx.stroke();
       }
     }
+
+    function ease(p) { return p < 0.38 ? 1 - Math.pow(1 - p / 0.38, 3) : 1 - Math.pow((p - 0.38) / 0.62, 2); }
+    var WAVES = [{ off: 0, alpha: 0.5, reach: 0.95 }, { off: 0.36, alpha: 0.42, reach: 0.75 }, { off: 0.68, alpha: 0.36, reach: 0.55 }];
+    var wet = 0;
+    function drawShore(t) {
+      var g = sctx, band = Math.max(64, Math.min(120, H * 0.11)), top = H - band, sec = t / 1000, period = 6.5;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, W, H);
+      var sand = g.createLinearGradient(0, top, 0, H);
+      sand.addColorStop(0, '#f6e2b8'); sand.addColorStop(1, '#e8c98c');
+      g.fillStyle = sand; g.fillRect(0, top, W, band);
+      // wet sand left behind by the last wave
+      var far = 0;
+      WAVES.forEach(function (w) { far = Math.max(far, ease((sec / period + w.off) % 1) * w.reach); });
+      wet = Math.max(far, wet - 0.0025);
+      g.fillStyle = 'rgba(176,132,70,0.22)';
+      g.fillRect(0, top, W, band * wet * 0.85 + 4);
+      for (var k = WAVES.length - 1; k >= 0; k--) {
+        var w = WAVES[k], prog = (sec / period + w.off) % 1, f = ease(prog), edge = [];
+        for (var x = 0; x <= W + 12; x += 12) {
+          edge.push(top - 6 + f * band * w.reach * 0.85
+            + 7 * Math.sin(x * 0.018 + sec * 0.9 + k * 2.1)
+            + 3.5 * Math.sin(x * 0.047 - sec * 1.6 + k));
+        }
+        var grad = g.createLinearGradient(0, top - 70, 0, top + band);
+        grad.addColorStop(0, 'rgba(46,200,222,0)');
+        grad.addColorStop(0.35, 'rgba(46,200,222,' + w.alpha + ')');
+        grad.addColorStop(1, 'rgba(120,226,240,' + (w.alpha * 0.9) + ')');
+        g.beginPath(); g.moveTo(0, top - 70);
+        for (var j = 0; j < edge.length; j++) g.lineTo(j * 12, edge[j]);
+        g.lineTo(W, top - 70); g.closePath(); g.fillStyle = grad; g.fill();
+        // foam on the breaking edge: brightest as the wave surges in, fading as it slides back
+        var foam = prog < 0.38 ? 1 : Math.max(0, 1 - (prog - 0.38) / 0.5);
+        g.lineJoin = 'round'; g.lineCap = 'round';
+        g.beginPath();
+        for (var m = 0; m < edge.length; m++) { if (m) g.lineTo(m * 12, edge[m]); else g.moveTo(0, edge[0]); }
+        g.strokeStyle = 'rgba(255,255,255,' + (0.95 * foam) + ')'; g.lineWidth = 5; g.stroke();
+        g.strokeStyle = 'rgba(255,255,255,' + (0.45 * foam) + ')'; g.lineWidth = 12; g.stroke();
+        // foam bubbles riding the edge
+        g.fillStyle = 'rgba(255,255,255,' + (0.85 * foam) + ')';
+        for (var n = 0; n < edge.length; n += 2) {
+          var bx = n * 12 + 6 * Math.sin(n + sec * 2), by = edge[n] - 4 - 5 * Math.abs(Math.sin(n * 1.7 + sec * 1.3));
+          g.beginPath(); g.arc(bx, by, 1.4 + 1.6 * Math.abs(Math.sin(n * 2.3 + k)), 0, Math.PI * 2); g.fill();
+        }
+      }
+    }
     function frame(t) {
       if (!running) return;
       if (t > nextRain) { disturb(Math.random() * W, Math.random() * H, 2 + Math.random() * 2.5, 260 + Math.random() * 380); nextRain = t + 700 + Math.random() * 1300; }
-      step(); render();
+      step(); render(t); drawShore(t);
       requestAnimationFrame(frame);
     }
     function start() { if (running || !onScreen || document.hidden) return; running = true; requestAnimationFrame(frame); }
