@@ -344,19 +344,34 @@
   .wx-day .k{font-size:.82rem;color:var(--ink2);font-weight:650}
   .wx-day .src{align-self:flex-start;font-size:.68rem;font-weight:850;border-radius:var(--pill);padding:2px 7px;background:var(--canvas);color:var(--muted);border:1px solid var(--line)}
   .wx-day .src.live{background:var(--green);color:#fff;border-color:var(--green)}
-  .wx-day .wave{margin-top:4px;padding-top:6px;border-top:1px solid var(--line);font-size:.82rem;font-weight:750}
+  .wx-day .wave{margin-top:4px;padding-top:6px;border-top:1px solid var(--line);font-size:.82rem;font-weight:750;display:flex;flex-direction:column;gap:4px}
   .wx-day .rainy-link{font-size:.8rem;font-weight:800}
-  .wx-split{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-  @media (max-width:900px){.wx-split{grid-template-columns:minmax(0,1fr)}}
-  .surf{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s5)}
-  .surf h3{font-size:1.45rem;font-stretch:78%;font-weight:900;margin-bottom:6px}
-  .rip{display:flex;align-items:center;gap:var(--s3);margin:var(--s3) 0;flex-wrap:wrap}
-  .rip b{font-size:1.15rem;border-radius:var(--pill);padding:6px 14px;background:var(--canvas);border:1px solid var(--line)}
+  .swim{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3) var(--s4)}
+  .swim-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  .swim-top > b{font-weight:900;font-stretch:85%;font-size:1.05rem}
+  .rip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem;color:var(--ink2);font-weight:650}
+  .rip b{font-size:.88rem;border-radius:var(--pill);padding:3px 11px;background:var(--canvas);border:1px solid var(--line);color:var(--ink)}
   .rip b.low{background:#D1FAE5;color:#065F46;border-color:#A7F3D0}.rip b.moderate{background:#FEF3C7;color:#92400E;border-color:#FDE68A}.rip b.high{background:#FEE2E2;color:#991B1B;border-color:#FECACA}
-  .flags{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.93rem;color:var(--ink2)}
-  .flags li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center}
-  .flags i{display:flex;gap:2px;height:20px}
-  .flags i s{flex:1;border-radius:3px;text-decoration:none}
+  .swim-more{margin-top:8px}
+  .swim-more summary{cursor:pointer;font-weight:800;font-size:.88rem;color:var(--sky-ink);list-style:none;width:max-content;max-width:100%}
+  .swim-more summary::-webkit-details-marker{display:none}
+  .swim-more summary::after{content:' ▾'}
+  .swim-more[open] summary::after{content:' ▴'}
+  .swim-grid{display:grid;gap:var(--s3) var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:10px;font-size:.88rem;color:var(--ink2)}
+  .swim-grid h4{font-size:.9rem;font-weight:850;margin:0 0 6px;color:var(--ink)}
+  .legend{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+  .legend li{display:flex;align-items:center;gap:8px}
+  .sw{width:22px;height:12px;border-radius:3px;flex:none;display:inline-flex;gap:2px}
+  .sw s{flex:1;border-radius:3px;text-decoration:none}
+  /* wave colors follow the beach-flag colors */
+  .wv{display:inline-flex;align-items:center;gap:6px;border-radius:var(--pill);padding:2px 9px 2px 7px;font-size:.78rem;font-weight:850;width:max-content;max-width:100%}
+  .wv::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+  .wv.calm,.wv.small{background:#DCFCE7;color:#166534}
+  .wv.choppy{background:#FEF3C7;color:#92400E}
+  .wv.rough{background:#FEE2E2;color:#991B1B}
+  .wv.mix{background:linear-gradient(90deg,#DCFCE7,#FEF3C7);color:#3f3f12}
+  .wx-tile .wv{margin-top:4px}
+  .wx-live-note{font-size:.84rem;color:var(--muted);font-weight:650;margin:-12px 0 var(--s4)}
   .wx-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.85rem;color:var(--muted);margin-top:var(--s4)}
 
   /* beach & pool plan */
@@ -709,30 +724,44 @@
       <p>What late March is usually like, plus live conditions right now. A real day-by-day forecast for our dates switches on by itself 16 days out.</p>
     </div>
     <div class="wx-now reveal" id="wxNow" aria-live="polite"></div>
+    <p class="wx-live-note reveal" id="wxLiveNote"></p>
     <p class="wx-mode reveal" id="wxMode"></p>
     <div class="wx-days reveal" id="wxDays"></div>
-    <div class="wx-split reveal">
-      <div class="surf">
-        <h3>Is it a swim day?</h3>
-        <p style="color:var(--ink2);font-size:.96rem">The National Weather Service rates rip currents for Fort Lauderdale beaches every day. This is the one to check before anyone swims in the ocean.</p>
-        <div class="rip" id="ripBox"><span class="store-note" style="margin:0">Checking today’s rip current risk…</span></div>
-        <div class="trip-links">
-          <a href="https://www.weather.gov/beach/mfl" target="_blank" rel="noopener noreferrer">NWS beach forecast</a>
-          <a href="https://forecast.weather.gov/product.php?site=MFL&amp;issuedby=MFL&amp;product=SRF&amp;format=CI&amp;version=1&amp;glossary=1&amp;highlight=on" target="_blank" rel="noopener noreferrer">Surf zone forecast</a>
-          <a href="https://forecast.weather.gov/MapClick.php?lat=26.0977&amp;lon=-80.1053" target="_blank" rel="noopener noreferrer">NWS 7-day for the resort</a>
+    <div class="swim reveal">
+      <div class="swim-top"><b>Swim check</b><div class="rip" id="ripBox"><span>Checking today’s rip current risk…</span></div></div>
+      <details class="swim-more">
+        <summary>Wave colors, beach flags &amp; safety</summary>
+        <div class="swim-grid">
+          <div>
+            <h4>Wave colors</h4>
+            <ul class="legend">
+              <li><span class="wv calm">Calm</span>Under 1 ft. Gentle, great for little swimmers.</li>
+              <li><span class="wv small">Small</span>1–2 ft. Fun waves to jump.</li>
+              <li><span class="wv choppy">Choppy</span>2–3.5 ft. Stay close to shore.</li>
+              <li><span class="wv rough">Rough</span>3.5 ft+. Likely a sand day, not a swim day.</li>
+            </ul>
+            <p class="store-note" style="margin-top:6px">Wave heights come from an offshore model, so waves at the shoreline are often a bit smaller. The colors match the beach flags.</p>
+          </div>
+          <div>
+            <h4>Beach flags</h4>
+            <ul class="legend">
+              <li><span class="sw"><s style="background:#16a34a"></s></span><span><b>Green:</b> calm. Still swim with a buddy.</span></li>
+              <li><span class="sw"><s style="background:#eab308"></s></span><span><b>Yellow:</b> moderate surf. Stay close to shore.</span></li>
+              <li><span class="sw"><s style="background:#dc2626"></s></span><span><b>Red:</b> high hazard. Kids stay out.</span></li>
+              <li><span class="sw"><s style="background:#dc2626"></s><s style="background:#dc2626"></s></span><span><b>Double red:</b> water closed.</span></li>
+              <li><span class="sw"><s style="background:#7c3aed"></s></span><span><b>Purple:</b> jellyfish or stinging sea life.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Rip currents</h4>
+            <p>The rip current risk comes from the National Weather Service’s daily surf forecast for Fort Lauderdale beaches. If you get caught in one, don’t fight it: float, wave for help, and swim parallel to shore.</p>
+            <div class="trip-links" style="margin-top:6px">
+              <a href="https://www.weather.gov/beach/mfl" target="_blank" rel="noopener noreferrer">NWS beach forecast</a>
+              <a href="https://forecast.weather.gov/MapClick.php?lat=26.0977&amp;lon=-80.1053" target="_blank" rel="noopener noreferrer">NWS 7-day for the resort</a>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="surf">
-        <h3>Know the beach flags</h3>
-        <ul class="flags">
-          <li><i><s style="background:#16a34a"></s></i><span><b>Green:</b> calm, low hazard. Still swim with a buddy.</span></li>
-          <li><i><s style="background:#eab308"></s></i><span><b>Yellow:</b> moderate surf or currents. Stay close to shore.</span></li>
-          <li><i><s style="background:#dc2626"></s></i><span><b>Red:</b> high hazard. Kids stay out; parents only knee-deep.</span></li>
-          <li><i><s style="background:#dc2626"></s><s style="background:#dc2626"></s></i><span><b>Double red:</b> water closed to everyone.</span></li>
-          <li><i><s style="background:#7c3aed"></s></i><span><b>Purple:</b> jellyfish or other stinging sea life around.</span></li>
-        </ul>
-        <p class="store-note">Caught in a rip current? Don’t fight it. Float, wave for help, and swim parallel to the shore until you’re out of the pull.</p>
-      </div>
+      </details>
     </div>
     <div class="wx-foot"><span id="wxStamp">Live data loads when this section opens.</span><button type="button" class="linkbtn" id="wxRefresh">Refresh</button><span>Forecasts: Open-Meteo. Rip current risk: National Weather Service Miami.</span></div>
   </div>
@@ -1561,10 +1590,10 @@
   }
   function waveFeel(ft) {
     if (ft == null || isNaN(ft)) return null;
-    if (ft < 1) return ['Calm', 'gentle, great for little swimmers'];
-    if (ft < 2) return ['Small', 'fun waves to jump'];
-    if (ft < 3.5) return ['Choppy', 'stay close to shore'];
-    return ['Rough', 'likely a sand day, not a swim day'];
+    if (ft < 1) return ['Calm', 'gentle, great for little swimmers', 'calm'];
+    if (ft < 2) return ['Small', 'fun waves to jump', 'small'];
+    if (ft < 3.5) return ['Choppy', 'stay close to shore', 'choppy'];
+    return ['Rough', 'likely a sand day, not a swim day', 'rough'];
   }
   function r0(x) { return Math.round(x); }
   function r1(x) { return Math.round(x * 10) / 10; }
@@ -1614,7 +1643,7 @@
   function renderWx(failed) {
     var d = wxData || {}, fc = d.fc, mar = d.mar, now = $('wxNow');
     now.textContent = '';
-    function tile(lbl, big, sub, cls) { now.appendChild(el('div', { class: 'wx-tile' + (cls ? ' ' + cls : '') }, el('small', { text: lbl }), el('b', { text: big }), el('span', { text: sub }))); }
+    function tile(lbl, big, sub, cls, extra) { now.appendChild(el('div', { class: 'wx-tile' + (cls ? ' ' + cls : '') }, el('small', { text: lbl }), el('b', { text: big }), el('span', { text: sub }), extra || null)); }
     if (fc && fc.current) { var w = wmo(fc.current.weather_code); tile('Fort Lauderdale now', r0(fc.current.temperature_2m) + '°', w[0] + ' ' + w[1] + ', wind ' + r0(fc.current.wind_speed_10m) + ' mph'); }
     else tile('Late March, usually', '79°', 'Highs near 79°, lows in the mid-60s');
     if (d.stc && d.stc.current) { var w2 = wmo(d.stc.current.weather_code); tile('St. Cloud now', r0(d.stc.current.temperature_2m) + '°', w2[0] + ' ' + w2[1] + '. That’s home.', 'cold'); }
@@ -1622,8 +1651,8 @@
     var u = mar && mar.hourly_units ? mar.hourly_units : {}, off = mar ? mar.utc_offset_seconds : 0;
     var sst = mar ? nearestHour(mar.hourly, 'sea_surface_temperature', off) : null, wv = mar ? nearestHour(mar.hourly, 'wave_height', off) : null;
     tile('Ocean water', sst != null ? r0(toF(sst, u.sea_surface_temperature)) + '°' : '~76°', sst != null ? 'right now, offshore' : 'typical for late March');
-    if (wv != null) { var ft = toFt(wv, u.wave_height), f = waveFeel(ft); tile('Waves now', r1(ft) + ' ft', f[0] + ': ' + f[1]); }
-    else tile('UV index', 'Very high', 'Sunscreen every 2 hours, even if it’s cloudy');
+    if (wv != null) { var ft = toFt(wv, u.wave_height), f = waveFeel(ft); tile('Waves now', r1(ft) + ' ft', f[1].charAt(0).toUpperCase() + f[1].slice(1), '', el('span', { class: 'wv ' + f[2], text: f[0] })); }
+    else tile('Waves, usually', '1–3 ft', 'Late March is mostly small to choppy', '', el('span', { class: 'wv mix', text: 'Small to choppy' }));
 
     var days = tripDays(), fIdx = {}, mIdx = {}, live = 0;
     if (fc && fc.daily && fc.daily.time) fc.daily.time.forEach(function (t, i) { fIdx[t] = i; });
@@ -1646,10 +1675,11 @@
           el('span', { class: 'd', text: lbl }), el('span', { class: 'ic', 'aria-hidden': 'true', text: '🌤️' }),
           el('span', { class: 't' }, '79° ', el('em', { text: '66°' })),
           el('span', { class: 'k', text: 'Sunny spells; a quick shower about 1 day in 4' }));
+        if (mi == null) card.appendChild(el('span', { class: 'wave' }, el('span', { text: '🌊 Usually 1–3 ft' }), el('span', { class: 'wv mix', text: 'Small to choppy' })));
       }
       if (mi != null && mar.daily.wave_height_max[mi] != null) {
         var ft2 = toFt(mar.daily.wave_height_max[mi], mar.daily_units && mar.daily_units.wave_height_max), f2 = waveFeel(ft2);
-        card.appendChild(el('span', { class: 'wave', text: '🌊 Up to ' + r1(ft2) + ' ft: ' + f2[0] }));
+        card.appendChild(el('span', { class: 'wave' }, el('span', { text: '🌊 Up to ' + r1(ft2) + ' ft' }), el('span', { class: 'wv ' + f2[2], text: f2[0] })));
       }
       if (k === 0) card.appendChild(el('span', { class: 'k', text: 'Land 5:10 PM' }));
       if (tent) card.appendChild(el('span', { class: 'k', text: 'Tentative 6th night' }));
@@ -1667,11 +1697,13 @@
     var rp = d.rip;
     if (rp && rp.risk) {
       var cls = /low/.test(rp.risk) ? 'low' : /mod/.test(rp.risk) ? 'moderate' : /high/.test(rp.risk) ? 'high' : '';
-      rb.append(el('b', { class: cls, text: rp.risk.charAt(0).toUpperCase() + rp.risk.slice(1) + ' risk' }),
-        el('span', { style: 'font-size:.92rem;color:var(--ink2);font-weight:650', text: (rp.period ? rp.period.charAt(0).toUpperCase() + rp.period.slice(1) + ' in Fort Lauderdale' : 'Fort Lauderdale') + (rp.surf ? '. Surf ' + rp.surf + '.' : '.') }));
-      if (cls === 'high') rb.appendChild(el('span', { class: 'store-note', style: 'margin:0;width:100%', text: 'High risk means dangerous currents are likely. Stay out of the ocean that day.' }));
-    } else rb.appendChild(el('span', { class: 'store-note', style: 'margin:0', text: 'Couldn’t load today’s rating here. Use the NWS beach forecast link below.' }));
+      rb.append(el('b', { class: cls, text: 'Rip current risk: ' + rp.risk.charAt(0).toUpperCase() + rp.risk.slice(1) }),
+        el('span', { text: (rp.period ? rp.period.charAt(0).toUpperCase() + rp.period.slice(1) : 'Today') + (rp.surf ? ', surf ' + rp.surf : '') + (cls === 'high' ? '. Stay out of the ocean.' : '') }));
+    } else rb.appendChild(el('span', { text: 'Rip current risk didn’t load. Open the details for the NWS link.' }));
 
+    var ln = $('wxLiveNote');
+    ln.textContent = wxData ? 'Live cards and Forecast cards update automatically: when the page opens, when you come back to it, and every 30 minutes while it stays open. Typical cards stay the same until a real forecast replaces them.'
+      : 'Live conditions couldn’t load, so these cards show typical late-March weather and won’t change until a refresh works. Tap Refresh below to try again.';
     var st = $('wxStamp');
     if (failed && !wxData) st.textContent = 'Live data didn’t load. Showing typical late-March weather.';
     else if (wxData) { var tm = new Date(wxData.t); st.textContent = (failed ? 'Couldn’t refresh. ' : '') + 'Updated ' + tm.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.'; }
@@ -1683,7 +1715,8 @@
     function go() { if (started) return; started = true; loadWx(false); }
     if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (en) { if (en.some(function (e) { return e.isIntersecting; })) { go(); io.disconnect(); } }, { rootMargin: '400px' }); io.observe(sec); }
     else go();
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && started && wxData && Date.now() - wxData.t > WX_TTL) loadWx(false); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && started && (!wxData || Date.now() - wxData.t > WX_TTL)) loadWx(false); });
+    setInterval(function () { if (!document.hidden && started) loadWx(false); }, 5 * 60 * 1000);
   }
 
   /* ---------- beach rental estimator ---------- */
