@@ -578,7 +578,7 @@
     <div>
       <h1 id="heroTitle"><span class="sealed-only">Something big is boarding soon.</span><span class="spoiler">We’re going to Fort Lauderdale!</span></h1>
       <p class="intro sealed-only">Your boarding pass is ready. The destination is top secret, so tear off the stub to find out where the Stanley crew is headed.</p>
-      <p class="intro spoiler">Five nights of sun, sand and a beachfront resort, with all six of us together. Flip your pass for your seat info and a secret trip challenge.</p>
+      <p class="intro spoiler">Six nights of sun, sand and a beachfront resort, with all six of us together. Flip your pass for your seat info and a secret trip challenge.</p>
       <p class="water-hint" id="waterHint" hidden>💧 Psst… tap the water!</p>
     </div>
 
@@ -596,11 +596,11 @@
               </div>
               <dl class="fields">
                 <div><dt>Passenger</dt><dd id="paxName">Mom</dd></div>
-                <div><dt>Flight</dt><dd><span class="masked" id="fFlight">DL 1148</span></dd></div>
+                <div><dt>Flight</dt><dd><span class="masked" id="fFlight">DL 1606</span></dd></div>
                 <div><dt>Date</dt><dd>Sat, Mar 20, 2027</dd></div>
-                <div><dt>Departs MSP</dt><dd>12:35 PM CT</dd></div>
-                <div><dt>Arrives</dt><dd><span class="masked" id="fArrive">5:10 PM ET</span></dd></div>
-                <div><dt>Staying at</dt><dd><span class="masked" id="fStay">Lago Mar, 5 nights</span></dd></div>
+                <div><dt>Departs MSP</dt><dd>10:10 AM CT</dd></div>
+                <div><dt>Arrives</dt><dd><span class="masked" id="fArrive">2:46 PM ET</span></dd></div>
+                <div><dt>Staying at</dt><dd><span class="masked" id="fStay">Lago Mar, 6 nights</span></dd></div>
               </dl>
               <svg class="barcode" id="barcode" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"></svg>
             </div>
@@ -644,7 +644,7 @@
           <path id="arc" class="base" d="M40,120 C200,10 440,10 600,120"/>
           <path id="arcDraw" class="draw" d="M40,120 C200,10 440,10 600,120"/>
           <circle cx="40" cy="120" r="6" fill="#0F172A"/><circle cx="600" cy="120" r="6" fill="#0EA5E9"/>
-          <text x="40" y="146" text-anchor="middle">MSP</text><text x="600" y="146" text-anchor="middle">FLL</text>
+          <text x="40" y="146" text-anchor="middle">MSP</text><text x="600" y="146" text-anchor="middle">DJT</text>
           <g id="plane"><path d="M-14,0 L10,-2 L16,0 L10,2 Z M-2,-1 L-8,-10 L-4,-10 L6,-1 Z M-2,1 L-8,10 L-4,10 L6,1 Z M-12,-1 L-16,-6 L-13,-6 L-8,-1 Z M-12,1 L-16,6 L-13,6 L-8,1 Z" fill="#F97316"/>
             <animateMotion id="planeMove" dur="2.6s" begin="indefinite" fill="freeze" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.16 1 0.3 1"><mpath href="#arc"/></animateMotion>
           </g>
@@ -652,10 +652,10 @@
       </div>
 
       <dl class="summary spoiler">
-        <div><dt>Takes off</dt><dd>Sat, Mar 20, 12:35 PM CT</dd></div>
-        <div><dt>Lands at FLL</dt><dd>5:10 PM ET, nonstop</dd></div>
+        <div><dt>Takes off</dt><dd>Sat, Mar 20, 10:10 AM CT</dd></div>
+        <div><dt>Lands in West Palm</dt><dd>2:46 PM ET at DJT, then about an hour’s drive</dd></div>
         <div><dt>Home base</dt><dd>Lago Mar Beach Resort &amp; Club</dd></div>
-        <div><dt>Back home</dt><dd>Thu, Mar 25, 9:15 PM CT</dd></div>
+        <div><dt>Back home</dt><dd>Fri, Mar 26, 6:52 PM CT</dd></div>
       </dl>
       <button type="button" class="linkbtn spoiler" id="replayBtn">Re-seal the pass to replay the reveal</button>
     </div>
@@ -721,10 +721,9 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <h2 id="wxTitle">Weather &amp; waves</h2>
-      <p>What late March is usually like, plus live conditions right now. A real day-by-day forecast for our dates switches on by itself 16 days out.</p>
+      <p>What a late-March week usually looks like. Each day switches to a real forecast on its own once it’s within 16 days, starting March 4.</p>
     </div>
-    <div class="wx-now reveal" id="wxNow" aria-live="polite"></div>
-    <p class="wx-live-note reveal" id="wxLiveNote"></p>
+    <p class="wx-live-note" id="wxLiveNote" hidden></p>
     <p class="wx-mode reveal" id="wxMode"></p>
     <div class="wx-days reveal" id="wxDays"></div>
     <div class="swim reveal">
@@ -763,7 +762,7 @@
         </div>
       </details>
     </div>
-    <div class="wx-foot"><span id="wxStamp">Live data loads when this section opens.</span><button type="button" class="linkbtn" id="wxRefresh">Refresh</button><span>Forecasts: Open-Meteo. Rip current risk: National Weather Service Miami.</span></div>
+    <div class="wx-foot"><span id="wxStamp">Forecast checks when this section opens.</span><button type="button" class="linkbtn" id="wxRefresh">Refresh</button><span>Forecasts: Open-Meteo. Rip current risk: National Weather Service Miami.</span></div>
   </div>
 </section>
 
@@ -773,7 +772,7 @@
     <div class="sec-head reveal">
       <span class="optional-flag">Optional extras, nothing booked</span>
       <h2 id="tripsTitle">Side trips: you pick</h2>
-      <p>These are optional outings, not part of the plan yet. Each person gets 3 votes, and the top picks may get a spot on Days 3–5. Ratings come from review sites as of December 2026.</p>
+      <p>These are optional outings, not part of the plan yet. Each person gets 3 votes, and the top picks may get a spot on Days 3–6. Ratings come from review sites as of December 2026.</p>
     </div>
     <div class="split">
       <div class="reveal">
@@ -875,11 +874,11 @@
       <summary><span>Parent quick reference</span><span class="chev" aria-hidden="true">⌄</span></summary>
       <div class="dbody">
         <div class="pcard">
-          <h4>Flights: Delta DL 1148, nonstop</h4>
+          <h4>Flights: Delta DL 1606, nonstop</h4>
           <dl>
-            <dt>Out</dt><dd>Sat, Mar 20 · 12:35 PM CDT MSP → 5:10 PM EDT FLL</dd>
-            <dt>Back</dt><dd>Thu, Mar 25 · 6:15 PM EDT FLL → 9:15 PM CDT MSP</dd>
-            <dt>Watching</dt><dd>Fri, Mar 26 return prices through Jan 10, 2027</dd>
+            <dt>Out</dt><dd>Sat, Mar 20 · 10:10 AM CDT MSP → 2:46 PM EDT DJT (West Palm Beach)</dd>
+            <dt>Back</dt><dd>Fri, Mar 26 · 3:51 PM EDT DJT → 6:52 PM CDT MSP</dd>
+            <dt>Airport</dt><dd>DJT is the renamed Palm Beach International (formerly PBI), about 45 miles north of the resort: roughly an hour on I-95, longer in traffic</dd>
             <dt>Bags</dt><dd>Main Classic includes free checked bags</dd>
           </dl>
         </div>
@@ -891,12 +890,11 @@
           <button type="button" class="linkbtn" id="clearRefs">Forget saved codes</button>
         </div>
         <div class="pcard">
-          <h4>Minivan: Budget Fastbreak (FLL)</h4>
+          <h4>Minivan: rebook at DJT</h4>
           <dl>
-            <dt>Pick up</dt><dd>Sat, Mar 20 at 5:30 PM</dd>
-            <dt>Return</dt><dd>Thu, Mar 25 at 4:00 PM</dd>
-            <dt>Terms</dt><dd>$434.97 total, Pay Later, free cancellation, LDW declined, booked direct via Rakuten</dd>
-            <dt>6-night</dt><dd>Budget quoted $443.04 for Mar 20–26. Two overlapping Budget bookings on one Fastbreak ID can auto-cancel, so use an Alamo Pay Later backup.</dd>
+            <dt>Need</dt><dd>Pick up Sat, Mar 20 around 3:15 PM at DJT; return Fri, Mar 26 by about 1:15 PM at DJT</dd>
+            <dt>Current</dt><dd>Budget Fastbreak at FLL, Mar 20–25: $434.97, Pay Later, free cancellation. Cancel it once the DJT van is confirmed.</dd>
+            <dt>Heads-up</dt><dd>Two overlapping Budget bookings on one Fastbreak ID can auto-cancel, so book the DJT van with Alamo Pay Later or cancel the FLL booking first.</dd>
           </dl>
         </div>
         <div class="pcard" style="grid-column:1/-1">
@@ -1015,7 +1013,7 @@
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- countdown ---------- */
-  var DEPART = Date.parse('2027-03-20T12:35:00-05:00'); /* 12:35 PM CDT; daylight time starts Mar 14, 2027 */
+  var DEPART = Date.parse('2027-03-20T10:10:00-05:00'); /* 10:10 AM CDT; daylight time starts Mar 14, 2027 */
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function tick() {
     var d = DEPART - Date.now(), t = $('cdText');
@@ -1070,7 +1068,7 @@
   })();
 
   /* ---------- reveal ---------- */
-  var DEST = { code: 'FLL', city: 'Fort Lauderdale, Florida' };
+  var DEST = { code: 'DJT', city: 'West Palm Beach, then on to Fort Lauderdale' };
   function applyRevealedText() {
     $('destCode').textContent = DEST.code; $('destCity').textContent = DEST.city;
     document.title = 'Stanley Family Spring Break 2027: Our Fort Lauderdale Adventure!';
@@ -1372,20 +1370,19 @@
   var O = '*';
   var PHASES = [
     { n: 'Phase 1', name: 'Wheels Up', when: 'Sat, Mar 20', img: 'lago-mar-beach-resort-wide.jpg', title: 'Wheels up, Florida bound',
-      sched: [['12:35 PM', 'Delta 1148 takes off from MSP, nonstop.'], ['5:10 PM', 'Land at FLL. Clocks jump ahead an hour to Eastern time.'], ['5:30 PM', 'Grab the minivan and drive to Lago Mar.'], ['Evening', 'Settle in together in our standard room. Dinner at The Promenade Bar (live music Saturdays 4:30–8:30 PM) or UberEats to the lobby.'], ['After 6:15 PM', O + 'Quick Publix run for breakfast basics.']],
-      pack: ['Overnight bag for Night 1', 'Swimsuit on top of your bag', 'Sunglasses', 'Phone charger'], wear: ['Layers for the flight', 'Shoes you can slip off at security'] },
+      sched: [['10:10 AM CT', 'Delta 1606 takes off from MSP, nonstop.'], ['2:46 PM ET', 'Land at DJT in West Palm Beach. Clocks jump ahead an hour to Eastern time.'], ['~3:15 PM', 'Grab the minivan.'], ['~3:30 PM', 'Drive south to Lago Mar: about 45 miles and an hour on I-95, longer in traffic. Snacks and a playlist ready.'], ['~4:45 PM', 'Check in and run down to see the ocean.'], ['Evening', 'Settle in together in our standard room. Dinner at The Promenade Bar (live music Saturdays 4:30–8:30 PM) or UberEats to the lobby.'], ['After 6:15 PM', O + 'Quick Publix run for breakfast basics.']],
+      pack: ['Overnight bag for Night 1', 'Swimsuit on top of your bag', 'Sunglasses', 'Phone charger', 'Lucy’s life jacket', 'Booster seat for the minivan'], wear: ['Layers for the flight', 'Shoes you can slip off at security'] },
     { n: 'Phase 2', name: 'Check-In & Beach Time', when: 'Sun, Mar 21', img: 'playground-on-the-beach.jpg', title: 'Move-in day and our first beach morning',
       sched: [['8:30–11 AM', 'First beach session: towels, blanket and sandcastles.'], ['Late morning', 'All six of us move into the Executive Suite.'], ['Midday', 'Lagoon Pool swim and lunch in the suite.'], ['Afternoon', 'Oceanfront Pool, playground and basketball court.'], ['Evening', 'Stock the suite (store run before 4 PM or after 6:15 PM) and pick a family dinner.']],
       pack: ['Reef-safe sunscreen', 'Sand-free beach blanket', 'Beach toys', 'Favorite K-Cups'], wear: ['Swimsuit and cover-up', 'Hat', 'Flip-flops'] },
-    { n: 'Phase 3', name: 'Big Adventures', when: 'Mon–Wed, Mar 22–24', img: 'big-chess.jpg', title: 'Beach mornings, big afternoons',
+    { n: 'Phase 3', name: 'Big Adventures', when: 'Mon–Thu, Mar 22–25', img: 'big-chess.jpg', title: 'Beach mornings, big afternoons',
       sched: [['Mornings', 'Beach from 8:30 to 11 before it gets hot.'], ['Midday', O + 'Top-voted side trips from the list below.'], ['Afternoons', 'Resort games tournament: giant chess, Jenga, shuffleboard, putting and pickleball.'], ['One day', 'Soda Shop treat run.'], ['One night', O + 'Sit-down dinner at Acquario (reserve ahead).']],
       pack: ['Comfy walking shoes', 'Bug spray for nature trails', 'Small backpack for outings'], wear: ['Quick-dry clothes', 'Water-friendly sandals'] },
-    { n: 'Phase 4', name: 'Sunset Finale', when: 'Thu, Mar 25', img: 'Shuffleboard.jpg', title: 'One last splash',
-      five: [['Morning', 'Final beach session and breakfast.'], ['Midday', 'Pack up and say goodbye to the suite.'], ['By 4:00 PM', 'Return the minivan at FLL.'], ['6:15 PM', 'Delta 1148 departs FLL; home at MSP at 9:15 PM.']],
-      six: [['Thu, Mar 25', 'Bonus day: beach morning, another side trip, pool time and a sunset stroll.'], ['Fri, Mar 26', 'Final beach session, pack up and return the van.'], ['Later', 'Fly home. The Friday flight isn’t booked, so times are TBD.']],
+    { n: 'Phase 4', name: 'Sunset Finale', when: 'Fri, Mar 26', img: 'Shuffleboard.jpg', title: 'One last splash',
+      sched: [['Thu night', 'Sunset stroll and pack most of the bags.'], ['Early morning', 'Final beach dip and breakfast.'], ['By 11:30 AM', 'Check out and load the van.'], ['~11:45 AM', 'Drive north to DJT: about an hour on I-95, so leave a cushion.'], ['~1:15 PM', 'Return the minivan and check bags, about 2½ hours before takeoff.'], ['3:51 PM ET', 'Delta 1606 departs DJT; home at MSP at 6:52 PM CT.']],
       pack: ['Bag for wet swimsuits', 'Room for souvenirs'], wear: ['Something warm for landing in Minnesota'] }
   ];
-  var phaseI = 0, plan = store.get('plan', 5, function (v) { return v === 5 || v === 6; });
+  var phaseI = 0, plan = 6; /* 6 nights booked: Mar 20–26 */
   function buildPlan() {
     var sp = $('stepper');
     PHASES.forEach(function (p, i) {
@@ -1404,21 +1401,14 @@
     var from = shell.offsetHeight;
     host.setAttribute('aria-labelledby', 'step' + phaseI);
     var img = el('img', { src: p.img, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }); img.addEventListener('error', function () { img.remove(); });
-    var sched = p.sched || (plan === 5 ? p.five : p.six);
+    var sched = p.sched;
     var body = el('div', { class: 'phase-body' }, el('h3', { text: p.title }));
-    if (p.five) {
-      var tg = el('div', { class: 'len-toggle', role: 'group', 'aria-label': 'Trip length' },
-        el('button', { type: 'button', 'aria-pressed': String(plan === 5), text: '5 nights (booked)', onclick: function () { plan = 5; store.set('plan', 5); renderPhase(true); planChanged(); } }),
-        el('button', { type: 'button', 'aria-pressed': String(plan === 6), text: '6 nights (tentative)', onclick: function () { plan = 6; store.set('plan', 6); renderPhase(true); planChanged(); } }));
-      body.appendChild(tg);
-      if (plan === 6) body.appendChild(el('p', { class: 'store-note', style: 'margin-top:-8px', text: 'Tentative: we’re deciding on a 6th night by early February. Nothing extra is booked yet.' }));
-    }
     body.appendChild(el('ul', { class: 'sched' }, sched.map(function (s) { var o = s[1].charAt(0) === O, t = o ? s[1].slice(1) : s[1]; return el('li', null, el('span', { class: 't', text: s[0] }), el('span', { class: 'x' }, o ? el('span', { class: 'opt', text: 'Optional' }) : null, t)); })));
     body.appendChild(el('div', { class: 'packrow' },
       el('div', null, el('h4', { text: 'Pack' }), el('ul', null, p.pack.map(function (x) { return el('li', { text: x }); }))),
       el('div', null, el('h4', { text: 'Wear' }), el('ul', null, p.wear.map(function (x) { return el('li', { text: x }); })))));
     host.textContent = '';
-    host.appendChild(el('article', { class: 'phase' }, el('div', { class: 'phase-photo' }, img, el('span', { class: 'when', text: plan === 6 && p.five ? 'Thu–Fri, Mar 25–26' : p.when })), body));
+    host.appendChild(el('article', { class: 'phase' }, el('div', { class: 'phase-photo' }, img, el('span', { class: 'when', text: p.when })), body));
     if (animate && !reduced) {
       var to = host.offsetHeight; shell.style.height = from + 'px'; shell.getBoundingClientRect(); shell.style.height = to + 'px';
       setTimeout(function () { shell.style.height = ''; }, 480);
@@ -1580,7 +1570,7 @@
   var WX_LAT = 26.0977, WX_LON = -80.1053, STC_LAT = 45.5579, STC_LON = -94.1632;
   var WX_TTL = 30 * 60 * 1000, wxBusy = false, wxData = store.get('wx', null, function (v) { return v && typeof v.t === 'number'; });
   var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  function tripDays() { var d = ['2027-03-20', '2027-03-21', '2027-03-22', '2027-03-23', '2027-03-24', '2027-03-25']; if (plan === 6) d.push('2027-03-26'); return d; }
+  function tripDays() { return ['2027-03-20', '2027-03-21', '2027-03-22', '2027-03-23', '2027-03-24', '2027-03-25', '2027-03-26']; }
   function wmo(c) {
     if (c == null) return ['🌤️', 'Sunny spells'];
     if (c === 0) return ['☀️', 'Clear']; if (c === 1) return ['🌤️', 'Mostly sunny']; if (c === 2) return ['⛅', 'Partly cloudy']; if (c === 3) return ['☁️', 'Cloudy'];
@@ -1623,16 +1613,15 @@
     if (!force && wxData && Date.now() - wxData.t < WX_TTL) { renderWx(); return; }
     wxBusy = true; $('wxStamp').textContent = 'Loading live conditions…';
     var fc = 'https://api.open-meteo.com/v1/forecast?latitude=' + WX_LAT + '&longitude=' + WX_LON +
-      '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,wind_speed_10m_max' +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,wind_speed_10m_max' +
       '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&forecast_days=16';
-    var stc = 'https://api.open-meteo.com/v1/forecast?latitude=' + STC_LAT + '&longitude=' + STC_LON + '&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=America%2FChicago';
     var mar = 'https://marine-api.open-meteo.com/v1/marine?latitude=' + WX_LAT + '&longitude=-80.0990&hourly=wave_height,sea_surface_temperature&daily=wave_height_max,wave_period_max' +
       '&length_unit=imperial&timezone=America%2FNew_York&forecast_days=8';
     var nws = getJSON('https://api.weather.gov/products/types/SRF/locations/MFL').then(function (j) {
       var g = j && j['@graph'] && j['@graph'][0]; if (!g) throw new Error('no SRF');
       return getJSON(g['@id'] || ('https://api.weather.gov/products/' + g.id));
     }).then(function (p) { var r = parseSRF(p.productText); if (r) r.issued = p.issuanceTime; return r; });
-    Promise.all([settle(getJSON(fc)), settle(getJSON(stc)), settle(getJSON(mar)), settle(nws)]).then(function (res) {
+    Promise.all([settle(getJSON(fc)), Promise.resolve(null), settle(getJSON(mar)), settle(nws)]).then(function (res) {
       wxBusy = false;
       var ok = res[0] || res[2] || res[3];
       if (ok) { wxData = { t: Date.now(), fc: res[0], stc: res[1], mar: res[2], rip: res[3] }; store.set('wx', wxData); }
@@ -1641,25 +1630,19 @@
     });
   }
   function renderWx(failed) {
-    var d = wxData || {}, fc = d.fc, mar = d.mar, now = $('wxNow');
-    now.textContent = '';
-    function tile(lbl, big, sub, cls, extra) { now.appendChild(el('div', { class: 'wx-tile' + (cls ? ' ' + cls : '') }, el('small', { text: lbl }), el('b', { text: big }), el('span', { text: sub }), extra || null)); }
-    if (fc && fc.current) { var w = wmo(fc.current.weather_code); tile('Fort Lauderdale now', r0(fc.current.temperature_2m) + '°', w[0] + ' ' + w[1] + ', wind ' + r0(fc.current.wind_speed_10m) + ' mph'); }
-    else tile('Late March, usually', '79°', 'Highs near 79°, lows in the mid-60s');
-    if (d.stc && d.stc.current) { var w2 = wmo(d.stc.current.weather_code); tile('St. Cloud now', r0(d.stc.current.temperature_2m) + '°', w2[0] + ' ' + w2[1] + '. That’s home.', 'cold'); }
-    else tile('Sunshine', '~9 hrs', 'of sun on a typical March day');
-    var u = mar && mar.hourly_units ? mar.hourly_units : {}, off = mar ? mar.utc_offset_seconds : 0;
-    var sst = mar ? nearestHour(mar.hourly, 'sea_surface_temperature', off) : null, wv = mar ? nearestHour(mar.hourly, 'wave_height', off) : null;
-    tile('Ocean water', sst != null ? r0(toF(sst, u.sea_surface_temperature)) + '°' : '~76°', sst != null ? 'right now, offshore' : 'typical for late March');
-    if (wv != null) { var ft = toFt(wv, u.wave_height), f = waveFeel(ft); tile('Waves now', r1(ft) + ' ft', f[1].charAt(0).toUpperCase() + f[1].slice(1), '', el('span', { class: 'wv ' + f[2], text: f[0] })); }
-    else tile('Waves, usually', '1–3 ft', 'Late March is mostly small to choppy', '', el('span', { class: 'wv mix', text: 'Small to choppy' }));
+    var d = wxData || {}, fc = d.fc, mar = d.mar;
+    var su = mar && mar.hourly_units ? mar.hourly_units.sea_surface_temperature : null, sstDay = {};
+    if (mar && mar.hourly && mar.hourly.time && mar.hourly.sea_surface_temperature) mar.hourly.time.forEach(function (t, i) {
+      var v = mar.hourly.sea_surface_temperature[i]; if (v == null) return; var k = t.slice(0, 10); (sstDay[k] = sstDay[k] || []).push(v);
+    });
+    function waterFor(ds) { var a = sstDay[ds]; if (!a || !a.length) return null; return r0(toF(a.reduce(function (x, y) { return x + y; }, 0) / a.length, su)); }
 
     var days = tripDays(), fIdx = {}, mIdx = {}, live = 0;
     if (fc && fc.daily && fc.daily.time) fc.daily.time.forEach(function (t, i) { fIdx[t] = i; });
     if (mar && mar.daily && mar.daily.time) mar.daily.time.forEach(function (t, i) { mIdx[t] = i; });
     var box = $('wxDays'); box.textContent = '';
     days.forEach(function (ds, k) {
-      var dt = new Date(ds + 'T12:00:00'), lbl = DOW[dt.getDay()] + ', Mar ' + dt.getDate(), tent = ds === '2027-03-26';
+      var dt = new Date(ds + 'T12:00:00'), lbl = DOW[dt.getDay()] + ', Mar ' + dt.getDate(), tent = false;
       var fi = fIdx[ds], mi = mIdx[ds], card;
       if (fi != null) {
         live++;
@@ -1669,20 +1652,21 @@
           el('span', { class: 't' }, r0(dl.temperature_2m_max[fi]) + '° ', el('em', { text: r0(dl.temperature_2m_min[fi]) + '°' })),
           el('span', { class: 'k', text: w[1] + (rain != null ? ', ' + rain + '% rain' : '') }),
           el('span', { class: 'k', text: 'UV ' + r0(dl.uv_index_max[fi]) + ', wind ' + r0(dl.wind_speed_10m_max[fi]) + ' mph' }),
+          el('span', { class: 'k', text: waterFor(ds) != null ? '💧 Ocean ' + waterFor(ds) + '°' : '💧 Ocean usually ~76°' }),
           rain != null && rain >= 60 ? el('a', { class: 'rainy-link', href: '#rainy', text: 'Rainy-day backup?' }) : null);
       } else {
         card = el('div', { class: 'wx-day' + (tent ? ' tent' : '') }, el('span', { class: 'src', text: 'Typical' }),
           el('span', { class: 'd', text: lbl }), el('span', { class: 'ic', 'aria-hidden': 'true', text: '🌤️' }),
           el('span', { class: 't' }, '79° ', el('em', { text: '66°' })),
-          el('span', { class: 'k', text: 'Sunny spells; a quick shower about 1 day in 4' }));
+          el('span', { class: 'k', text: 'Sunny spells; a quick shower about 1 day in 4' }),
+          el('span', { class: 'k', text: waterFor(ds) != null ? '💧 Ocean ' + waterFor(ds) + '°' : '💧 Ocean usually ~76°' }));
         if (mi == null) card.appendChild(el('span', { class: 'wave' }, el('span', { text: '🌊 Usually 1–3 ft' }), el('span', { class: 'wv mix', text: 'Small to choppy' })));
       }
       if (mi != null && mar.daily.wave_height_max[mi] != null) {
         var ft2 = toFt(mar.daily.wave_height_max[mi], mar.daily_units && mar.daily_units.wave_height_max), f2 = waveFeel(ft2);
         card.appendChild(el('span', { class: 'wave' }, el('span', { text: '🌊 Up to ' + r1(ft2) + ' ft' }), el('span', { class: 'wv ' + f2[2], text: f2[0] })));
       }
-      if (k === 0) card.appendChild(el('span', { class: 'k', text: 'Land 5:10 PM' }));
-      if (tent) card.appendChild(el('span', { class: 'k', text: 'Tentative 6th night' }));
+      if (k === 0) card.appendChild(el('span', { class: 'k', text: 'Land 2:46 PM, then drive' })); if (ds === '2027-03-26') card.appendChild(el('span', { class: 'k', text: 'Fly home 3:51 PM' }));
       box.appendChild(card);
     });
     var mode = $('wxMode'); mode.textContent = '';
@@ -1694,18 +1678,18 @@
     }
 
     var rb = $('ripBox'); rb.textContent = '';
-    var rp = d.rip;
-    if (rp && rp.risk) {
+    var rp = d.rip, todayET = new Date(Date.now() - 4 * 3600 * 1000).toISOString().slice(0, 10), onTrip = tripDays().indexOf(todayET) > -1;
+    if (!onTrip) rb.appendChild(el('span', { text: 'During the trip, the day’s rip current risk from the National Weather Service shows here.' }));
+    else if (rp && rp.risk) {
       var cls = /low/.test(rp.risk) ? 'low' : /mod/.test(rp.risk) ? 'moderate' : /high/.test(rp.risk) ? 'high' : '';
       rb.append(el('b', { class: cls, text: 'Rip current risk: ' + rp.risk.charAt(0).toUpperCase() + rp.risk.slice(1) }),
         el('span', { text: (rp.period ? rp.period.charAt(0).toUpperCase() + rp.period.slice(1) : 'Today') + (rp.surf ? ', surf ' + rp.surf : '') + (cls === 'high' ? '. Stay out of the ocean.' : '') }));
     } else rb.appendChild(el('span', { text: 'Rip current risk didn’t load. Open the details for the NWS link.' }));
 
     var ln = $('wxLiveNote');
-    ln.textContent = wxData ? 'Live cards and Forecast cards update automatically: when the page opens, when you come back to it, and every 30 minutes while it stays open. Typical cards stay the same until a real forecast replaces them.'
-      : 'Live conditions couldn’t load, so these cards show typical late-March weather and won’t change until a refresh works. Tap Refresh below to try again.';
+    ln.textContent = '';
     var st = $('wxStamp');
-    if (failed && !wxData) st.textContent = 'Live data didn’t load. Showing typical late-March weather.';
+    if (failed && !wxData) st.textContent = 'The forecast didn’t load, so all days show typical weather.';
     else if (wxData) { var tm = new Date(wxData.t); st.textContent = (failed ? 'Couldn’t refresh. ' : '') + 'Updated ' + tm.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.'; }
   }
   function buildWeather() {
@@ -1893,8 +1877,7 @@
   /* ---------- parents ---------- */
   var PTODO = [['email', 'Email reservations@lagomar.com: are personal blankets, low chairs or pop-up shades OK? What does the $32 cabana include? Steamers vs. lounge chairs? Any multi-day or half-day discounts?'],
     ['autoslash', 'Submit the direct Budget confirmation to autoslash.com/track (optional Alamo Pay Later backup for Mar 20–26)'],
-    ['delta', 'Through Jan 10, 2027: watch Delta Friday (Mar 26) return prices'], ['carcheck', 'Mid-to-late Jan 2027: quick check of budget.com (via Rakuten) and alamo.com for minivan dips'],
-    ['decide', 'By Feb 5, 2027: decide 5 vs. 6 nights and cancel the car placeholder we don’t need']];
+    ['hotel6', 'Extend Lago Mar to 6 nights: check out Fri, Mar 26'], ['car6', 'Book a minivan at DJT for Mar 20–26, then cancel the FLL Budget booking'], ['carcheck', 'Mid-to-late Jan 2027: quick check of budget.com (via Rakuten) and alamo.com for minivan dips']];
   /* ---------- editable checklists (Trip readiness + parent to-dos) ---------- */
   var LIST_UL = { ready: 'readyList', ptodo: 'parentList' }, MAX_ITEMS = 40, MAX_LABEL = 120;
   function isItemList(v) { return isArr(v) && v.every(function (x) { return x && typeof x.id === 'string' && typeof x.label === 'string' && typeof x.done === 'boolean'; }); }
@@ -1909,6 +1892,18 @@
     store.set('lists', LISTS);
   }
   function saveLists() { store.set('lists', LISTS); }
+  /* one-time update for the 6-night DJT itinerary: swap old parent to-dos on this device and in the shared sheet */
+  function migrate6() {
+    if (store.get('mig6', false)) return;
+    var L = LISTS.ptodo;
+    ['delta', 'decide'].forEach(function (id) { var i = findIdx('ptodo', id); if (i > -1) L.splice(i, 1); syncPush({ action: 'deleteItem', list: 'ptodo', item: id }); });
+    [['hotel6', 'Extend Lago Mar to 6 nights: check out Fri, Mar 26'], ['car6', 'Book a minivan at DJT for Mar 20–26, then cancel the FLL Budget booking']].forEach(function (r, k) {
+      if (findIdx('ptodo', r[0]) < 0) L.splice(Math.min(2 + k, L.length), 0, { id: r[0], label: r[1], done: false });
+      syncPush({ action: 'addItem', list: 'ptodo', item: r[0], label: r[1], index: 2 + k });
+    });
+    saveLists(); store.set('mig6', true);
+    if (built) renderChecklist('ptodo');
+  }
   function cleanLabel(v) { return String(v).replace(/\s+/g, ' ').trim().slice(0, MAX_LABEL); }
   function findIdx(name, id) { for (var i = 0; i < LISTS[name].length; i++) if (LISTS[name][i].id === id) return i; return -1; }
   function newId() { return 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -2082,6 +2077,7 @@
   /* returning visitor who already revealed: build everything now that all data is defined */
   sizePass();
   if (html.classList.contains('revealed')) { applyRevealedText(); initRevealedUI(); sizePass(); $('arcDraw').style.strokeDasharray = 'none'; $('plane').setAttribute('transform', 'translate(600,120) rotate(40)'); }
+  migrate6();
   startSync();
 })();
 </script>
