@@ -409,6 +409,24 @@
   .check[aria-checked="true"] .lbl{color:var(--muted);text-decoration:line-through}
   .store-note{font-size:.82rem;color:var(--muted);margin-top:var(--s3)}
 
+
+  /* packing lists */
+  .pk-who{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px var(--s3);margin-bottom:var(--s4)}
+  .pk-who::-webkit-scrollbar{display:none}
+  .pk-who button{all:unset;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:var(--pill);border:1px solid var(--line);background:#fff;font-weight:800}
+  .pk-who button:focus-visible{outline:3px solid var(--coral)}
+  .pk-who button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .pk-who .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:900}
+  .pk-who small{font-weight:750;opacity:.7;font-variant-numeric:tabular-nums}
+  .pk-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s5)}
+  .pk-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+  .pk-head h3{font-size:1.7rem;font-stretch:74%;font-weight:900}
+  .pk-groups{display:grid;gap:var(--s4) var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+  .pk-groups h4{font-size:.92rem;font-weight:850;color:var(--muted);margin:0 0 4px}
+  .pk-groups .check{padding:6px 8px}
+  .pk-extra .citem .tool-btn{opacity:.8}
+  .pk-tip{font-size:.92rem;color:var(--ink2);background:var(--sky-soft);border-radius:var(--r-sm);padding:10px 12px;margin:0 0 var(--s4)}
+
   /* food tabs */
   .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:var(--s5)}
   .tabs::-webkit-scrollbar{display:none}
@@ -556,6 +574,7 @@
     <div class="navlinks spoiler" id="navlinks">
       <a href="#resort">Resort</a>
       <a href="#plan">Game plan</a>
+      <a href="#packing">Packing</a>
       <a href="#weather">Weather</a>
       <a href="#sidetrips">Side trips</a>
       <a href="#rainy">Rainy day</a>
@@ -713,6 +732,18 @@
     </div>
     <div class="stepper reveal" role="tablist" aria-label="Trip phases" id="stepper"></div>
     <div class="phase-shell reveal" id="phaseShell"><div id="phase" role="tabpanel" tabindex="0"></div></div>
+  </div>
+</section>
+
+<!-- =============== PACKING =============== -->
+<section id="packing" class="block" aria-labelledby="pkTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="pkTitle">Packing lists</h2>
+      <p>Everyone gets their own list. Pick your name, then tap things as they go in the bag.</p>
+    </div>
+    <div class="pk-who reveal" role="tablist" aria-label="Whose packing list" id="pkWho"></div>
+    <div class="pk-card reveal" id="pkCard" role="tabpanel"></div>
   </div>
 </section>
 
@@ -1331,7 +1362,7 @@
 
   /* ---------- everything below the hero is built after the reveal ---------- */
   var built = false;
-  function initRevealedUI() { if (built) return; built = true; buildBento(); buildPlan(); buildTrips(); buildRainy(); buildReady(); buildFood(); buildParents(); buildWeather(); buildBeachEst(); observe(); }
+  function initRevealedUI() { if (built) return; built = true; buildBento(); buildPlan(); buildTrips(); buildRainy(); buildReady(); buildFood(); buildParents(); renderPack(); buildWeather(); buildBeachEst(); observe(); }
 
   /* ---------- bento + lightbox ---------- */
   var PHOTOS = [
@@ -1566,6 +1597,65 @@
   }
 
 
+
+
+  /* ---------- packing lists (saved on this device) ---------- */
+  var PACK = [["Mom", [["Clothes", ["Shorts and short sleeves", "Pants and long sleeves", "Socks, undies and bras", "Pajamas", "Sweater or jacket", "Shoes and sandals", "Running shoes, socks, sports bra and ponytail holder"]], ["Beach", ["Swimsuit", "Robe or swim cover-up"]], ["Toiletries & care", ["Toothbrush, toothpaste and mouthwash", "Deodorant", "Contacts case, solution and glasses", "Chapstick", "Hand cream and Aquaphor", "Makeup and face lotion", "Face cream", "Nail clipper", "Washcloths", "Hair iron", "Nose spray", "Vitamins and collagen", "Meds (ibuprofen, etc.) and prescriptions", "Personal care items"]], ["Gear", ["Phone charger, watch charger and earbuds", "Ear plugs", "Battery night lights", "Yeti travel mug with water and coffee tops", "Coffee", "Purse"]]]], ["Dad", [["Clothes", ["Shorts and short sleeves x7", "Pants and long sleeves x1", "Socks and undies x8", "Pajamas x2", "Light jacket", "Sneakers", "Sandals"]], ["Beach", ["Swimsuit x2", "Sun hat or ball cap", "Sunglasses"]], ["Toiletries & care", ["Toothbrush and toothpaste", "Deodorant", "Razor", "Daily meds"]], ["Gear", ["Phone and watch chargers", "Earbuds", "Wallet and ID", "Water bottle"]]]], ["Ella", [["Clothes", ["Shorts and short sleeves x7", "Pants and long sleeves x1", "Socks and undies x8", "Bras", "Pajamas x2", "Light jacket", "Sneakers", "Sandals"]], ["Beach", ["Swimsuit x2", "Robe or swim cover-up", "Beach towel", "Water shoes", "Sun hat or ball cap", "Sunglasses"]], ["Toiletries & care", ["Toothbrush and toothpaste", "Deodorant", "Brush", "Face creams", "Glasses case", "Contacts case and solution", "Retainers", "Vitamins", "Personal care items"]], ["Gear", ["Phone and charger", "Watch and charger", "Earbuds", "Water bottle"]]]], ["Ruby", [["Clothes", ["Shorts and short sleeves x7", "Pants and long sleeves x1", "Socks and undies x8", "Bras", "Pajamas x2", "Light jacket", "Sneakers", "Sandals"]], ["Beach", ["Swimsuit x2", "Robe or swim cover-up", "Beach towel", "Water shoes", "Sun hat or ball cap", "Sunglasses"]], ["Toiletries & care", ["Toothbrush and toothpaste", "Deodorant", "Brush", "Face creams", "Glasses case", "Contacts case and solution", "Retainers", "Vitamins", "Personal care items"]], ["Gear", ["Watch and charger", "Earbuds", "Water bottle"]]]], ["Andy", [["Clothes", ["Shorts and short sleeves x7", "Pants and long sleeves x1", "Socks and undies x8", "Pajamas x2", "Light jacket", "Sneakers", "Sandals"]], ["Beach", ["Swimsuit x2", "Beach towel", "Water shoes", "Sun hat or ball cap", "Sunglasses"]], ["Toiletries & care", ["Toothbrush and toothpaste", "Deodorant", "Braces supplies (rubber bands)"]], ["Gear", ["Watch and charger", "Water bottle"]]]], ["Lucy", [["Clothes", ["Shorts and short sleeves x7", "Pants and long sleeves x1", "Socks and undies x8", "Pajamas x2", "Light jacket", "Sneakers", "Sandals"]], ["Beach", ["Swimsuit x2", "Robe or swim cover-up", "Beach towel", "Water shoes", "Life jacket", "Sun hat or ball cap", "Sunglasses"]], ["Toiletries & care", ["Toothbrush and toothpaste", "Brush", "Tubby Todd and Aquaphor"]], ["Gear", ["Water bottle"]]]], ["Family", [["Health", ["Sunscreen (reef-safe)", "Aloe for sunburn", "Bug spray", "Family meds bag (allergy, tummy, pain relief)", "Covid and flu tests", "Spray leave-in conditioner"]], ["Beach & fun", ["Sand toys", "Books for the beach", "Bluetooth speaker", "Snacks"]], ["Travel", ["Booster seat for Lucy", "AirTags in every bag, carry-ons too", "Quart-size clear bag for liquids, 1 per person", "Clothespin hooks and line", "Plastic grocery bags"]]]]];
+  var PK_COLORS = COLORS.concat(['#0F172A']);
+  var pk = store.get('pack', null, function (v) { return v && typeof v.c === 'object' && typeof v.x === 'object'; }) || { c: {}, x: {} };
+  var pkWho = store.get('packWho', Math.min(voter, 5), function (v) { return typeof v === 'number' && v >= 0 && v < PACK.length; });
+  function pkSave() { store.set('pack', pk); }
+  function pkItems(w) { var a = []; PACK[w][1].forEach(function (g) { a = a.concat(g[1]); }); return a.concat(pk.x[w] || []); }
+  function pkDone(w) { var c = pk.c[w] || {}; return pkItems(w).filter(function (x) { return c[x]; }).length; }
+  function pkRow(w, label, custom) {
+    var c = pk.c[w] = pk.c[w] || {};
+    var b = el('button', { type: 'button', class: 'check', role: 'checkbox', 'aria-checked': String(!!c[label]) },
+      el('span', { class: 'box', 'aria-hidden': 'true' }, svgCheck()), el('span', { class: 'lbl', text: label }));
+    b.addEventListener('click', function () { c[label] = !c[label]; if (!c[label]) delete c[label]; b.setAttribute('aria-checked', String(!!c[label])); pkSave(); pkMeta(); syncPush({ action: 'packCheck', who: PACK[w][0], label: label, done: !!c[label] }); });
+    if (!custom) return el('li', null, b);
+    return el('li', { class: 'citem' }, b, el('span', { class: 'row-tools' },
+      el('button', { type: 'button', class: 'tool-btn del', 'aria-label': 'Delete “' + label + '”', title: 'Delete', text: '✕', onclick: function () {
+        var arr = pk.x[w] || [], i = arr.indexOf(label); if (i < 0) return; arr.splice(i, 1); var was = !!c[label]; delete c[label]; pkSave(); renderPack(); syncPush({ action: 'packDel', who: PACK[w][0], label: label });
+        toast('Removed “' + label + '”', { action: 'Undo', onAction: function () { arr.splice(i, 0, label); if (was) c[label] = true; pkSave(); renderPack(); syncPush({ action: 'packAdd', who: PACK[w][0], label: label, index: i }); if (was) syncPush({ action: 'packCheck', who: PACK[w][0], label: label, done: true }); } });
+      } })));
+  }
+  function pkMeta() {
+    PACK.forEach(function (p, w) { var sm = document.querySelector('#pkWho [data-w="' + w + '"] small'); if (sm) sm.textContent = pkDone(w) + '/' + pkItems(w).length; });
+    var tot = pkItems(pkWho).length, d = pkDone(pkWho), pct = tot ? Math.round(d / tot * 100) : 0;
+    var bar = $('pkBar'), pc = $('pkPct'); if (bar) bar.style.width = pct + '%'; if (pc) pc.textContent = d === tot && tot ? 'Packed!' : d + ' of ' + tot;
+  }
+  function renderPack() {
+    var who = $('pkWho'); who.textContent = '';
+    PACK.forEach(function (p, w) {
+      who.appendChild(el('button', { type: 'button', role: 'tab', 'aria-selected': String(w === pkWho), 'data-w': String(w), 'aria-controls': 'pkCard',
+        onclick: function () { pkWho = w; store.set('packWho', w); renderPack(); } },
+        el('span', { class: 'av', style: 'background:' + PK_COLORS[w], 'aria-hidden': 'true', text: w === 6 ? '★' : initial(p[0]) }), p[0], el('small')));
+    });
+    var p = PACK[pkWho], card = $('pkCard'); card.textContent = '';
+    card.appendChild(el('div', { class: 'pk-head' }, el('h3', { text: pkWho === 6 ? 'Family stuff' : p[0] + '’s list' }),
+      el('button', { type: 'button', class: 'linkbtn', text: 'Uncheck all', onclick: function () {
+        var w = pkWho, prev = pk.c[w] || {}; pk.c[w] = {}; pkSave(); renderPack(); syncPush({ action: 'packSetDone', who: p[0], done: [] }); toast('Unchecked ' + p[0] + '’s list', { action: 'Undo', onAction: function () { pk.c[w] = prev; pkSave(); renderPack(); syncPush({ action: 'packSetDone', who: p[0], done: Object.keys(prev) }); } });
+      } })));
+    card.appendChild(el('div', { class: 'meter' }, el('div', { class: 'track', 'aria-hidden': 'true' }, el('i', { id: 'pkBar' })), el('b', { id: 'pkPct' })));
+    if (pkWho === 1) card.appendChild(el('p', { class: 'pk-tip', text: 'Starter list for Dad: the planning doc didn’t have one yet. Add or remove anything below.' }));
+    if (pkWho === 6) card.appendChild(el('p', { class: 'pk-tip', text: 'Shared items a parent packs. Each person gets 1 free carry-on and 1 personal item on Delta; liquids go in a quart bag (3.4 oz or less each).' }));
+    else card.appendChild(el('p', { class: 'pk-tip', text: 'Florida runs about 80° by day and low 60s at night. Keep a jacket in your carry-on: Minneapolis is near freezing when we land Friday night.' }));
+    var groups = el('div', { class: 'pk-groups' });
+    p[1].forEach(function (g) { groups.appendChild(el('div', null, el('h4', { text: g[0] }), el('ul', { class: 'checks' }, g[1].map(function (x) { return pkRow(pkWho, x, false); })))); });
+    var extra = pk.x[pkWho] || [];
+    var input = el('input', { type: 'text', maxlength: '80', placeholder: 'Add something…', 'aria-label': 'Add an item to ' + p[0] + '’s list' });
+    var form = el('form', { class: 'addrow item-add', autocomplete: 'off' }, input, el('button', { class: 'btn btn-coral btn-sm', type: 'submit', text: 'Add' }));
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); var v = input.value.trim().slice(0, 80); if (!v) return;
+      if (pkItems(pkWho).indexOf(v) > -1) { toast('That’s already on the list'); return; }
+      (pk.x[pkWho] = pk.x[pkWho] || []).push(v); pkSave(); syncPush({ action: 'packAdd', who: p[0], label: v }); renderPack(); var ni = document.querySelector('#pkCard .item-add input'); if (ni) ni.focus();
+    });
+    groups.appendChild(el('div', { class: 'pk-extra' }, el('h4', { text: 'Extras' }), el('ul', { class: 'checks' }, extra.map(function (x) { return pkRow(pkWho, x, true); })), form));
+    card.appendChild(groups);
+    card.appendChild(el('p', { class: 'store-note', 'data-sync': '', text: (SYNC_URL && SYNC_TEXT) || 'Saves on this device only.' }));
+    card.setAttribute('aria-label', p[0] + ' packing list');
+    pkMeta();
+  }
 
   /* ---------- weather & waves ---------- */
   var WX_LAT = 26.0977, WX_LON = -80.1053, STC_LAT = 45.5579, STC_LON = -94.1632;
@@ -1983,6 +2073,7 @@
 
 
   /* ---------- family sync through the Google Sheet ---------- */
+  var SYNC_TEXT = 'Saves on this device only.';
   var SY = { pending: store.get('pending', [], isArr), busy: false, again: false, code: store.get('code', '', function (v) { return typeof v === 'string'; }) };
   function votesObj(v) { var o = {}; PEOPLE.forEach(function (p, i) { o[p] = v[i].slice(); }); return o; }
   function setSync(state) {
@@ -1992,6 +2083,7 @@
     else if (SYNC_URL && state === 'off') { html.classList.add('sync-off'); text = 'Can’t reach the family Sheet right now. Saved on this phone; it will sync when it reconnects.'; }
     else if (SYNC_URL && state === 'code') { html.classList.add('sync-off'); text = 'Enter the family code in Side trips to sync.'; }
     else if (SYNC_URL) text = 'Connecting to the family Sheet…';
+    SYNC_TEXT = text;
     document.querySelectorAll('[data-sync]').forEach(function (n) { n.textContent = text; });
   }
   function applyRemote(st) {
@@ -2012,6 +2104,33 @@
         if (built && !listBusy(name)) renderChecklist(name);
       }
     });
+    applyPack(st.pack);
+  }
+  function applyPack(rp) {
+    if (!rp || typeof rp !== 'object') return;   // older script: packing stays on this phone
+    if (!store.get('packSynced', false)) {
+      store.set('packSynced', true);
+      var sent = false;
+      PACK.forEach(function (pp, w) {
+        var d = Object.keys(pk.c[w] || {}), x = pk.x[w] || [];
+        if (d.length || x.length) { sent = true; syncPush({ action: 'packMerge', who: pp[0], done: d, extra: x }); }
+      });
+      if (sent) return;   // the merged list comes back after these send
+    }
+    var nc = {}, nx = {};
+    PACK.forEach(function (pp, w) {
+      var r = rp[pp[0]] || {}, done = isArr(r.done) ? r.done.filter(function (x) { return typeof x === 'string'; }) : [];
+      nx[w] = isArr(r.extra) ? r.extra.filter(function (x) { return typeof x === 'string'; }) : [];
+      nc[w] = {}; done.forEach(function (l) { nc[w][l] = true; });
+      if (!nx[w].length) delete nx[w];
+      if (!done.length) delete nc[w];
+    });
+    var cur = { c: {}, x: {} };
+    PACK.forEach(function (pp, w) { if (pk.c[w] && Object.keys(pk.c[w]).length) cur.c[w] = pk.c[w]; if (pk.x[w] && pk.x[w].length) cur.x[w] = pk.x[w]; });
+    if (JSON.stringify(cur) === JSON.stringify({ c: nc, x: nx })) return;
+    pk = { c: nc, x: nx }; pkSave();
+    var ae = document.activeElement;
+    if (built && !(ae && ae.closest && ae.closest('#pkCard') && ae.tagName === 'INPUT' && ae.value)) renderPack();
   }
   function isBuiltIn(name, id) { return (name === 'ready' ? READY : PTODO).some(function (r) { return r[0] === id; }); }
   function needCode() { setSync('code'); var f = $('codeForm'); if (f) f.hidden = false; }
@@ -2033,6 +2152,9 @@
       if (!res.ok && res.error === 'full') toast('That list is full (40 items).');
       if (!res.ok && (res.error === 'bad-action' || res.error === 'bad-item') && /Item$/.test(op.action) && !SY.warned) {
         SY.warned = true; toast('Added and renamed items are saved on this phone. Update the Google script so they sync for everyone.', { duration: 7000 });
+      }
+      if (!res.ok && res.error === 'bad-action' && /^pack/.test(op.action) && !SY.packWarned) {
+        SY.packWarned = true; toast('Packing lists are saved on this phone. Update the Google script so they sync for everyone.', { duration: 7000 });
       }
       setSync('live');
       if (SY.pending.length || SY.again) { SY.again = false; flush(); return; }
