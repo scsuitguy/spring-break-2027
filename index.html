@@ -427,6 +427,32 @@
   .pk-extra .citem .tool-btn{opacity:.8}
   .pk-tip{font-size:.92rem;color:var(--ink2);background:var(--sky-soft);border-radius:var(--r-sm);padding:10px 12px;margin:0 0 var(--s4)}
 
+
+  /* seat flight (3D) */
+  .seatfly{background:linear-gradient(180deg,#0B1B33,#13294B);color:#fff;position:relative}
+  .seatfly .sec-head p{color:#cbd5e1}
+  .seatfly .sec-head{padding-top:var(--s7)}
+  .sf-track{display:none;position:relative}
+  .seatfly.sf-3d .sf-track{display:block;height:320vh}
+  .seatfly.sf-3d .sf-flat{display:none}
+  .sf-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  .sf-sticky canvas{display:block;width:100%;height:100%}
+  .sf-cap{position:absolute;left:50%;top:clamp(72px,11vh,110px);transform:translateX(-50%);width:min(92%,560px);text-align:center;pointer-events:none}
+  .sf-cap b{display:block;font-size:clamp(1.5rem,5vw,2.4rem);font-stretch:72%;font-weight:900;line-height:1.05;text-shadow:0 2px 16px rgba(2,6,23,.6)}
+  .sf-cap span{display:block;margin-top:6px;font-weight:650;color:#e2e8f0;text-shadow:0 1px 10px rgba(2,6,23,.7)}
+  .sf-chips{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:0 12px;transition:opacity .4s}
+  .sf-chips button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 5px;border-radius:var(--pill);background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.18);font-weight:800;font-size:.9rem;backdrop-filter:blur(6px)}
+  .sf-chips button:focus-visible{outline:3px solid var(--coral)}
+  .sf-chips button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+  .sf-chips .av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.78rem;font-weight:900}
+  .sf-hint{position:absolute;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 4px);transform:translateX(-50%);font-weight:750;font-size:.88rem;color:#e2e8f0;transition:opacity .4s;white-space:nowrap}
+  .sf-flat{padding:0 0 var(--s7)}
+  .sf-map{display:grid;grid-template-columns:repeat(3,44px) 34px repeat(3,44px);gap:8px;justify-content:center;align-items:center;background:#e2e8f0;border-radius:28px;padding:18px 14px;width:max-content;margin:0 auto}
+  .sf-map .rn{text-align:center;color:#64748b;font-weight:800}
+  .sf-map .st{width:44px;height:44px;border-radius:10px;background:#1E3A8A;display:grid;place-items:center;font-weight:900;color:#fff;font-size:.85rem}
+  .sf-map .st.us{box-shadow:0 0 0 3px #fff inset}
+  .sf-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:var(--s4);font-weight:700;color:#cbd5e1}
+
   /* food tabs */
   .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:var(--s5)}
   .tabs::-webkit-scrollbar{display:none}
@@ -682,6 +708,26 @@
 </header>
 
 <main id="main">
+
+<!-- =============== SEAT FLIGHT =============== -->
+<section id="seats" class="seatfly" aria-labelledby="sfTitle">
+  <div class="wrap sec-head reveal">
+    <h2 id="sfTitle">Find your seat</h2>
+    <p id="sfSub">Delta 1606 to Florida: here’s where everyone sits.</p>
+  </div>
+  <div class="sf-track" id="sfTrack">
+    <div class="sf-sticky">
+      <canvas id="sfCanvas" aria-label="3D view of the airplane cabin with the Stanley family’s seats in rows 29 and 30" role="img"></canvas>
+      <div class="sf-cap" aria-live="polite"><b id="sfCapB">Boarding DL 1606</b><span id="sfCapS">Main cabin, Airbus A321</span></div>
+      <div class="sf-hint" id="sfHint">Scroll to walk the aisle ↓</div>
+      <div class="sf-chips" id="sfChips" role="group" aria-label="Show a person’s seat" style="opacity:0"></div>
+    </div>
+  </div>
+  <div class="wrap sf-flat">
+    <div class="sf-map" id="sfMap" aria-label="Seat map for rows 28 to 31"></div>
+    <div class="sf-legend" id="sfLegend"></div>
+  </div>
+</section>
 
 <!-- =============== RESORT BENTO =============== -->
 <section id="resort" class="block white" aria-labelledby="resortTitle">
@@ -1074,6 +1120,19 @@
   /* DL 1606 MSP → DJT seats, rows 29–30 (A window, B middle, C aisle) */
   var SEATS = [{ row: 30, seat: 'C' }, { row: 29, seat: 'C' }, { row: 29, seat: 'A' }, { row: 30, seat: 'A' }, { row: 29, seat: 'B' }, { row: 30, seat: 'B' }];
   var SEAT_KIND = { A: 'window', B: 'middle', C: 'aisle' };
+  window.SB27 = { people: PEOPLE, colors: COLORS, seats: SEATS, kind: SEAT_KIND, pax: function () { return pax; } };
+  (function buildFlatMap() {
+    var map = $('sfMap'), lg = $('sfLegend'); if (!map) return;
+    [28, 29, 30, 31].forEach(function (r) {
+      ['A', 'B', 'C', null, 'D', 'E', 'F'].forEach(function (c) {
+        if (!c) { map.appendChild(el('span', { class: 'rn', text: String(r) })); return; }
+        var who = -1; SEATS.forEach(function (st, i) { if (st.row === r && st.seat === c) who = i; });
+        map.appendChild(who > -1 ? el('span', { class: 'st us', style: 'background:' + COLORS[who], title: PEOPLE[who] + ' ' + r + c, text: initial(PEOPLE[who]) })
+          : el('span', { class: 'st', 'aria-hidden': 'true' }));
+      });
+    });
+    PEOPLE.forEach(function (n, i) { lg.appendChild(el('span', { text: n + ' ' + SEATS[i].row + SEATS[i].seat })); });
+  })();
   function renderPax() {
     var box = $('paxChips'); box.textContent = '';
     PEOPLE.forEach(function (name, i) {
@@ -2209,6 +2268,164 @@
   migrate6();
   startSync();
 })();
+</script>
+<script type="module">
+/* Scroll-driven 3D walk down the cabin of DL 1606 to rows 29–30. Falls back to the flat seat map if 3D can't run. */
+const sec = document.getElementById('seats');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function webglOK() { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } }
+if (sec && window.SB27 && !reduce && webglOK()) {
+  import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js').then(start).catch(() => {});
+}
+function start(THREE) {
+  const D = window.SB27;
+  sec.classList.add('sf-3d');
+  const sub = document.getElementById('sfSub'); if (sub) sub.textContent = 'Delta 1606 to Florida. Scroll to walk down the aisle to rows 29 and 30.';
+  const canvas = document.getElementById('sfCanvas'), track = document.getElementById('sfTrack');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#0B1B33');
+  scene.fog = new THREE.Fog('#0B1B33', 18, 44);
+  const cam = new THREE.PerspectiveCamera(55, 1, 0.1, 120);
+
+  scene.add(new THREE.HemisphereLight('#dbeafe', '#1e293b', 1.6));
+  const sun = new THREE.DirectionalLight('#fff7ed', 1.6); sun.position.set(-6, 12, 4); scene.add(sun);
+
+  const ROW0 = 10, ROW1 = 34, PITCH = 0.95, R = 2.75;
+  const Z = r => (r - ROW0) * PITCH;
+  const X = { A: -2.05, B: -1.42, C: -0.79, D: 0.79, E: 1.42, F: 2.05 };
+  const len = Z(ROW1) - Z(ROW0) + 4, zc = (Z(ROW0) + Z(ROW1)) / 2;
+
+  // floor + carpet aisle
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.1, len), new THREE.MeshStandardMaterial({ color: '#334155', roughness: .9 }));
+  floor.position.set(0, -0.05, zc); scene.add(floor);
+  const aisle = new THREE.Mesh(new THREE.PlaneGeometry(0.9, len), new THREE.MeshStandardMaterial({ color: '#1E3A8A', roughness: 1 }));
+  aisle.rotation.x = -Math.PI / 2; aisle.position.set(0, 0.002, zc); scene.add(aisle);
+  // cutaway fuselage walls (lower part of a cylinder, open on top)
+  const wallMat = new THREE.MeshStandardMaterial({ color: '#E2E8F0', roughness: .7, side: THREE.DoubleSide });
+  [-1, 1].forEach(side => {
+    const g = new THREE.CylinderGeometry(R, R, len, 40, 1, true, side < 0 ? Math.PI * 1.32 : Math.PI * 0.35, Math.PI * 0.33);
+    const m = new THREE.Mesh(g, wallMat); m.rotation.x = Math.PI / 2; m.position.set(0, 1.25, zc); scene.add(m);
+  });
+  // windows: glowing sky panes on each wall
+  const winMat = new THREE.MeshBasicMaterial({ color: '#7DD3FC' });
+  const winG = new THREE.PlaneGeometry(0.34, 0.5);
+  for (let r = ROW0; r <= ROW1; r++) {
+    [-1, 1].forEach(side => {
+      const w = new THREE.Mesh(winG, winMat);
+      w.position.set(side * (R - 0.04), 1.45, Z(r) + 0.2);
+      w.rotation.y = -side * Math.PI / 2;
+      scene.add(w);
+    });
+  }
+  // seats
+  const navy = new THREE.MeshStandardMaterial({ color: '#1E3A8A', roughness: .6 });
+  const cushG = new THREE.BoxGeometry(0.56, 0.16, 0.52), backG = new THREE.BoxGeometry(0.56, 0.78, 0.14), armG = new THREE.BoxGeometry(0.06, 0.12, 0.46);
+  const ours = {}; // "29A" -> {group, mat, i}
+  D.seats.forEach((st, i) => { ours[st.row + st.seat] = i; });
+  const pulses = [];
+  for (let r = ROW0; r <= ROW1; r++) {
+    for (const c of 'ABCDEF') {
+      if (r === 25 && 'ABC'.includes(c)) continue;          // lavatory side
+      if (r === 26 && (c === 'A' || c === 'F')) continue;   // exit-row gap
+      const g = new THREE.Group();
+      const i = ours[r + c];
+      const mat = i == null ? navy : new THREE.MeshStandardMaterial({ color: D.colors[i], roughness: .45, emissive: new THREE.Color(D.colors[i]), emissiveIntensity: 0 });
+      const cu = new THREE.Mesh(cushG, mat); cu.position.set(0, 0.46, 0); g.add(cu);
+      const bk = new THREE.Mesh(backG, mat); bk.position.set(0, 0.86, 0.25); bk.rotation.x = 0.12; g.add(bk);
+      const arm = new THREE.Mesh(armG, navy); arm.position.set(0.3, 0.6, 0.02); g.add(arm);
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.38, 0.06), new THREE.MeshStandardMaterial({ color: '#475569' })); leg.position.set(0, 0.19, 0); g.add(leg);
+      g.position.set(X[c], 0, Z(r));
+      scene.add(g);
+      if (i != null) pulses.push({ g, mat, i });
+    }
+  }
+  // lavatory block at row 25 (ABC side)
+  const lav = new THREE.Mesh(new THREE.BoxGeometry(1.9, 2.0, 0.8), new THREE.MeshStandardMaterial({ color: '#CBD5E1' }));
+  lav.position.set(-1.42, 1.0, Z(25)); scene.add(lav);
+  // row number tags on the aisle
+  function labelTex(text, bg, fg, w = 128, h = 128, font = 72) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+    if (bg) { x.fillStyle = bg; x.beginPath(); x.arc(w / 2, h / 2, Math.min(w, h) / 2 - 4, 0, Math.PI * 2); x.fill(); x.lineWidth = 8; x.strokeStyle = '#fff'; x.stroke(); }
+    x.fillStyle = fg; x.font = '900 ' + font + 'px Archivo, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, w / 2, h / 2 + 4);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  [16, 20, 24, 28, 29, 30, 32].forEach(r => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTex(String(r), null, r === 29 || r === 30 ? '#FDBA74' : '#94A3B8', 128, 64, 48), transparent: true }));
+    sp.scale.set(0.44, 0.22, 1); sp.position.set(0, 1.45, Z(r)); scene.add(sp);
+  });
+  // initials floating above our seats
+  const tags = D.seats.map((st, i) => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTex(D.people[i].charAt(0), D.colors[i], '#fff'), transparent: true, opacity: 0, depthTest: false }));
+    sp.scale.set(0.34, 0.34, 1); sp.position.set(X[st.seat], 1.6, Z(st.row) + 0.1); sp.renderOrder = 10; scene.add(sp); return sp;
+  });
+
+  // camera keyframes: [progress, position, look-at target]
+  const K = [
+    [0.00, [6, 9, Z(5)], [0, 0.5, Z(22)]],
+    [0.28, [0, 2.3, Z(10.5)], [0, 1.2, Z(22)]],
+    [0.72, [0, 1.75, Z(26.2)], [0, 1.2, Z(36)]],
+    [1.00, [0.7, 4.4, Z(25.6)], [-1.42, 0.5, Z(29.8)]]
+  ];
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const V = a => new THREE.Vector3(a[0], a[1], a[2]);
+  const pos = new THREE.Vector3(), tgt = new THREE.Vector3();
+  function camAt(p) {
+    let k = 0; while (k < K.length - 2 && p > K[k + 1][0]) k++;
+    const a = K[k], b = K[k + 1], t = ease(Math.min(1, Math.max(0, (p - a[0]) / (b[0] - a[0]))));
+    pos.copy(V(a[1])).lerp(V(b[1]), t); tgt.copy(V(a[2])).lerp(V(b[2]), t);
+    cam.position.copy(pos); cam.lookAt(tgt);
+  }
+
+  // UI: captions, chips
+  const capB = document.getElementById('sfCapB'), capS = document.getElementById('sfCapS'), hint = document.getElementById('sfHint'), chips = document.getElementById('sfChips');
+  let sel = -1, lastCap = '';
+  D.people.forEach((n, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+    const av = document.createElement('span'); av.className = 'av'; av.style.background = D.colors[i]; av.textContent = n.charAt(0); av.setAttribute('aria-hidden', 'true');
+    b.append(av, n); b.addEventListener('click', () => { sel = sel === i ? -1 : i; [...chips.children].forEach((c, j) => c.setAttribute('aria-pressed', String(j === sel))); lastCap = ''; draw(); });
+    chips.appendChild(b);
+  });
+  function setCap(b, s) { const key = b + '|' + s; if (key === lastCap) return; lastCap = key; capB.textContent = b; capS.textContent = s; }
+
+  let prog = 0, visible = false, raf = 0, t0 = performance.now();
+  function measure() {
+    const r = track.getBoundingClientRect(), span = r.height - innerHeight;
+    prog = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+  }
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 0.8 ? 68 : 55; cam.updateProjectionMatrix();
+  }
+  function draw() {
+    const now = performance.now(), tt = (now - t0) / 1000;
+    camAt(prog);
+    const show = Math.min(1, Math.max(0, (prog - 0.74) / 0.18));
+    pulses.forEach(o => {
+      const on = sel === -1 || sel === o.i;
+      o.mat.emissiveIntensity = show * (on ? 0.35 + 0.25 * Math.sin(tt * 3 + o.i) : 0.05);
+      const sc = sel === o.i ? 1 + 0.06 * Math.sin(tt * 5) : 1; o.g.scale.set(sc, sc, sc);
+    });
+    tags.forEach((sp, i) => { sp.material.opacity = show * (sel === -1 || sel === i ? 1 : 0.25); sp.position.y = 1.6 + 0.04 * Math.sin(tt * 2 + i); });
+    chips.style.opacity = String(show); chips.style.pointerEvents = show > 0.5 ? 'auto' : 'none';
+    hint.style.opacity = String(1 - Math.min(1, prog / 0.08)) ;
+    if (sel > -1 && show > 0.5) { const st = D.seats[sel]; setCap(D.people[sel] + ': ' + st.row + st.seat, D.kind[st.seat].charAt(0).toUpperCase() + D.kind[st.seat].slice(1) + ' seat, row ' + st.row); }
+    else if (prog < 0.2) setCap('Boarding DL 1606', 'Main cabin, Airbus A321, MSP to DJT');
+    else if (prog < 0.74) setCap('Walking down the aisle…', 'Rows 29 and 30 are near the back');
+    else setCap('Rows 29 and 30: that’s us!', 'Tap a name to find a seat');
+    renderer.render(scene, cam);
+  }
+  function loop() { raf = 0; if (!visible || document.hidden) return; measure(); draw(); raf = requestAnimationFrame(loop); }
+  function kick() { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(loop); }
+  new IntersectionObserver(es => { visible = es.some(e => e.isIntersecting); if (visible) { resize(); kick(); } }, { rootMargin: '100px' }).observe(track);
+  addEventListener('resize', () => { resize(); measure(); draw(); });
+  document.addEventListener('visibilitychange', kick);
+  // the page starts sealed; size up once the reveal shows the section
+  new ResizeObserver(() => { resize(); measure(); draw(); }).observe(canvas);
+  sel = -1; resize(); measure(); draw();
+}
 </script>
 </body>
 </html>
