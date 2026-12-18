@@ -633,11 +633,11 @@
           </div>
           <!-- BACK -->
           <div class="face back" id="passBack" aria-hidden="true">
-            <div class="pass-top"><span><b>Gate &amp; seat info</b></span><span id="backName">Mom</span></div>
+            <div class="pass-top"><span><b>Seat info</b></span><span id="backName">Mom</span></div>
             <h3>Fort Lauderdale, here we come.</h3>
             <dl class="back-grid">
-              <div><dt>Gate</dt><dd>Posted at MSP on travel day</dd></div>
-              <div><dt>Seat</dt><dd>Assigned by Delta at check-in</dd></div>
+              <div><dt>Seat to Florida</dt><dd id="seatOut">30C, aisle</dd></div>
+              <div><dt>Your row-mates</dt><dd id="seatMates">Ruby and Lucy</dd></div>
               <div><dt>Boarding</dt><dd>Together, as a crew of six</dd></div>
             </dl>
             <div class="challenge" aria-live="polite">
@@ -654,7 +654,7 @@
 
       <div class="pass-controls" role="group" aria-label="Choose a passenger" id="paxChips"></div>
       <div class="pass-controls spoiler">
-        <button type="button" class="btn btn-coral" id="flipBtn" aria-pressed="false">Flip pass for gate &amp; seat info</button>
+        <button type="button" class="btn btn-coral" id="flipBtn" aria-pressed="false">Flip pass for your seat</button>
         <a class="btn btn-ghost" href="#resort">Explore the trip</a>
       </div>
 
@@ -1071,6 +1071,9 @@
   ];
   var pax = store.get('pax', 0, function (v) { return typeof v === 'number' && v >= 0 && v < 6; });
   var chal = store.get('chal', null, function (v) { return isArr(v) && v.length === 6 && v.every(function (x) { return typeof x === 'number'; }); }) || [0, 3, 1, 5, 9, 8];
+  /* DL 1606 MSP → DJT seats, rows 29–30 (A window, B middle, C aisle) */
+  var SEATS = [{ row: 30, seat: 'C' }, { row: 29, seat: 'C' }, { row: 29, seat: 'A' }, { row: 30, seat: 'A' }, { row: 29, seat: 'B' }, { row: 30, seat: 'B' }];
+  var SEAT_KIND = { A: 'window', B: 'middle', C: 'aisle' };
   function renderPax() {
     var box = $('paxChips'); box.textContent = '';
     PEOPLE.forEach(function (name, i) {
@@ -1079,6 +1082,9 @@
     });
     var n = PEOPLE[pax];
     $('paxName').textContent = n; $('backName').textContent = n;
+    var st = SEATS[pax], mates = PEOPLE.filter(function (x, j) { return j !== pax && SEATS[j].row === st.row; });
+    $('seatOut').textContent = st.row + st.seat + ', ' + SEAT_KIND[st.seat];
+    $('seatMates').textContent = 'Row ' + st.row + ' with ' + mates.join(' and ');
     $('chalLabel').textContent = n + '’s secret trip challenge';
     $('chalText').textContent = CHALLENGES[chal[pax] % CHALLENGES.length];
     if (typeof sizePass === 'function') sizePass();
