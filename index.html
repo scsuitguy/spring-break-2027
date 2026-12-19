@@ -1969,11 +1969,13 @@
 
   /* ---------- riverwalk fly-through (Google Photorealistic 3D) ---------- */
   /* Approximate points along the Riverwalk on the north bank of the New River, west to east. */
+  /* q: Google Places lookup that snaps the stop onto Google's own pin when the key allows Places API (New); lat/lng are the fallback. */
   var RW = [
-    { name: 'Fort Lauderdale Beach', d: 'The famous wavy white wall along A1A and miles of sand.', lat: 26.11900, lng: -80.10370 },
-    { name: 'Bahia Mar marina', d: 'Giant yachts, and where the Jungle Queen riverboat docks.', lat: 26.11250, lng: -80.10560 },
-    { name: 'Harbor Beach', d: 'Quieter stretch of beach heading south toward our resort.', lat: 26.10550, lng: -80.10480 },
-    { name: 'Lago Mar Resort', d: 'Home for 6 nights: our own beach, two pools and the lagoon. Cruise ships sail out of Port Everglades just to the south.', lat: 26.09970, lng: -80.10680 }
+    { name: 'Fort Lauderdale Beach', d: 'The famous wavy white wall along A1A and miles of sand.', lat: 26.11900, lng: -80.10370, range: 900, tilt: 62, heading: 200 },
+    { name: 'Lago Mar Beach', d: 'Our private stretch of sand, right outside the resort.', q: 'Lago Mar Beach, Fort Lauderdale', lat: 26.09985, lng: -80.10585, range: 320, tilt: 64, heading: 250 },
+    { name: 'Swimming pool', d: 'The big oceanfront pool. Free loungers and our home base.', near: 'bar', dLat: 0.00015, dLng: -0.00010, lat: 26.09975, lng: -80.10690, range: 190, tilt: 62, heading: 250 },
+    { name: 'Lago Mar Promenade Bar', d: 'Poolside snacks and drinks between swims.', q: 'Lago Mar Promenade Bar, 1710 S Ocean Ln, Fort Lauderdale', key: 'bar', lat: 26.09960, lng: -80.10680, range: 170, tilt: 62, heading: 250 },
+    { name: 'Lago Mar Beach Resort & Club', d: 'Home for 6 nights. Cruise ships sail out of Port Everglades just to the south.', q: 'Lago Mar Beach Resort & Club, 1700 S Ocean Ln, Fort Lauderdale', lat: 26.09994, lng: -80.10749, range: 380, tilt: 60, heading: 250, orbit: true }
   ];
   var rwMap = null, rwRun = 0, rwLoading = false;
   function rwBearing(a, b) {
@@ -2006,9 +2008,9 @@
     var run = ++rwRun, i = 0, m = rwMap, hopAt = 0, done = false;
     try { m.stopCameraAnimation(); } catch (e) {}
     /* Fly south down the coast from over the ocean, looking southwest at the shore. */
-    function camFor(k, range, tilt) {
+    function camFor(k) {
       var a = RW[k];
-      return { center: { lat: a.lat, lng: a.lng, altitude: 2 }, range: range, tilt: tilt, heading: k === RW.length - 1 ? 250 : 215 };
+      return { center: { lat: a.lat, lng: a.lng, altitude: 2 }, range: a.range, tilt: a.tilt, heading: a.heading };
     }
     function next() {
       if (run !== rwRun) return;
@@ -2016,17 +2018,39 @@
       hopAt = performance.now();
       if (i >= RW.length) {
         done = true;
-        var end = camFor(RW.length - 1, 420, 60);
+        var end = camFor(RW.length - 1);
         m.flyCameraAround({ camera: end, durationMillis: 16000, repeatCount: 1 });
         $('rwCtrl').hidden = false; return;
       }
       rwMark(i);
-      var last = i === RW.length - 1;
-      m.flyCameraTo({ endCamera: camFor(i, i === 0 ? 900 : last ? 420 : 650, last ? 60 : 66), durationMillis: i === 0 ? 5000 : last ? 6000 : 4500 });
+      m.flyCameraTo({ endCamera: camFor(i), durationMillis: i === 0 ? 5000 : i === 1 ? 6000 : 3800 });
       i++;
     }
     m.addEventListener('gmp-animationend', function onEnd() { if (run !== rwRun || done) { m.removeEventListener('gmp-animationend', onEnd); return; } if (performance.now() - hopAt < 300) return; next(); });
     next();
+  }
+  /* Snap stops to Google's pins (needs Places API (New) on the key). Falls back to the built-in points; results are cached. */
+  function rwSnap() {
+    var cache = store.get('rwPlaces', {}, function (v) { return v && typeof v === 'object'; });
+    function apply() {
+      var refs = {};
+      RW.forEach(function (pt) { var c = pt.q && cache[pt.q]; if (c) { pt.lat = c.lat; pt.lng = c.lng; } if (pt.key) refs[pt.key] = pt; });
+      RW.forEach(function (pt) { if (pt.near && refs[pt.near] && cache[refs[pt.near].q]) { pt.lat = refs[pt.near].lat + pt.dLat; pt.lng = refs[pt.near].lng + pt.dLng; } });
+    }
+    var todo = RW.filter(function (pt) { return pt.q && !cache[pt.q]; });
+    if (!todo.length) { apply(); return Promise.resolve(); }
+    var timeout = new Promise(function (res) { setTimeout(res, 4000); });
+    var work = google.maps.importLibrary('places').then(function (pl) {
+      return Promise.all(todo.map(function (pt) {
+        return pl.Place.searchByText({ textQuery: pt.q, fields: ['location'], maxResultCount: 1, locationBias: { lat: 26.0999, lng: -80.1070 } }).then(function (r) {
+          var loc = r && r.places && r.places[0] && r.places[0].location;
+          if (!loc) return;
+          var la = loc.lat(), ln = loc.lng();
+          if (Math.abs(la - 26.0999) < 0.01 && Math.abs(ln + 80.107) < 0.01) cache[pt.q] = { lat: la, lng: ln };   /* only trust hits at the resort */
+        }, function () {});
+      }));
+    }).then(function () { store.set('rwPlaces', cache); }, function () {});
+    return Promise.race([work, timeout]).then(apply);
   }
   function rwStart() {
     if (rwMap) { rwFly(); return; }
@@ -2037,16 +2061,9 @@
       var first = RW[0];
       rwMap = new lib.Map3DElement({ center: { lat: 26.1300, lng: -80.1030, altitude: 0 }, range: 4200, tilt: 45, heading: 200, mode: 'HYBRID' });
       rwMap.className = 'rw-map';
-      try {
-        RW.forEach(function (pt, k) {
-          if (k !== 0 && k !== RW.length - 1) return;
-          var mk = new lib.Marker3DElement({ position: { lat: pt.lat, lng: pt.lng }, label: k === 0 ? 'Fort Lauderdale Beach' : 'Lago Mar' });
-          rwMap.append(mk);
-        });
-      } catch (e) {}
       $('rwStage').insertBefore(rwMap, $('rwStage').firstChild);
       $('rwPoster').hidden = true; rwLoading = false;
-      setTimeout(rwFly, 900);
+      rwSnap().then(function () { setTimeout(rwFly, 600); });
     }).catch(function () { rwFail('The 3D map couldn’t load right now. Try again, or open Lago Mar in Google Maps.'); });
   }
   function buildRiverwalk() {
