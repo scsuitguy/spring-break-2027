@@ -451,7 +451,29 @@
   .sf-map .rn{text-align:center;color:#64748b;font-weight:800}
   .sf-map .st{width:44px;height:44px;border-radius:10px;background:#1E3A8A;display:grid;place-items:center;font-weight:900;color:#fff;font-size:.85rem}
   .sf-map .st.us{box-shadow:0 0 0 3px #fff inset}
+  @media (max-width:430px){.sf-map{grid-template-columns:repeat(3,38px) 28px repeat(3,38px);gap:6px;padding:14px 10px}.sf-map .st{width:38px;height:38px}}
   .sf-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:var(--s4);font-weight:700;color:#cbd5e1}
+
+
+  /* riverwalk fly-through */
+  .rw-wrap{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+  @media (max-width:900px){.rw-wrap{grid-template-columns:minmax(0,1fr)}}
+  .rw-stage{position:relative;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(160deg,#0B1B33,#0E7490);min-height:clamp(320px,58vh,560px);border:1px solid var(--line)}
+  .rw-stage gmp-map-3d,.rw-stage .rw-map{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .rw-poster{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:var(--s5);background:radial-gradient(120% 80% at 50% 100%,rgba(14,165,233,.35),transparent 60%)}
+  .rw-poster svg{width:min(88%,420px);height:auto;margin-bottom:var(--s3)}
+  .rw-poster p{color:#cbd5e1;font-weight:650;max-width:34ch;margin:0 auto var(--s3)}
+  .rw-cap{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(15,23,42,.78);color:#fff;border-radius:var(--r-md);padding:10px 14px;backdrop-filter:blur(6px);pointer-events:none}
+  .rw-cap b{display:block;font-stretch:80%;font-weight:900;font-size:1.1rem}
+  .rw-cap span{font-size:.9rem;color:#e2e8f0}
+  .rw-ctrl{position:absolute;top:12px;right:12px;display:flex;gap:6px}
+  .rw-stops{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:rw}
+  .rw-stops li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;transition:border-color .3s,box-shadow .3s}
+  .rw-stops li::before{counter-increment:rw;content:counter(rw);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sky-soft);color:var(--sky-ink);font-weight:900}
+  .rw-stops li.on{border-color:var(--sky);box-shadow:0 0 0 3px var(--sky-soft)}
+  .rw-stops li.on::before{background:var(--sky);color:#fff}
+  .rw-stops b{display:block;font-weight:850}
+  .rw-stops span{font-size:.9rem;color:var(--ink2)}
 
   /* food tabs */
   .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:var(--s5)}
@@ -876,6 +898,45 @@
   </div>
 </section>
 
+<!-- =============== RIVERWALK FLY-THROUGH =============== -->
+<section id="riverwalk" class="block" aria-labelledby="rwTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="rwTitle">Fly the Riverwalk</h2>
+      <p>Our water taxi day starts with a stroll along the New River, from Esplanade Park to the Water Taxi stop at Stranahan House. Take the walk from above first.</p>
+    </div>
+    <div class="rw-wrap reveal">
+      <div class="rw-stage" id="rwStage">
+        <div class="rw-poster" id="rwPoster">
+          <div>
+            <svg viewBox="0 0 420 150" aria-hidden="true">
+              <path d="M10 70 C 80 40, 140 100, 210 78 S 330 50, 410 96" fill="none" stroke="#38BDF8" stroke-width="22" stroke-linecap="round" opacity=".55"/>
+              <path d="M10 70 C 80 40, 140 100, 210 78 S 330 50, 410 96" fill="none" stroke="#FDBA74" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+              <circle cx="22" cy="64" r="9" fill="#0EA5E9" stroke="#fff" stroke-width="3"/>
+              <circle cx="398" cy="92" r="9" fill="#F97316" stroke="#fff" stroke-width="3"/>
+              <text x="22" y="34" fill="#fff" font-size="14" font-weight="800" text-anchor="start">Esplanade Park</text>
+              <text x="410" y="132" fill="#fff" font-size="14" font-weight="800" text-anchor="end">Water Taxi stop</text>
+            </svg>
+            <p id="rwPosterTxt">A 3D flight over the real buildings, river and bridges, about a 15-minute walk.</p>
+            <button type="button" class="btn btn-coral" id="rwPlay">▶ Play the fly-through</button>
+          </div>
+        </div>
+        <div class="rw-ctrl" id="rwCtrl" hidden>
+          <button type="button" class="btn btn-sm" id="rwReplay">Replay</button>
+        </div>
+        <div class="rw-cap" id="rwCap" hidden aria-live="polite"><b id="rwCapB"></b><span id="rwCapS"></span></div>
+      </div>
+      <div>
+        <ol class="rw-stops" id="rwStops"></ol>
+        <div class="trip-links" style="margin-top:var(--s3)">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Esplanade+Park,+400+SW+2nd+St,+Fort+Lauderdale,+FL&amp;destination=Historic+Stranahan+House+Museum,+335+SE+6th+Ave,+Fort+Lauderdale,+FL&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walking directions</a>
+          <a href="https://watertaxi.com/routes/fort-lauderdale" target="_blank" rel="noopener noreferrer">Water Taxi stops</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- =============== RAINY DAY =============== -->
 <section id="rainy" class="block" aria-labelledby="rainyTitle">
   <div class="wrap">
@@ -1044,6 +1105,8 @@
   /* =========== FAMILY SYNC (Google Sheet) ===========
      Paste your Apps Script web-app URL (it ends in /exec) between the quotes below.
      Leave it empty to keep votes and checklists on each device only. */
+  /* Google Maps key for the Riverwalk 3D fly-through. Restrict it to https://scsuitguy.github.io/* in Google Cloud. Leave '' to show the poster and directions only. */
+  var MAPS_KEY = 'AIzaSyCQAHj8o8OoTO5M8eUVb2xaVqyp4o1nriU';
   var SYNC_URL = 'https://script.google.com/macros/s/AKfycbx3UUpvxfzPY6HGt9cMLLZpKECeozNa9wvTXYxbr8eCNmoHKZBkB1oYUh0rP-bdUyk/exec';
   /* ================================================== */
 
@@ -1427,7 +1490,7 @@
 
   /* ---------- everything below the hero is built after the reveal ---------- */
   var built = false;
-  function initRevealedUI() { if (built) return; built = true; buildBento(); buildPlan(); buildTrips(); buildRainy(); buildReady(); buildFood(); buildParents(); renderPack(); buildWeather(); buildBeachEst(); observe(); }
+  function initRevealedUI() { if (built) return; built = true; buildBento(); buildPlan(); buildTrips(); buildRiverwalk(); buildRainy(); buildReady(); buildFood(); buildParents(); renderPack(); buildWeather(); buildBeachEst(); observe(); }
 
   /* ---------- bento + lightbox ---------- */
   var PHOTOS = [
@@ -1891,6 +1954,96 @@
       el('div', { class: 'store-note', style: 'margin-top:2px', text: money(perDay) + ' a day with the 20% service charge and an estimated 7% tax. Pool loungers are free.' })));
   }
   function planChanged() { if (typeof renderWx === 'function' && $('wxDays')) renderWx(false); renderBeachEst(); }
+
+
+  /* ---------- riverwalk fly-through (Google Photorealistic 3D) ---------- */
+  /* Approximate points along the Riverwalk on the north bank of the New River, west to east. */
+  var RW = [
+    { name: 'Esplanade Park', d: 'Start by the river. Look for the Lone Sailor statue.', lat: 26.11905, lng: -80.14750 },
+    { name: 'Andrews Ave bridge', d: 'Walk under the drawbridge. It lifts for tall boats.', lat: 26.11795, lng: -80.14370 },
+    { name: 'Huizenga Plaza', d: 'Fountains and benches; Las Olas Boulevard is one block up.', lat: 26.11830, lng: -80.14200 },
+    { name: 'Along the New River', d: 'Yachts, palms and big riverfront homes.', lat: 26.11760, lng: -80.14000 },
+    { name: 'Stranahan House + Water Taxi', d: 'Broward’s oldest house (1901). Water Taxi stop F1 is at the dock.', lat: 26.11806, lng: -80.13806 }
+  ];
+  var rwMap = null, rwRun = 0, rwLoading = false;
+  function rwBearing(a, b) {
+    var t = Math.PI / 180, y = Math.sin((b.lng - a.lng) * t) * Math.cos(b.lat * t),
+      x = Math.cos(a.lat * t) * Math.sin(b.lat * t) - Math.sin(a.lat * t) * Math.cos(b.lat * t) * Math.cos((b.lng - a.lng) * t);
+    return (Math.atan2(y, x) / t + 360) % 360;
+  }
+  function rwMark(i) {
+    [].forEach.call($('rwStops').children, function (li, j) { li.classList.toggle('on', j === i); });
+    $('rwCap').hidden = false; $('rwCapB').textContent = (i + 1) + '. ' + RW[i].name; $('rwCapS').textContent = RW[i].d;
+  }
+  function rwLoadApi() {
+    if (window.google && google.maps && google.maps.importLibrary) return Promise.resolve();
+    return new Promise(function (res, rej) {
+      var cb = '__rwReady' + Date.now();
+      window[cb] = function () { delete window[cb]; res(); };
+      var sc = document.createElement('script');
+      sc.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(MAPS_KEY) + '&v=weekly&loading=async&callback=' + cb;
+      sc.async = true; sc.onerror = function () { rej(new Error('maps load failed')); };
+      document.head.appendChild(sc);
+      setTimeout(function () { rej(new Error('maps timeout')); }, 15000);
+    });
+  }
+  function rwFail(msg) {
+    rwLoading = false;
+    $('rwPoster').hidden = false; $('rwPlay').disabled = false; $('rwPlay').textContent = '▶ Try again';
+    $('rwPosterTxt').textContent = msg;
+  }
+  function rwFly() {
+    var run = ++rwRun, i = 0, m = rwMap, hopAt = 0, done = false;
+    try { m.stopCameraAnimation(); } catch (e) {}
+    function camFor(k, range, tilt) {
+      var a = RW[k], b = RW[Math.min(k + 1, RW.length - 1)], h = k < RW.length - 1 ? rwBearing(a, b) : rwBearing(RW[k - 1], a);
+      return { center: { lat: a.lat, lng: a.lng, altitude: 4 }, range: range, tilt: tilt, heading: h };
+    }
+    function next() {
+      if (run !== rwRun) return;
+      if (done) return;
+      hopAt = performance.now();
+      if (i >= RW.length) {
+        done = true;
+        var end = camFor(RW.length - 1, 380, 62);
+        m.flyCameraAround({ camera: end, durationMillis: 16000, repeatCount: 1 });
+        $('rwCtrl').hidden = false; return;
+      }
+      rwMark(i);
+      m.flyCameraTo({ endCamera: camFor(i, i === 0 ? 420 : 300, 66), durationMillis: i === 0 ? 4500 : 3800 });
+      i++;
+    }
+    m.addEventListener('gmp-animationend', function onEnd() { if (run !== rwRun || done) { m.removeEventListener('gmp-animationend', onEnd); return; } if (performance.now() - hopAt < 300) return; next(); });
+    next();
+  }
+  function rwStart() {
+    if (rwMap) { rwFly(); return; }
+    if (rwLoading) return;
+    if (!MAPS_KEY) { window.open($('rwStage').parentNode.querySelector('.trip-links a').href, '_blank', 'noopener'); return; }
+    rwLoading = true; $('rwPlay').disabled = true; $('rwPlay').textContent = 'Loading 3D map…';
+    rwLoadApi().then(function () { return google.maps.importLibrary('maps3d'); }).then(function (lib) {
+      var first = RW[0];
+      rwMap = new lib.Map3DElement({ center: { lat: first.lat, lng: first.lng, altitude: 0 }, range: 2600, tilt: 45, heading: 95, mode: 'HYBRID' });
+      rwMap.className = 'rw-map';
+      try {
+        RW.forEach(function (pt, k) {
+          if (k !== 0 && k !== RW.length - 1) return;
+          var mk = new lib.Marker3DElement({ position: { lat: pt.lat, lng: pt.lng }, label: k === 0 ? 'Start: Esplanade Park' : 'Water Taxi + Stranahan House' });
+          rwMap.append(mk);
+        });
+      } catch (e) {}
+      $('rwStage').insertBefore(rwMap, $('rwStage').firstChild);
+      $('rwPoster').hidden = true; rwLoading = false;
+      setTimeout(rwFly, 900);
+    }).catch(function () { rwFail('The 3D map couldn’t load right now. Use the walking directions instead, or try again.'); });
+  }
+  function buildRiverwalk() {
+    var ol = $('rwStops');
+    RW.forEach(function (pt) { ol.appendChild(el('li', null, el('div', null, el('b', { text: pt.name }), el('span', { text: pt.d })))); });
+    if (!MAPS_KEY) { $('rwPlay').textContent = 'Open the walk in Google Maps'; $('rwPosterTxt').textContent = 'The 3D fly-through switches on once a Google Maps key is added. Until then, open the route in Google Maps.'; }
+    $('rwPlay').addEventListener('click', rwStart);
+    $('rwReplay').addEventListener('click', rwFly);
+  }
 
   /* ---------- rainy day ---------- */
   var RAINY = [
