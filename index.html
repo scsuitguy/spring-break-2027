@@ -455,6 +455,10 @@
   .sf-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:var(--s4);font-weight:700;color:#cbd5e1}
 
 
+  .hl{background:var(--sky-soft);border-radius:var(--r-sm);padding:10px 12px;font-size:.92rem;color:var(--ink2)}
+  .hl > b{display:block;color:var(--sky-ink);font-weight:850;margin-bottom:4px}
+  .hl ol{margin:0;padding-left:20px;display:grid;gap:4px}
+  .hl li b{color:var(--ink)}
   /* riverwalk fly-through */
   .rw-wrap{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
   @media (max-width:900px){.rw-wrap{grid-template-columns:minmax(0,1fr)}}
@@ -791,6 +795,44 @@
   </div>
 </section>
 
+<!-- =============== FLY IN TO LAGO MAR =============== -->
+<section id="flyin" class="block" aria-labelledby="rwTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="rwTitle">Fly in to Lago Mar</h2>
+      <p>Cruise down Fort Lauderdale’s beach from above, then swoop in to our resort.</p>
+    </div>
+    <div class="rw-wrap reveal">
+      <div class="rw-stage" id="rwStage">
+        <div class="rw-poster" id="rwPoster">
+          <div>
+            <svg viewBox="0 0 420 150" aria-hidden="true">
+              <path d="M10 70 C 80 40, 140 100, 210 78 S 330 50, 410 96" fill="none" stroke="#38BDF8" stroke-width="22" stroke-linecap="round" opacity=".55"/>
+              <path d="M10 70 C 80 40, 140 100, 210 78 S 330 50, 410 96" fill="none" stroke="#FDBA74" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+              <circle cx="22" cy="64" r="9" fill="#0EA5E9" stroke="#fff" stroke-width="3"/>
+              <circle cx="398" cy="92" r="9" fill="#F97316" stroke="#fff" stroke-width="3"/>
+              <text x="22" y="34" fill="#fff" font-size="14" font-weight="800" text-anchor="start">Fort Lauderdale Beach</text>
+              <text x="410" y="132" fill="#fff" font-size="14" font-weight="800" text-anchor="end">Lago Mar</text>
+            </svg>
+            <p id="rwPosterTxt">A 3D flight along the real coastline, about a minute long.</p>
+            <button type="button" class="btn btn-coral" id="rwPlay">▶ Play the fly-in</button>
+          </div>
+        </div>
+        <div class="rw-ctrl" id="rwCtrl" hidden>
+          <button type="button" class="btn btn-sm" id="rwReplay">Replay</button>
+        </div>
+        <div class="rw-cap" id="rwCap" hidden aria-live="polite"><b id="rwCapB"></b><span id="rwCapS"></span></div>
+      </div>
+      <div>
+        <ol class="rw-stops" id="rwStops"></ol>
+        <div class="trip-links" style="margin-top:var(--s3)">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Lago+Mar+Beach+Resort+%26+Club,+1700+S+Ocean+Ln,+Fort+Lauderdale,+FL" target="_blank" rel="noopener noreferrer">Lago Mar on Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- =============== GAME PLAN STEPPER =============== -->
 <section id="plan" class="block" aria-labelledby="planTitle">
   <div class="wrap">
@@ -894,45 +936,6 @@
           <p class="store-note"><span class="sync-dot" aria-hidden="true"></span><span data-sync>Checks save on this device only.</span></p>
         </div>
       </aside>
-    </div>
-  </div>
-</section>
-
-<!-- =============== RIVERWALK FLY-THROUGH =============== -->
-<section id="riverwalk" class="block" aria-labelledby="rwTitle">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 id="rwTitle">Fly the Riverwalk</h2>
-      <p>Our water taxi day starts with a stroll along the New River, from Esplanade Park to the Water Taxi stop at Stranahan House. Take the walk from above first.</p>
-    </div>
-    <div class="rw-wrap reveal">
-      <div class="rw-stage" id="rwStage">
-        <div class="rw-poster" id="rwPoster">
-          <div>
-            <svg viewBox="0 0 420 150" aria-hidden="true">
-              <path d="M10 70 C 80 40, 140 100, 210 78 S 330 50, 410 96" fill="none" stroke="#38BDF8" stroke-width="22" stroke-linecap="round" opacity=".55"/>
-              <path d="M10 70 C 80 40, 140 100, 210 78 S 330 50, 410 96" fill="none" stroke="#FDBA74" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
-              <circle cx="22" cy="64" r="9" fill="#0EA5E9" stroke="#fff" stroke-width="3"/>
-              <circle cx="398" cy="92" r="9" fill="#F97316" stroke="#fff" stroke-width="3"/>
-              <text x="22" y="34" fill="#fff" font-size="14" font-weight="800" text-anchor="start">Esplanade Park</text>
-              <text x="410" y="132" fill="#fff" font-size="14" font-weight="800" text-anchor="end">Water Taxi stop</text>
-            </svg>
-            <p id="rwPosterTxt">A 3D flight over the real buildings, river and bridges, about a 15-minute walk.</p>
-            <button type="button" class="btn btn-coral" id="rwPlay">▶ Play the fly-through</button>
-          </div>
-        </div>
-        <div class="rw-ctrl" id="rwCtrl" hidden>
-          <button type="button" class="btn btn-sm" id="rwReplay">Replay</button>
-        </div>
-        <div class="rw-cap" id="rwCap" hidden aria-live="polite"><b id="rwCapB"></b><span id="rwCapS"></span></div>
-      </div>
-      <div>
-        <ol class="rw-stops" id="rwStops"></ol>
-        <div class="trip-links" style="margin-top:var(--s3)">
-          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Esplanade+Park,+400+SW+2nd+St,+Fort+Lauderdale,+FL&amp;destination=Historic+Stranahan+House+Museum,+335+SE+6th+Ave,+Fort+Lauderdale,+FL&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">Walking directions</a>
-          <a href="https://watertaxi.com/routes/fort-lauderdale" target="_blank" rel="noopener noreferrer">Water Taxi stops</a>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -1105,7 +1108,7 @@
   /* =========== FAMILY SYNC (Google Sheet) ===========
      Paste your Apps Script web-app URL (it ends in /exec) between the quotes below.
      Leave it empty to keep votes and checklists on each device only. */
-  /* Google Maps key for the Riverwalk 3D fly-through. Restrict it to https://scsuitguy.github.io/* in Google Cloud. Leave '' to show the poster and directions only. */
+  /* Google Maps key for the Lago Mar 3D fly-in. Restrict it to https://scsuitguy.github.io/* in Google Cloud. Leave '' to show the poster and directions only. */
   var MAPS_KEY = 'AIzaSyCQAHj8o8OoTO5M8eUVb2xaVqyp4o1nriU';
   var SYNC_URL = 'https://script.google.com/macros/s/AKfycbx3UUpvxfzPY6HGt9cMLLZpKECeozNa9wvTXYxbr8eCNmoHKZBkB1oYUh0rP-bdUyk/exec';
   /* ================================================== */
@@ -1628,6 +1631,13 @@
     { id: 'river', cat: 'town', icon: '⛴️', title: 'Riverwalk + free water trolley', place: 'Esplanade Park to Las Olas', drive: '~15 min', cost: 'Free',
       desc: 'Start at the Esplanade Park playground, walk 1.5 flat miles along the New River past yachts and drawbridges to Las Olas, then ride the free LauderGO! Water Trolley back toward the van.',
       fun: 'Giant yachts, bridges that open, and a free boat ride at the end.',
+      highlights: [
+        ['Esplanade Park', 'Start at the playground and the Lone Sailor statue.'],
+        ['Thrive by Daniel Popper', 'A 27-foot sculpture with a fern tunnel you can walk through.'],
+        ['Chair of Fort Lauderdale', 'The giant Adirondack chair by Huizenga Plaza. Family photo!'],
+        ['Sunny Side Up Market', 'Food and craft market at Huizenga Plaza, Sundays noon–4 PM in 2026. Check the 2027 dates.'],
+        ['Stranahan House Museum + LauderGO! Water Trolley', 'Broward’s oldest house (1901). The free trolley boat boards at Laura Ward Park next door for the ride back.']
+      ],
       rating: { s: 4.1, n: '#10 of 253 in Fort Lauderdale', src: 'Tripadvisor', url: 'https://www.tripadvisor.com/--d106739.html' },
       official: 'https://goriverwalk.com', map: 'Esplanade Park, Fort Lauderdale, FL', prep: { lvl: 'go', items: ['Free, no tickets. The water trolley runs daily 10 AM–10 PM, about every 20–30 minutes.', 'The boat seats 20, so we may need to wait for the next one.', 'Track the trolley live on the LauderGO! page so we’re not waiting in the sun.'] },
       photo: 'New_River_(Fort_Lauderdale).jpg', credit: 'tia_inspirativa' },
@@ -1702,6 +1712,7 @@
         el('div', { class: 'trip-body' },
           el('h3', { text: t.title }), el('p', { class: 'muted', style: 'font-weight:700;color:var(--muted);margin-top:-6px', text: t.place }),
           ratingRow, el('p', { text: t.desc }), el('p', { class: 'fun', text: t.fun }),
+          t.highlights ? el('div', { class: 'hl' }, el('b', { text: 'Highlights along the way' }), el('ol', null, t.highlights.map(function (h) { return el('li', null, el('b', { text: h[0] }), ' ' + h[1]); }))) : null,
           t.prep ? el('details', { class: 'prep' }, el('summary', null, 'Before we go', el('span', { class: 'lvl ' + t.prep.lvl, text: BKL[t.prep.lvl] })), el('ul', null, t.prep.items.map(function (x) { return el('li', { text: x }); }))) : null,
           el('div', { class: 'trip-links' },
             t.official ? el('a', { href: t.official, target: '_blank', rel: 'noopener noreferrer', text: t.officialLabel || 'Official site' }) : null,
@@ -1959,12 +1970,10 @@
   /* ---------- riverwalk fly-through (Google Photorealistic 3D) ---------- */
   /* Approximate points along the Riverwalk on the north bank of the New River, west to east. */
   var RW = [
-    { name: 'Esplanade Park', d: 'Start by the river at the Lone Sailor statue.', lat: 26.11905, lng: -80.14750 },
-    { name: 'Thrive by Daniel Popper', d: 'A 27-foot sculpture with a fern tunnel through her chest. Walk right through it.', lat: 26.11933, lng: -80.14447 },
-    { name: 'Chair of Fort Lauderdale', d: 'The giant Adirondack chair by Huizenga Plaza. Family photo stop!', lat: 26.11890, lng: -80.14300 },
-    { name: 'Sunny Side Up Market', d: 'Local food and craft market in Huizenga Plaza, Sundays noon–4 PM in 2026. Check the 2027 dates.', lat: 26.11920, lng: -80.14270 },
-    { name: 'LauderGO! Water Trolley', d: 'Free yellow boat that hops across the river, 10 AM–10 PM. Board at Laura Ward Park.', lat: 26.11875, lng: -80.13940 },
-    { name: 'Stranahan House Museum + Water Taxi', d: 'Broward’s oldest house (1901). Water Taxi stop F1 is at the dock.', lat: 26.11806, lng: -80.13806 }
+    { name: 'Fort Lauderdale Beach', d: 'The famous wavy white wall along A1A and miles of sand.', lat: 26.11900, lng: -80.10370 },
+    { name: 'Bahia Mar marina', d: 'Giant yachts, and where the Jungle Queen riverboat docks.', lat: 26.11250, lng: -80.10560 },
+    { name: 'Harbor Beach', d: 'Quieter stretch of beach heading south toward our resort.', lat: 26.10550, lng: -80.10480 },
+    { name: 'Lago Mar Resort', d: 'Home for 6 nights: our own beach, two pools and the lagoon. Cruise ships sail out of Port Everglades just to the south.', lat: 26.09970, lng: -80.10680 }
   ];
   var rwMap = null, rwRun = 0, rwLoading = false;
   function rwBearing(a, b) {
@@ -1996,10 +2005,10 @@
   function rwFly() {
     var run = ++rwRun, i = 0, m = rwMap, hopAt = 0, done = false;
     try { m.stopCameraAnimation(); } catch (e) {}
-    /* Look north at each stop from over the New River, low enough to stay below the towers. */
+    /* Fly south down the coast from over the ocean, looking southwest at the shore. */
     function camFor(k, range, tilt) {
       var a = RW[k];
-      return { center: { lat: a.lat, lng: a.lng, altitude: 3 }, range: range, tilt: tilt, heading: k === RW.length - 1 ? 330 : 8 };
+      return { center: { lat: a.lat, lng: a.lng, altitude: 2 }, range: range, tilt: tilt, heading: k === RW.length - 1 ? 250 : 215 };
     }
     function next() {
       if (run !== rwRun) return;
@@ -2007,12 +2016,13 @@
       hopAt = performance.now();
       if (i >= RW.length) {
         done = true;
-        var end = camFor(RW.length - 1, 220, 68);
+        var end = camFor(RW.length - 1, 420, 60);
         m.flyCameraAround({ camera: end, durationMillis: 16000, repeatCount: 1 });
         $('rwCtrl').hidden = false; return;
       }
       rwMark(i);
-      m.flyCameraTo({ endCamera: camFor(i, i === 0 ? 260 : 170, 72), durationMillis: i === 0 ? 5000 : 4200 });
+      var last = i === RW.length - 1;
+      m.flyCameraTo({ endCamera: camFor(i, i === 0 ? 900 : last ? 420 : 650, last ? 60 : 66), durationMillis: i === 0 ? 5000 : last ? 6000 : 4500 });
       i++;
     }
     m.addEventListener('gmp-animationend', function onEnd() { if (run !== rwRun || done) { m.removeEventListener('gmp-animationend', onEnd); return; } if (performance.now() - hopAt < 300) return; next(); });
@@ -2025,24 +2035,24 @@
     rwLoading = true; $('rwPlay').disabled = true; $('rwPlay').textContent = 'Loading 3D map…';
     rwLoadApi().then(function () { return google.maps.importLibrary('maps3d'); }).then(function (lib) {
       var first = RW[0];
-      rwMap = new lib.Map3DElement({ center: { lat: 26.1187, lng: -80.1428, altitude: 0 }, range: 1500, tilt: 50, heading: 10, mode: 'HYBRID' });
+      rwMap = new lib.Map3DElement({ center: { lat: 26.1300, lng: -80.1030, altitude: 0 }, range: 4200, tilt: 45, heading: 200, mode: 'HYBRID' });
       rwMap.className = 'rw-map';
       try {
         RW.forEach(function (pt, k) {
           if (k !== 0 && k !== RW.length - 1) return;
-          var mk = new lib.Marker3DElement({ position: { lat: pt.lat, lng: pt.lng }, label: k === 0 ? 'Start: Esplanade Park' : 'Stranahan House + Water Taxi' });
+          var mk = new lib.Marker3DElement({ position: { lat: pt.lat, lng: pt.lng }, label: k === 0 ? 'Fort Lauderdale Beach' : 'Lago Mar' });
           rwMap.append(mk);
         });
       } catch (e) {}
       $('rwStage').insertBefore(rwMap, $('rwStage').firstChild);
       $('rwPoster').hidden = true; rwLoading = false;
       setTimeout(rwFly, 900);
-    }).catch(function () { rwFail('The 3D map couldn’t load right now. Use the walking directions instead, or try again.'); });
+    }).catch(function () { rwFail('The 3D map couldn’t load right now. Try again, or open Lago Mar in Google Maps.'); });
   }
   function buildRiverwalk() {
     var ol = $('rwStops');
     RW.forEach(function (pt) { ol.appendChild(el('li', null, el('div', null, el('b', { text: pt.name }), el('span', { text: pt.d })))); });
-    if (!MAPS_KEY) { $('rwPlay').textContent = 'Open the walk in Google Maps'; $('rwPosterTxt').textContent = 'The 3D fly-through switches on once a Google Maps key is added. Until then, open the route in Google Maps.'; }
+    if (!MAPS_KEY) { $('rwPlay').textContent = 'Open Lago Mar in Google Maps'; $('rwPosterTxt').textContent = 'The 3D fly-in switches on once a Google Maps key is added.'; }
     $('rwPlay').addEventListener('click', rwStart);
     $('rwReplay').addEventListener('click', rwFly);
   }
