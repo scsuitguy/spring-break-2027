@@ -625,6 +625,7 @@
     <a class="brand" href="#hero">Stanley <span class="long">Spring Break </span>’27</a>
     <div class="navlinks spoiler" id="navlinks">
       <a href="#resort">Resort</a>
+      <a href="#flyin">Fly-in</a>
       <a href="#plan">Game plan</a>
       <a href="#packing">Packing</a>
       <a href="#weather">Weather</a>
@@ -1776,7 +1777,6 @@
         var w = pkWho, prev = pk.c[w] || {}; pk.c[w] = {}; pkSave(); renderPack(); syncPush({ action: 'packSetDone', who: p[0], done: [] }); toast('Unchecked ' + p[0] + '’s list', { action: 'Undo', onAction: function () { pk.c[w] = prev; pkSave(); renderPack(); syncPush({ action: 'packSetDone', who: p[0], done: Object.keys(prev) }); } });
       } })));
     card.appendChild(el('div', { class: 'meter' }, el('div', { class: 'track', 'aria-hidden': 'true' }, el('i', { id: 'pkBar' })), el('b', { id: 'pkPct' })));
-    if (pkWho === 1) card.appendChild(el('p', { class: 'pk-tip', text: 'Starter list for Dad: the planning doc didn’t have one yet. Add or remove anything below.' }));
     if (pkWho === 6) card.appendChild(el('p', { class: 'pk-tip', text: 'Shared items a parent packs. Each person gets 1 free carry-on and 1 personal item on Delta; liquids go in a quart bag (3.4 oz or less each).' }));
     else card.appendChild(el('p', { class: 'pk-tip', text: 'Florida runs about 80° by day and low 60s at night. Keep a jacket in your carry-on: Minneapolis is near freezing when we land Friday night.' }));
     var groups = el('div', { class: 'pk-groups' });
@@ -2054,6 +2054,10 @@
     RW.forEach(function (pt) { ol.appendChild(el('li', null, el('div', null, el('b', { text: pt.name }), el('span', { text: pt.d })))); });
     if (!MAPS_KEY) { $('rwPlay').textContent = 'Open Lago Mar in Google Maps'; $('rwPosterTxt').textContent = 'The 3D fly-in switches on once a Google Maps key is added.'; }
     $('rwPlay').addEventListener('click', rwStart);
+    if (MAPS_KEY && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); rwStart(); } }, { threshold: 0.5 });
+      io.observe($('rwStage'));
+    }
     $('rwReplay').addEventListener('click', rwFly);
   }
 
