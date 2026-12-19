@@ -1631,12 +1631,12 @@
       rating: { s: 4.1, n: '#10 of 253 in Fort Lauderdale', src: 'Tripadvisor', url: 'https://www.tripadvisor.com/--d106739.html' },
       official: 'https://goriverwalk.com', map: 'Esplanade Park, Fort Lauderdale, FL', prep: { lvl: 'go', items: ['Free, no tickets. The water trolley runs daily 10 AM–10 PM, about every 20–30 minutes.', 'The boat seats 20, so we may need to wait for the next one.', 'Track the trolley live on the LauderGO! page so we’re not waiting in the sun.'] },
       photo: 'New_River_(Fort_Lauderdale).jpg', credit: 'tia_inspirativa' },
-    { id: 'lasolas', cat: 'town', icon: '🍦', title: 'Las Olas stroll & ice cream', place: 'Las Olas Boulevard', drive: '~12 min', cost: 'Free to stroll',
-      desc: 'A palm-lined street of shops, galleries and restaurants. Window-shop, people-watch and finish with ice cream.',
-      fun: 'An easy evening out that ends with dessert.',
-      rating: { s: 4.3, n: '#9 of 253 in Fort Lauderdale', src: 'Tripadvisor', url: 'https://www.tripadvisor.com/--d116458.html' },
-      map: 'Las Olas Boulevard, Fort Lauderdale, FL', prep: { lvl: 'go', items: ['Nothing to book. Late afternoon or evening is best.', 'Weekends are busiest and street parking fills fast; garages are easier.'] },
-      photo: 'Las_Olas_Boulevard.jpg', credit: 'Tamanoeconomico' },
+    { id: 'meec', cat: 'nature', icon: '🐢', title: 'Sea turtles at the MEEC', place: 'Marine Environmental Education Center, Hollywood', drive: '~20 min', cost: 'Free',
+      desc: 'Nova Southeastern University’s ocean center on Hollywood beach, home to two resident sea turtles: Captain, a green sea turtle, and Cane, a loggerhead. Plus hands-on ocean exhibits, microscopes and murals.',
+      fun: 'Catch the 3:30 PM turtle feeding, then walk out to the beach next door.',
+      rating: null, official: 'https://nsuocean.nova.edu/institutes/marine-environmental-education-center', officialLabel: 'MEEC website', map: 'Marine Environmental Education Center, 4414 N Surf Road, Hollywood, FL 33019',
+      prep: { lvl: 'go', items: ['Free, no tickets needed.', 'Open 10 AM–5 PM. The website lists Tuesday–Saturday in one place and daily in another, so call (954) 357-5125 to confirm the day we pick.', 'Sea turtle feeding is at 3:30 PM daily. Plan to arrive by 3.', 'Metered street parking only. Hollywood North Beach Park is right there for a beach walk after.'] },
+      photo: 'Green_turtle_swimming_over_coral_reefs_in_Kona.jpg', credit: 'Brocken Inaglory (CC BY-SA 3.0)', caption: 'A green sea turtle, like Captain' },
     { id: 'woods', cat: 'nature', icon: '🦋', title: 'Secret Woods butterfly trail', place: 'Secret Woods Nature Center', drive: '~15 min', cost: 'Free',
       desc: 'A 3,200-foot shaded boardwalk through mangroves and cypress, plus a butterfly garden. A cool, quiet break on a hot afternoon.',
       fun: 'Butterflies, crabs and birds on a trail that feels like a jungle in the middle of the city.',
@@ -1959,11 +1959,12 @@
   /* ---------- riverwalk fly-through (Google Photorealistic 3D) ---------- */
   /* Approximate points along the Riverwalk on the north bank of the New River, west to east. */
   var RW = [
-    { name: 'Esplanade Park', d: 'Start by the river. Look for the Lone Sailor statue.', lat: 26.11905, lng: -80.14750 },
-    { name: 'Andrews Ave bridge', d: 'Walk under the drawbridge. It lifts for tall boats.', lat: 26.11795, lng: -80.14370 },
-    { name: 'Huizenga Plaza', d: 'Fountains and benches; Las Olas Boulevard is one block up.', lat: 26.11830, lng: -80.14200 },
-    { name: 'Along the New River', d: 'Yachts, palms and big riverfront homes.', lat: 26.11760, lng: -80.14000 },
-    { name: 'Stranahan House + Water Taxi', d: 'Broward’s oldest house (1901). Water Taxi stop F1 is at the dock.', lat: 26.11806, lng: -80.13806 }
+    { name: 'Esplanade Park', d: 'Start by the river at the Lone Sailor statue.', lat: 26.11905, lng: -80.14750 },
+    { name: 'Thrive by Daniel Popper', d: 'A 27-foot sculpture with a fern tunnel through her chest. Walk right through it.', lat: 26.11933, lng: -80.14447 },
+    { name: 'Chair of Fort Lauderdale', d: 'The giant Adirondack chair by Huizenga Plaza. Family photo stop!', lat: 26.11890, lng: -80.14300 },
+    { name: 'Sunny Side Up Market', d: 'Local food and craft market in Huizenga Plaza, Sundays noon–4 PM in 2026. Check the 2027 dates.', lat: 26.11920, lng: -80.14270 },
+    { name: 'LauderGO! Water Trolley', d: 'Free yellow boat that hops across the river, 10 AM–10 PM. Board at Laura Ward Park.', lat: 26.11875, lng: -80.13940 },
+    { name: 'Stranahan House Museum + Water Taxi', d: 'Broward’s oldest house (1901). Water Taxi stop F1 is at the dock.', lat: 26.11806, lng: -80.13806 }
   ];
   var rwMap = null, rwRun = 0, rwLoading = false;
   function rwBearing(a, b) {
@@ -1995,9 +1996,10 @@
   function rwFly() {
     var run = ++rwRun, i = 0, m = rwMap, hopAt = 0, done = false;
     try { m.stopCameraAnimation(); } catch (e) {}
+    /* Look north at each stop from over the New River, low enough to stay below the towers. */
     function camFor(k, range, tilt) {
-      var a = RW[k], b = RW[Math.min(k + 1, RW.length - 1)], h = k < RW.length - 1 ? rwBearing(a, b) : rwBearing(RW[k - 1], a);
-      return { center: { lat: a.lat, lng: a.lng, altitude: 4 }, range: range, tilt: tilt, heading: h };
+      var a = RW[k];
+      return { center: { lat: a.lat, lng: a.lng, altitude: 3 }, range: range, tilt: tilt, heading: k === RW.length - 1 ? 330 : 8 };
     }
     function next() {
       if (run !== rwRun) return;
@@ -2005,12 +2007,12 @@
       hopAt = performance.now();
       if (i >= RW.length) {
         done = true;
-        var end = camFor(RW.length - 1, 380, 62);
+        var end = camFor(RW.length - 1, 220, 68);
         m.flyCameraAround({ camera: end, durationMillis: 16000, repeatCount: 1 });
         $('rwCtrl').hidden = false; return;
       }
       rwMark(i);
-      m.flyCameraTo({ endCamera: camFor(i, i === 0 ? 420 : 300, 66), durationMillis: i === 0 ? 4500 : 3800 });
+      m.flyCameraTo({ endCamera: camFor(i, i === 0 ? 260 : 170, 72), durationMillis: i === 0 ? 5000 : 4200 });
       i++;
     }
     m.addEventListener('gmp-animationend', function onEnd() { if (run !== rwRun || done) { m.removeEventListener('gmp-animationend', onEnd); return; } if (performance.now() - hopAt < 300) return; next(); });
@@ -2023,12 +2025,12 @@
     rwLoading = true; $('rwPlay').disabled = true; $('rwPlay').textContent = 'Loading 3D map…';
     rwLoadApi().then(function () { return google.maps.importLibrary('maps3d'); }).then(function (lib) {
       var first = RW[0];
-      rwMap = new lib.Map3DElement({ center: { lat: first.lat, lng: first.lng, altitude: 0 }, range: 2600, tilt: 45, heading: 95, mode: 'HYBRID' });
+      rwMap = new lib.Map3DElement({ center: { lat: 26.1187, lng: -80.1428, altitude: 0 }, range: 1500, tilt: 50, heading: 10, mode: 'HYBRID' });
       rwMap.className = 'rw-map';
       try {
         RW.forEach(function (pt, k) {
           if (k !== 0 && k !== RW.length - 1) return;
-          var mk = new lib.Marker3DElement({ position: { lat: pt.lat, lng: pt.lng }, label: k === 0 ? 'Start: Esplanade Park' : 'Water Taxi + Stranahan House' });
+          var mk = new lib.Marker3DElement({ position: { lat: pt.lat, lng: pt.lng }, label: k === 0 ? 'Start: Esplanade Park' : 'Stranahan House + Water Taxi' });
           rwMap.append(mk);
         });
       } catch (e) {}
