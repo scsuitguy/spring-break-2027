@@ -498,6 +498,22 @@
   .ev-item span{font-size:.9rem;color:var(--ink2)}
   .ev-regular{margin-top:var(--s4);font-size:.93rem;color:var(--ink2)}
 
+
+  /* lago mar 3D model */
+  .lm-stage{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);height:clamp(340px,62vh,600px);background:linear-gradient(180deg,#bae6fd,#e0f2fe)}
+  .lm-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+  .lm-stage.exploring canvas{touch-action:none}
+  .lm-bar{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+  .lm-bar button{all:unset;cursor:pointer;font-weight:800;font-size:.88rem;padding:7px 12px;border-radius:var(--pill);background:rgba(255,255,255,.88);color:var(--ink);border:1px solid rgba(15,23,42,.12);backdrop-filter:blur(6px)}
+  .lm-bar button:focus-visible{outline:3px solid var(--coral)}
+  .lm-bar button[aria-pressed="true"]{background:#FBBF24;color:#0F172A;border-color:#FBBF24}
+  .lm-cap{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(15,23,42,.78);color:#fff;border-radius:var(--r-md);padding:10px 14px;pointer-events:none;transition:opacity .4s}
+  .lm-cap b{display:block;font-weight:900;font-stretch:80%;font-size:1.05rem}
+  .lm-cap span{font-size:.88rem;color:#e2e8f0}
+  .lm-count{position:absolute;left:12px;top:12px;font-weight:850;font-size:.85rem;color:var(--ink);background:rgba(255,255,255,.85);padding:6px 10px;border-radius:var(--pill)}
+  .lm-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:var(--s5);color:var(--ink2)}
+  .lm-note{font-size:.85rem;color:var(--muted);margin-top:var(--s2)}
+
   /* food tabs */
   .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:var(--s5)}
   .tabs::-webkit-scrollbar{display:none}
@@ -634,6 +650,7 @@
     .orb{display:none}
   }
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
 </head>
 <body>
 <a class="skip" href="#hero">Skip to the boarding pass</a>
@@ -852,6 +869,30 @@
     </div>
   </div>
 </section>
+
+<!-- =============== LAGO MAR IN 3D =============== -->
+<section id="lm3d" class="block" aria-labelledby="lmTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="lmTitle">Lago Mar in 3D</h2>
+      <p>Watch the resort rise out of the sand, switch on the night lights, or take a quick tour.</p>
+    </div>
+    <div class="lm-stage reveal" id="lmStage">
+      <div class="lm-fallback" id="lmFallback"><p>The 3D model needs a newer browser. Try the fly-in above instead.</p></div>
+      <canvas id="lmCanvas" role="img" aria-label="3D model of Lago Mar Beach Resort, its pools, tennis courts and beach"></canvas>
+      <span class="lm-count" id="lmCount" hidden></span>
+      <div class="lm-bar" id="lmBar" hidden>
+        <button type="button" id="lmBuild">Build it</button>
+        <button type="button" id="lmNight" aria-pressed="false">Night</button>
+        <button type="button" id="lmTour">Tour</button>
+        <button type="button" id="lmExplore" aria-pressed="false">Explore</button>
+      </div>
+      <div class="lm-cap" id="lmCap" style="opacity:0" aria-live="polite"><b id="lmCapB"></b><span id="lmCapS"></span></div>
+    </div>
+    <p class="lm-note">Building shapes come from OpenStreetMap (© OpenStreetMap contributors). Heights are estimates. <span id="lmAttr"></span> Tap Explore to spin and zoom with your fingers.</p>
+  </div>
+</section>
+<script type="application/json" id="lmData">{"b":[{"p":[[-31.8,27.0],[4.7,32.7],[3.4,40.6],[-33.1,34.9]],"h":6.6,"hotel":0},{"p":[[-139.1,51.9],[-142.1,72.2],[-65.7,83.0],[-60.2,78.8],[-58.9,69.1],[-62.7,63.2],[-131.0,53.1]],"h":26.4,"hotel":0},{"p":[[-109.6,-14.3],[-114.6,-12.9],[-116.7,-20.3],[-102.8,-24.2],[-102.1,-21.8],[-97.2,-23.2],[-95.7,-18.2],[-101.9,-16.5]],"h":6.6,"hotel":0},{"p":[[-109.6,-14.3],[-118.7,25.4],[-121.4,24.6],[-123.4,31.8],[-102.8,35.4],[-93.0,-8.7],[-101.0,-10.3],[-100.5,-11.7],[-101.9,-16.5]],"h":19.8,"hotel":1},{"p":[[-140.4,18.6],[-141.9,26.1],[-144.8,25.6],[-148.3,42.2],[-146.4,42.6],[-147.9,49.9],[-139.1,51.9],[-131.0,53.1],[-124.3,21.9]],"h":13.2,"hotel":0},{"p":[[-130.3,-37.6],[-116.6,-34.6],[-120.9,-14.6],[-134.6,-17.5]],"h":6.6,"hotel":0},{"p":[[-63.8,-25.2],[-89.4,-24.7],[-89.5,-27.0],[-94.9,-26.9],[-94.7,-16.6],[-89.3,-16.7],[-89.2,-7.6],[-63.5,-8.1],[-63.6,-14.1]],"h":13.2,"hotel":0},{"p":[[-0.8,-26.3],[-0.5,-13.0],[-60.1,-11.9],[-60.1,-14.1],[-63.6,-14.1],[-63.8,-25.2],[-21.6,-26.0]],"h":19.8,"hotel":0},{"p":[[-20.0,-47.4],[-21.9,-47.4],[-21.8,-38.0],[-17.9,-38.1],[-17.9,-33.7],[-21.7,-33.6],[-21.6,-26.0],[-0.8,-26.3],[2.7,-26.4],[2.3,-46.6],[1.7,-46.6],[1.7,-47.1],[1.7,-47.8]],"h":13.2,"hotel":0},{"p":[[-28.7,-85.2],[1.9,-85.7],[2.7,-47.8],[1.7,-47.8],[-20.0,-47.4],[-20.5,-75.1],[-28.5,-75.0]],"h":19.8,"hotel":0},{"p":[[-109.1,-107.9],[-35.5,-109.8],[-35.1,-95.7],[-108.8,-93.8]],"h":19.8,"hotel":0},{"p":[[-30.8,-109.5],[6.7,-110.6],[7.2,-96.8],[-30.4,-95.6]],"h":13.2,"hotel":0}],"pool":[[[-101.7,39.0],[-99.5,42.3],[-95.4,39.6],[-89.5,37.8],[-85.1,37.6],[-80.4,38.2],[-76.1,40.0],[-74.9,40.7],[-72.0,36.6],[-75.5,34.2],[-77.4,31.9],[-77.9,29.4],[-77.6,27.1],[-76.4,25.3],[-72.8,23.4],[-70.0,20.5],[-68.8,17.1],[-69.3,12.4],[-71.1,8.9],[-74.6,6.4],[-78.7,5.3],[-82.7,6.3],[-86.3,9.2],[-92.4,17.1],[-97.5,24.1],[-98.3,27.1],[-98.0,29.8],[-97.3,31.3],[-97.0,33.2],[-97.5,35.3],[-99.2,36.6]],[[-55.6,73.1],[-55.4,70.2],[-54.3,67.3],[-52.0,65.2],[-48.6,64.1],[-44.4,64.7],[-43.2,66.2],[-41.0,67.4],[-38.3,66.9],[-34.8,67.5],[-32.2,69.5],[-30.8,72.6],[-31.4,75.8],[-33.5,78.1],[-36.8,79.6],[-40.7,78.8],[-43.3,78.1],[-47.1,79.1],[-51.3,78.5],[-54.2,76.2]],[[-32.5,-63.4],[-27.9,-63.6],[-27.6,-54.4],[-32.2,-54.3]]],"pitch":[[[-6.5,-1.8],[4.3,-0.1],[0.7,22.8],[-10.1,21.1]],[[-21.1,-3.9],[-10.3,-2.2],[-14.0,20.6],[-24.8,18.9]],[[-91.9,-62.3],[-80.9,-62.5],[-80.4,-38.9],[-91.5,-38.7]],[[-106.5,-62.1],[-95.5,-62.3],[-95.0,-38.6],[-106.1,-38.4]]],"park":[[[-124.2,-88.8],[-36.2,-89.9],[-36.6,-42.9],[-24.1,-42.9],[-24.4,-27.8],[-74.3,-28.0],[-75.1,-72.2],[-114.8,-71.7],[-114.4,-75.8],[-126.9,-75.8]],[[-166.5,97.8],[-161.9,77.8],[-132.9,77.5],[-133.7,84.2],[-119.8,84.3],[-121.7,95.9],[-135.5,96.7]],[[-166.5,97.8],[-135.5,96.7],[-150.4,158.8],[-180.1,158.4]]],"land":[[[-215.0,-104.0],[-215.0,-74.9],[-212.8,-76.0],[-206.7,-88.5],[-203.5,-104.0],[-144.2,-104.0],[-144.5,-90.8],[-141.9,-89.4],[-177.6,69.5],[-185.7,104.0],[153.2,104.0],[153.3,98.6],[148.0,-47.8],[148.9,-104.0]]],"beach":[[[153.2,104.0],[153.3,98.6],[148.0,-47.8],[148.9,-104.0],[9.8,-104.0],[8.5,-91.7],[17.9,-82.8],[20.8,-41.9],[12.2,-29.6],[13.7,-15.5],[17.1,-3.6],[-3.3,85.1],[-44.4,94.8],[-33.8,104.0]]],"road":[{"p":[[-198.5,236.1],[-197.8,231.3],[-191.4,184.6],[-189.6,172.0],[-189.2,169.9],[-185.6,152.4],[-175.2,101.0],[-172.7,88.8],[-169.2,71.7],[-164.2,46.9],[-153.9,-3.5],[-141.1,-50.0],[-132.8,-79.7],[-126.0,-104.3],[-121.5,-118.2],[-120.8,-120.7],[-118.0,-126.3],[-114.5,-130.1],[-106.5,-132.8],[-101.5,-136.1],[-85.4,-180.1],[-67.4,-230.3],[-63.5,-242.6],[-56.0,-275.3],[-55.4,-302.5],[-55.0,-323.9]],"w":7},{"p":[[-172.7,88.8],[-124.6,86.9]],"w":4},{"p":[[-72.7,-55.9],[-72.6,-41.7],[-72.5,-35.4],[-29.7,-36.0]],"w":4},{"p":[[-132.8,-79.7],[-73.5,-79.2],[-38.2,-79.2],[-37.9,-56.1],[-72.7,-55.9],[-73.5,-79.2]],"w":4},{"p":[[-169.2,71.7],[-161.9,72.5],[-157.0,72.6],[-152.3,71.9],[-148.7,70.7],[-146.1,68.6],[-145.4,66.8],[-145.1,65.5]],"w":4},{"p":[[-144.1,57.5],[-144.3,55.9],[-144.8,54.9],[-146.1,54.0],[-164.2,46.9]],"w":4},{"p":[[-145.1,65.5],[-144.1,57.5]],"w":4},{"p":[[-122.0,-45.6],[-141.1,-50.0]],"w":4},{"p":[[-72.6,-41.7],[-77.9,-41.6]],"w":4}],"court":[[[-23.6,-11.2],[9.5,-6.0],[3.7,30.6],[-29.5,25.4]],[[-112.1,-69.7],[-75.9,-70.3],[-75.2,-31.0],[-111.4,-30.4]]],"o":[26.10059,-80.10587],"box":[-215,300,-104,104]}</script>
 
 <!-- =============== GAME PLAN STEPPER =============== -->
 <section id="plan" class="block" aria-labelledby="planTitle">
@@ -1152,7 +1193,7 @@
      Paste your Apps Script web-app URL (it ends in /exec) between the quotes below.
      Leave it empty to keep votes and checklists on each device only. */
   /* Google Maps key for the Lago Mar 3D fly-in. Restrict it to https://scsuitguy.github.io/* in Google Cloud. Leave '' to show the poster and directions only. */
-  var MAPS_KEY = 'AIzaSyCQAHj8o8OoTO5M8eUVb2xaVqyp4o1nriU';
+  var MAPS_KEY = 'AIzaSyCQAHj8o8OoTO5M8eUVb2xaVqyp4o1nriU'; window.SB27_MAPS_KEY = MAPS_KEY;
   var SYNC_URL = 'https://script.google.com/macros/s/AKfycbx3UUpvxfzPY6HGt9cMLLZpKECeozNa9wvTXYxbr8eCNmoHKZBkB1oYUh0rP-bdUyk/exec';
   /* ================================================== */
 
@@ -2682,6 +2723,276 @@ function start(THREE) {
   // the page starts sealed; size up once the reveal shows the section
   new ResizeObserver(() => { resize(); measure(); draw(); }).observe(canvas);
   sel = -1; resize(); measure(); draw();
+}
+</script>
+<script type="module">
+/* Lago Mar 3D: OpenStreetMap outlines (heights estimated), satellite ground when the key allows Map Tiles API, sky, ocean, palms, grow animation, night mode, tour. */
+const lmSec = document.getElementById('lm3d');
+function lmGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
+if (lmSec && lmGL()) {
+  let started = false;
+  const io = new IntersectionObserver(es => { if (!started && es.some(e => e.isIntersecting)) { started = true; io.disconnect(); lmBoot(); } }, { rootMargin: '200px' });
+  io.observe(lmSec);
+}
+async function lmBoot() {
+  let THREE, Orbit, Sky;
+  try {
+    THREE = await import('three');
+    ({ OrbitControls: Orbit } = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js'));
+    try { ({ Sky } = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/objects/Sky.js')); } catch (e) { Sky = null; }
+  } catch (e) { return; }
+  const D = JSON.parse(document.getElementById('lmData').textContent);
+  const KEY = window.SB27_MAPS_KEY || '';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const stage = $('lmStage'), canvas = $('lmCanvas');
+  $('lmFallback').hidden = true; $('lmBar').hidden = false;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const NIGHT = new THREE.Color('#070d22');
+  scene.fog = new THREE.FogExp2('#cfe6f5', 0.0011);
+  const cam = new THREE.PerspectiveCamera(42, 1, 1, 6000);
+
+  // sun + sky
+  const sunDir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(58), THREE.MathUtils.degToRad(125));
+  const hemi = new THREE.HemisphereLight('#dbeafe', '#b9a27a', 0.9); scene.add(hemi);
+  const sun = new THREE.DirectionalLight('#fff1dc', 2.6); sun.position.copy(sunDir).multiplyScalar(500); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6;
+  Object.assign(sun.shadow.camera, { left: -280, right: 280, top: 200, bottom: -200, near: 50, far: 1200 }); scene.add(sun);
+  let sky = null;
+  if (Sky) {
+    sky = new Sky(); sky.scale.setScalar(5000); scene.add(sky);
+    const u = sky.material.uniforms; u.turbidity.value = 6; u.rayleigh.value = 1.6; u.mieCoefficient.value = 0.004; u.mieDirectionalG.value = 0.82; u.sunPosition.value.copy(sunDir);
+  } else scene.background = new THREE.Color('#bfe4fb');
+
+  // ocean: animated waves, fresnel and sun glint
+  const oceanMat = new THREE.ShaderMaterial({
+    uniforms: { t: { value: 0 }, sun: { value: sunDir }, night: { value: 0 }, deep: { value: new THREE.Color('#0b4f7a') }, shallow: { value: new THREE.Color('#2fb3c9') } },
+    vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }',
+    fragmentShader: `uniform float t; uniform vec3 sun; uniform float night; uniform vec3 deep; uniform vec3 shallow; varying vec3 vW;
+      float h(vec2 p){ return sin(p.x*.045+t*.9)*.6+sin(p.y*.06-t*1.1+p.x*.02)*.5+sin((p.x+p.y)*.11+t*1.7)*.25+sin((p.x-p.y)*.23-t*2.3)*.12; }
+      void main(){ vec2 p=vW.xz; float e=.8; vec3 n=normalize(vec3(h(p-vec2(e,0.))-h(p+vec2(e,0.)), 2.2, h(p-vec2(0.,e))-h(p+vec2(0.,e))));
+        vec3 v=normalize(cameraPosition-vW); float fr=pow(1.-max(dot(n,v),0.),4.);
+        float shore=smoothstep(380.,140.,vW.x); vec3 base=mix(deep,shallow,shore*.85);
+        vec3 col=mix(base, vec3(.72,.86,.95), fr*.65);
+        vec3 r=reflect(-sun,n); float sp=pow(max(dot(r,v),0.),180.)*2.4; col+=vec3(1.,.95,.85)*sp;
+        col=mix(col, vec3(.02,.06,.14)+vec3(.9,.8,.5)*sp*.2, night);
+        gl_FragColor=vec4(col,1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  });
+  const ocean = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), oceanMat); ocean.rotation.x = -Math.PI / 2; ocean.position.y = -0.5; scene.add(ocean);
+
+  const toShape = pts => { const sh = new THREE.Shape(); pts.forEach((p, i) => i ? sh.lineTo(p[0], -p[1]) : sh.moveTo(p[0], -p[1])); return sh; };
+  const [BX0, BX1, BZ0, BZ1] = D.box, BW = BX1 - BX0, BH = BZ1 - BZ0;
+  function canvasTex(w, h, draw, repeat) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); } return t;
+  }
+  function noise(x, w, h, base, amp, n) { x.fillStyle = base; x.fillRect(0, 0, w, h); for (let i = 0; i < n; i++) { const a = Math.random() * amp; x.fillStyle = Math.random() < .5 ? `rgba(0,0,0,${a})` : `rgba(255,255,255,${a})`; x.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2); } }
+
+  // stylized ground (replaced by satellite photo when available)
+  const flats = [];
+  function flat(pts, mat, y) { const m = new THREE.Mesh(new THREE.ShapeGeometry(toShape(pts)), mat); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; scene.add(m); flats.push(m); return m; }
+  const grassMat = new THREE.MeshStandardMaterial({ map: canvasTex(128, 128, (x, w, h) => noise(x, w, h, '#7fa35a', .12, 2500), [1 / 12, 1 / 12]), roughness: 1 });
+  const sandMat = new THREE.MeshStandardMaterial({ map: canvasTex(128, 128, (x, w, h) => noise(x, w, h, '#ead7a8', .08, 3000), [1 / 10, 1 / 10]), roughness: 1 });
+  const asphalt = new THREE.MeshStandardMaterial({ map: canvasTex(128, 128, (x, w, h) => noise(x, w, h, '#6b7280', .1, 3000), [1 / 8, 1 / 8]), roughness: .95, transparent: true, opacity: 0 });
+  const courtMat = new THREE.MeshStandardMaterial({ color: '#3f7a5a', roughness: .8, transparent: true, opacity: 0 });
+  const pitchMat = new THREE.MeshStandardMaterial({ color: '#2f6fd6', roughness: .7, transparent: true, opacity: 0 });
+  const ground = [...D.land.map(p => flat(p, grassMat, 0)), ...D.beach.map(p => flat(p, sandMat, 0.05))];
+  const fadeIns = [asphalt, courtMat, pitchMat];
+  D.park.forEach(p => flat(p, asphalt, 0.1)); D.court.forEach(p => flat(p, courtMat, 0.12)); D.pitch.forEach(p => flat(p, pitchMat, 0.15));
+  D.road.forEach(r => { for (let i = 1; i < r.p.length; i++) {
+    const a = r.p[i - 1], b = r.p[i], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz); if (L < .5) continue;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(L, 0.06, r.w), asphalt); m.position.set((a[0] + b[0]) / 2, 0.09, (a[1] + b[1]) / 2); m.rotation.y = -Math.atan2(dz, dx); m.receiveShadow = true; scene.add(m); flats.push(m);
+  } });
+  // pools: bright water with a moving shimmer
+  const poolMat = new THREE.ShaderMaterial({
+    uniforms: { t: { value: 0 }, night: { value: 0 }, fade: { value: 0 } }, transparent: true,
+    vertexShader: 'varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
+    fragmentShader: `uniform float t; uniform float night; uniform float fade; varying vec3 vW;
+      void main(){ vec2 p=vW.xz*.6; float c=sin(p.x+t*1.3)*sin(p.y*1.3-t)+sin((p.x+p.y)*1.7+t*2.)*.5; c=smoothstep(.55,1.,c);
+        vec3 col=mix(vec3(.10,.72,.86), vec3(.75,.98,1.), c*.7); col=mix(col, vec3(.05,.65,.95)+c*.25, night); gl_FragColor=vec4(col,fade);
+        #include <colorspace_fragment>
+      }`
+  });
+  D.pool.forEach(p => { const m = new THREE.Mesh(new THREE.ShapeGeometry(toShape(p)), poolMat); m.rotation.x = -Math.PI / 2; m.position.y = 0.22; scene.add(m); });
+
+  // building materials: stucco walls with windows and balcony rails; lit windows at night
+  const FLOOR = 3.3, BAY = 3.6;
+  const wallTex = canvasTex(256, 256, (x, w, h) => {
+    noise(x, w, h, '#f3ece0', .07, 6000);
+    x.fillStyle = 'rgba(0,0,0,.05)'; x.fillRect(0, h - 10, w, 10);
+    x.fillStyle = '#5d7f93'; x.fillRect(48, 46, 160, 120);               // glass
+    x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(52, 50, 60, 112);   // sky reflection
+    x.fillStyle = '#d9d2c6'; x.fillRect(30, 166, 196, 10);                // balcony slab
+    x.fillStyle = '#ffffff'; for (let i = 34; i < 222; i += 12) x.fillRect(i, 176, 3, 46); x.fillRect(30, 176, 196, 5); // rail
+  }, [1 / BAY, 1 / FLOOR]);
+  const litTex = canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#000'; x.fillRect(0, 0, w, h); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const r = Math.random(); if (r < .45) continue; x.fillStyle = r < .8 ? '#ffcf7a' : '#ffe9c2'; x.fillRect(i * 128 + 24, j * 128 + 23, 80, 60); } }, [1 / (4 * BAY), 1 / (4 * FLOOR)]);
+  const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: .85, emissive: '#ffffff', emissiveMap: litTex, emissiveIntensity: 0 });
+  const wallMat2 = new THREE.MeshStandardMaterial({ map: wallTex, roughness: .85, color: '#fff3e6', emissive: '#ffffff', emissiveMap: litTex, emissiveIntensity: 0 });
+  const roofTex = canvasTex(128, 128, (x, w, h) => noise(x, w, h, '#d9d4ca', .12, 3000), [1 / 10, 1 / 10]);
+  const roofMat = new THREE.MeshStandardMaterial({ map: roofTex, roughness: .9 });
+  const tileTex = canvasTex(128, 128, (x, w, h) => { x.fillStyle = '#b4532a'; x.fillRect(0, 0, w, h); for (let r = 0; r < 16; r++) { x.fillStyle = r % 2 ? 'rgba(0,0,0,.18)' : 'rgba(255,220,180,.12)'; x.fillRect(0, r * 8, w, 4); } }, [1 / 6, 1 / 6]);
+  const roofHotel = new THREE.MeshStandardMaterial({ map: tileTex, roughness: .7 });
+  const bldgs = [];
+  let cx = 0, cz = 0;
+  D.b.forEach((b, i) => {
+    const g = new THREE.ExtrudeGeometry(toShape(b.p), { depth: b.h, bevelEnabled: false });
+    const m = new THREE.Mesh(g, [b.hotel ? roofHotel : roofMat, i % 2 ? wallMat2 : wallMat]);
+    m.rotation.x = -Math.PI / 2; m.castShadow = m.receiveShadow = true; scene.add(m);
+    const c = b.p.reduce((a, q) => [a[0] + q[0] / b.p.length, a[1] + q[1] / b.p.length], [0, 0]);
+    cx += c[0] / D.b.length; cz += c[1] / D.b.length;
+    bldgs.push({ m, c, h: b.h, hotel: b.hotel });
+  });
+  bldgs.forEach(o => { o.d = Math.hypot(o.c[0] - cx, o.c[1] - cz); o.m.scale.z = 0.001; });
+  bldgs.sort((a, b) => a.h - b.h || a.d - b.d);
+  const maxD = Math.max(...bldgs.map(o => o.d));
+  // randomize which windows glow at night (per building, via texture offset)
+  bldgs.forEach((o, i) => { o.m.material[1] = o.m.material[1].clone(); o.m.material[1].emissiveMap = litTex.clone(); o.m.material[1].emissiveMap.needsUpdate = true; o.m.material[1].emissiveMap.offset.set(i * .37, i * .21); });
+
+  // palm trees (instanced) around the pools and the beach edge
+  const insideAny = (x, z, polys) => polys.some(p => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[i], b = p[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; });
+  const spots = [];
+  D.pool.forEach(p => p.forEach((q, k) => { if (k % 2 === 0) spots.push([q[0] + (Math.random() - .5) * 6, q[1] + (Math.random() - .5) * 6]); }));
+  for (let z = -95; z <= 95; z += 13) spots.push([-30 + Math.random() * 18, z + Math.random() * 5]);
+  const palms = spots.filter(s => !D.b.some(b => insideAny(s[0], s[1], [b.p])) && !insideAny(s[0], s[1], D.pool) && s[1] > BZ0 + 4 && s[1] < BZ1 - 4).slice(0, 40);
+  const trunkG = new THREE.CylinderGeometry(.22, .38, 9, 6); trunkG.translate(0, 4.5, 0);
+  const trunk = new THREE.InstancedMesh(trunkG, new THREE.MeshStandardMaterial({ color: '#8b6b4a', roughness: 1 }), palms.length);
+  const frondG = new THREE.PlaneGeometry(1.4, 5.2, 1, 4); frondG.translate(0, 2.6, 0);
+  { const pos = frondG.attributes.position; for (let i = 0; i < pos.count; i++) { const y = pos.getY(i); pos.setZ(i, -0.06 * y * y); pos.setX(i, pos.getX(i) * (1 - y / 6)); } frondG.computeVertexNormals(); }
+  const fronds = new THREE.InstancedMesh(frondG, new THREE.MeshStandardMaterial({ color: '#3f7d3a', roughness: .8, side: THREE.DoubleSide }), palms.length * 8);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3(), E = new THREE.Euler();
+  palms.forEach((s, i) => {
+    const sc = .8 + Math.random() * .5, lean = (Math.random() - .5) * .25;
+    E.set(lean, Math.random() * 6.28, lean * .5); Q.setFromEuler(E); S.setScalar(sc); P.set(s[0], 0, s[1]); M.compose(P, Q, S); trunk.setMatrixAt(i, M);
+    const top = new THREE.Vector3(0, 9 * sc, 0).applyQuaternion(Q).add(P);
+    for (let k = 0; k < 8; k++) { E.set(-1.05 - Math.random() * .3, k * Math.PI / 4 + Math.random() * .3, 0, 'YXZ'); Q.setFromEuler(E); S.setScalar(sc); M.compose(top, Q, S); fronds.setMatrixAt(i * 8 + k, M); }
+  });
+  trunk.castShadow = fronds.castShadow = true; scene.add(trunk, fronds);
+  // beach umbrellas + loungers
+  const umbG = new THREE.ConeGeometry(1.7, .7, 12, 1, true), umbMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', side: THREE.DoubleSide, roughness: .7 });
+  const umbs = new THREE.InstancedMesh(umbG, umbMat, 16), lounge = new THREE.InstancedMesh(new THREE.BoxGeometry(.7, .25, 1.9), new THREE.MeshStandardMaterial({ color: '#ffffff' }), 32);
+  for (let i = 0; i < 16; i++) { const x = 40 + (i % 8) * 8, z = -40 + Math.floor(i / 8) * 26 + (i % 2) * 5; M.makeTranslation(x, 2.6, z); umbs.setMatrixAt(i, M); M.makeTranslation(x - .6, .3, z + 1.4); lounge.setMatrixAt(i * 2, M); M.makeTranslation(x + .6, .3, z + 1.4); lounge.setMatrixAt(i * 2 + 1, M); }
+  umbs.castShadow = lounge.castShadow = true; scene.add(umbs, lounge);
+
+  // satellite photo for ground + roofs (needs Map Tiles API on the key; otherwise the stylized ground stays)
+  let attribution = '';
+  async function satellite() {
+    if (!KEY) return;
+    try {
+      const ses = await fetch('https://tile.googleapis.com/v1/createSession?key=' + encodeURIComponent(KEY), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mapType: 'satellite', language: 'en-US', region: 'US' }) }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+      const [lat0, lon0] = D.o, mx = 111320 * Math.cos(lat0 * Math.PI / 180), mz = 110574;
+      const lonOf = x => lon0 + x / mx, latOf = z => lat0 - z / mz;
+      const Z = 18, n = 2 ** Z;
+      const tx = lon => (lon + 180) / 360 * n, ty = lat => { const r = lat * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n; };
+      const x0 = Math.floor(tx(lonOf(BX0))), x1 = Math.floor(tx(lonOf(BX1))), y0 = Math.floor(ty(latOf(BZ0))), y1 = Math.floor(ty(latOf(BZ1)));
+      const PPM = 2, cw = Math.round(BW * PPM), ch = Math.round(BH * PPM);
+      const c = document.createElement('canvas'); c.width = cw; c.height = ch; const g = c.getContext('2d');
+      const lonT = x => x / n * 360 - 180, latT = y => { const k = Math.PI - 2 * Math.PI * y / n; return 180 / Math.PI * Math.atan(.5 * (Math.exp(k) - Math.exp(-k))); };
+      const jobs = [];
+      for (let X = x0; X <= x1; X++) for (let Y = y0; Y <= y1; Y++) {
+        jobs.push(new Promise(res => { const im = new Image(); im.crossOrigin = 'anonymous';
+          im.onload = () => { const lx = (lonT(X) - lon0) * mx, rx = (lonT(X + 1) - lon0) * mx, tz = -(latT(Y) - lat0) * mz, bz = -(latT(Y + 1) - lat0) * mz;
+            g.drawImage(im, (lx - BX0) * PPM, (tz - BZ0) * PPM, (rx - lx) * PPM + 1, (bz - tz) * PPM + 1); res(true); };
+          im.onerror = () => res(false);
+          im.src = `https://tile.googleapis.com/v1/2dtiles/${Z}/${X}/${Y}?session=${ses.session}&key=${encodeURIComponent(KEY)}`; }));
+      }
+      const ok = (await Promise.all(jobs)).filter(Boolean).length; if (!ok) return;
+      try { const vp = await fetch(`https://tile.googleapis.com/tile/v1/viewport?session=${ses.session}&key=${encodeURIComponent(KEY)}&zoom=${Z}&north=${latOf(BZ0)}&south=${latOf(BZ1)}&east=${lonOf(BX1)}&west=${lonOf(BX0)}`).then(r => r.json()); attribution = vp.copyright || ''; } catch (e) {}
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+      // land, beach and roofs: shape coords are (x, -z) in meters, so they map straight onto the photo
+      tex.repeat.set(1 / BW, 1 / BH); tex.offset.set(-BX0 / BW, BZ1 / BH);
+      const photoRoof = new THREE.MeshStandardMaterial({ map: tex, roughness: .85 });
+      const photoGround = new THREE.MeshStandardMaterial({ map: tex, roughness: .95 });
+      flats.forEach(m => { m.visible = ground.includes(m); });
+      ground.forEach(m => { m.material = photoGround; });
+      bldgs.forEach(o => { o.m.material[0] = photoRoof; });
+      $('lmAttr').textContent = 'Imagery: Google' + (attribution ? ', ' + attribution : '') + '.';
+    } catch (e) { /* keep the stylized ground */ }
+  }
+  satellite();
+
+  // camera + controls
+  const target = new THREE.Vector3(-55, 0, 0);
+  const home = new THREE.Vector3(250, 150, 140);
+  cam.position.copy(home); cam.lookAt(target);
+  const ctl = new Orbit(cam, canvas); ctl.target.copy(target); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.47; ctl.minDistance = 40; ctl.maxDistance = 700;
+  ctl.enabled = false; ctl.autoRotate = !reduce; ctl.autoRotateSpeed = 0.35; ctl.update();
+
+  const cap = $('lmCap'), count = $('lmCount');
+  function say(b, s2) { $('lmCapB').textContent = b; $('lmCapS').textContent = s2 || ''; cap.style.opacity = b ? 1 : 0; }
+  let built = 0, buildT = -1, night = 0, nightT = 0, tour = null, raf = 0, visible = true, fade = 0;
+  function build() { bldgs.forEach(o => o.m.scale.z = 0.001); fade = 0; buildT = reduce ? -2 : performance.now(); count.hidden = reduce; say(''); if (reduce) { bldgs.forEach(o => o.m.scale.z = 1); fade = 1; built = 1; } }
+  $('lmBuild').addEventListener('click', () => { build(); $('lmBuild').textContent = 'Build again'; });
+  $('lmNight').addEventListener('click', e => { night = night ? 0 : 1; e.currentTarget.setAttribute('aria-pressed', String(!!night)); e.currentTarget.textContent = night ? 'Day' : 'Night'; });
+  $('lmExplore').addEventListener('click', e => {
+    ctl.enabled = !ctl.enabled; e.currentTarget.setAttribute('aria-pressed', String(ctl.enabled)); stage.classList.toggle('exploring', ctl.enabled);
+    e.currentTarget.textContent = ctl.enabled ? 'Done' : 'Explore'; if (ctl.enabled) { tour = null; say('Drag to spin, pinch to zoom', 'Tap Done to scroll the page again'); setTimeout(() => say(''), 3500); }
+  });
+  const cen = p => p.reduce((a, q) => [a[0] + q[0] / p.length, a[1] + q[1] / p.length], [0, 0]);
+  const area = p => Math.abs(p.reduce((s, q, i) => { const r = p[(i + 1) % p.length]; return s + q[0] * r[1] - r[0] * q[1]; }, 0)) / 2;
+  const hotel = bldgs.find(o => o.hotel);
+  const big = D.pool.slice().sort((a, b) => area(b) - area(a))[0], bp = big ? cen(big) : null;
+  const courts = D.court.length ? cen(D.court[0]) : D.pitch.length ? cen(D.pitch[0]) : null;
+  const STOPS = [
+    { t: 'Our beach', s: 'Lago Mar’s stretch of sand on the Atlantic.', at: [70, 0, 0], from: [220, 45, 50] },
+    bp && { t: 'The big pool', s: 'Lagoon-style pool with loungers and palms. Home base between beach trips.', at: [bp[0], 0, bp[1]], from: [bp[0] + 60, 45, bp[1] + 70] },
+    courts && { t: 'Tennis & pickleball', s: 'Courts right on the property.', at: [courts[0], 0, courts[1]], from: [courts[0] + 55, 45, courts[1] - 60] },
+    hotel && { t: 'Lago Mar Resort & Club', s: 'Home for 6 nights. The tile roof marks the main building.', at: [hotel.c[0], 10, hotel.c[1]], from: [hotel.c[0] + 100, 75, hotel.c[1] + 100] }
+  ].filter(Boolean);
+  if (STOPS.length < 3) $('lmTour').hidden = true;
+  $('lmTour').addEventListener('click', () => {
+    if (ctl.enabled) $('lmExplore').click();
+    if (!built) { bldgs.forEach(o => o.m.scale.z = 1); fade = 1; built = 1; buildT = -1; count.hidden = true; }
+    tour = {}; ctl.autoRotate = false; tour.i = -1; nextStop();
+  });
+  function nextStop() {
+    tour.i++; tour.t0 = performance.now(); tour.p0 = cam.position.clone(); tour.q0 = ctl.target.clone();
+    if (tour.i >= STOPS.length) { tour.home = true; say(''); return; }
+    const st = STOPS[tour.i]; tour.p1 = new THREE.Vector3(...st.from); tour.q1 = new THREE.Vector3(...st.at); say(st.t, st.s);
+  }
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = cam.aspect > 1.2 ? 28 : 42; cam.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(es => { visible = es.some(e => e.isIntersecting); if (visible) loop(); }, { rootMargin: '100px' }).observe(stage);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loop(); });
+  const fogDay = new THREE.Color('#cfe6f5');
+  function frame(now) {
+    const ts = now / 1000;
+    if (buildT >= 0) {
+      const t = (now - buildT) / 1000; let up = 0;
+      bldgs.forEach((o, k) => { const start = 0.6 + (o.d / maxD) * 2.6 + k * 0.12, f = Math.min(1, Math.max(0, (t - start) / 1.1)); const e = f < 1 ? 1 - Math.pow(1 - f, 3) * Math.cos(f * 6) : 1; o.m.scale.z = Math.max(0.001, e); if (f > 0.05) up++; });
+      fade = Math.min(1, t / 1.2);
+      count.textContent = up + ' of ' + bldgs.length + ' buildings';
+      if (t > 0.6 + 2.6 + bldgs.length * 0.12 + 1.4) { buildT = -1; built = 1; setTimeout(() => { count.hidden = true; }, 1800); say('Lago Mar Beach Resort', 'Tap Night, Tour or Explore'); setTimeout(() => { if (!tour) say(''); }, 3500); }
+    }
+    fadeIns.forEach(m => m.opacity = fade); poolMat.uniforms.fade.value = fade;
+    nightT += (night - nightT) * 0.03;
+    if (sky) { sky.visible = nightT < 0.6; scene.background = sky.visible ? null : NIGHT; }
+    else { scene.background = scene.background || new THREE.Color(); scene.background.set('#bfe4fb').lerp(NIGHT, nightT); }
+    scene.fog.color.copy(fogDay).lerp(NIGHT, nightT);
+    renderer.toneMappingExposure = 0.9 - 0.25 * nightT;
+    hemi.intensity = 0.9 - 0.75 * nightT; sun.intensity = 2.6 * (1 - nightT) + 0.05;
+    bldgs.forEach(o => { o.m.material[1].emissiveIntensity = 1.4 * nightT; });
+    oceanMat.uniforms.t.value = ts; oceanMat.uniforms.night.value = nightT;
+    poolMat.uniforms.t.value = ts; poolMat.uniforms.night.value = nightT;
+    if (tour) {
+      const T = tour.home ? 2.6 : 2.8, f = Math.min(1, (now - tour.t0) / 1000 / T), e = ease(f);
+      cam.position.copy(tour.p0).lerp(tour.home ? home : tour.p1, e); ctl.target.copy(tour.q0).lerp(tour.home ? target : tour.q1, e);
+      if (f >= 1) { if (tour.home) { tour = null; ctl.autoRotate = !reduce; } else if (now - tour.t0 > (T + 2.6) * 1000) nextStop(); }
+    }
+    ctl.update(); renderer.render(scene, cam);
+  }
+  function loop() { if (raf) return; const go = now => { raf = 0; if (!visible || document.hidden) return; frame(now); raf = requestAnimationFrame(go); }; raf = requestAnimationFrame(go); }
+  resize(); build(); loop();
 }
 </script>
 </body>
