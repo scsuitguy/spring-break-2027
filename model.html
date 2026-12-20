@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lago Mar | Grounds &amp; Recreation</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101825;color:#f6f5ee}*{box-sizing:border-box}body{margin:0;min-width:0}main{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:1800px;margin:auto;padding:clamp(16px,4vw,48px);gap:10px}header{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}.eyebrow{font-size:.68rem;letter-spacing:.2em;color:#a6e2d5;font-weight:700;margin:0 0 6px}h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,5vw,4rem);line-height:1;margin:0}button{border:1px solid #728695;background:#1a2939;color:#fff;border-radius:99px;padding:10px 15px;cursor:pointer;font:inherit;font-size:.83rem}button:disabled{opacity:.55;cursor:default}button:focus-visible,canvas:focus-visible{outline:2px solid #a6e2d5;outline-offset:3px}#stage{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at 50% 45%,#273c50 0%,#172334 51%,#101825 78%)}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#dce7eb;pointer-events:none}#status[hidden]{display:none}footer{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;font-size:.75rem;color:#c0cdd7}footer p{margin:0}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body><main>
+<header><div><p class="eyebrow">FORT LAUDERDALE, FLORIDA</p><h1>Lago Mar</h1></div><button id="reset" type="button" disabled>Reset view</button></header>
+<section id="stage" aria-label="Interactive model of the resort grounds"><div id="status" role="status">Loading the 3D model...</div></section>
+<footer><p>Grounds &amp; recreation &middot; Stylized layout, not to scale</p><p id="hint">Drag to orbit &middot; Scroll or pinch to zoom &middot; Arrow keys to rotate</p></footer>
+</main>
+<script type="module">
+const stage=document.querySelector('#stage'), status=document.querySelector('#status'), reset=document.querySelector('#reset');
+let timer=setTimeout(()=>{status.textContent='Still loading. This page needs internet access to load Three.js.'},9000);
+try {
+ const [T,{OrbitControls}]=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js')]);
+ start(T,OrbitControls); clearTimeout(timer); status.hidden=true; reset.disabled=false;
+} catch(error){clearTimeout(timer);status.textContent='The 3D model could not start. Check your internet connection and open this file in a browser with WebGL enabled.';console.error(error);}
+function start(T,OrbitControls){
+ const scene=new T.Scene(), r=new T.WebGLRenderer({alpha:true,antialias:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.16;
+ r.domElement.tabIndex=0;r.domElement.setAttribute('aria-label','3D resort diorama');r.domElement.setAttribute('aria-describedby','hint');stage.prepend(r.domElement);
+ const camera=new T.OrthographicCamera(-1,1,1,-1,.1,220), home=new T.Vector3(55,67,60), target=new T.Vector3(0,0,0);
+ camera.position.copy(home);camera.lookAt(target);
+ const ctl=new OrbitControls(camera,r.domElement);ctl.target.copy(target);ctl.enablePan=false;ctl.enableDamping=false;ctl.minPolarAngle=.28;ctl.maxPolarAngle=1.37;ctl.minZoom=.72;ctl.maxZoom=3;ctl.update();ctl.saveState();
+ const sun=new T.DirectionalLight(0xffe6c6,2.7);sun.position.set(-23,40,15);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-36,right:36,top:32,bottom:-32,near:1,far:100});sun.shadow.normalBias=.035;sun.shadow.bias=-.0002;scene.add(sun,new T.HemisphereLight(0xd8efff,0x92745e,2.05));
+ const world=new T.Group();scene.add(world);
+ const mats=new Map(), boxes=new Map();
+ const mat=(c)=>{if(!mats.has(c))mats.set(c,new T.MeshStandardMaterial({color:c,roughness:.83}));return mats.get(c);};
+ function mesh(g,m,x=0,y=0,z=0,p=world,cast=true){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;p.add(o);return o;}
+ function box(w,h,d,x,y,z,c,p=world,cast=true){const k=[w,h,d].join('/');if(!boxes.has(k))boxes.set(k,new T.BoxGeometry(w,h,d));return mesh(boxes.get(k),mat(c),x,y,z,p,cast);}
+ function cyl(a,b,h,x,y,z,c,p=world,n=10){return mesh(new T.CylinderGeometry(a,b,h,n),mat(c),x,y,z,p);}
+ function group(x,y,z,p=world){const g=new T.Group();g.position.set(x,y,z);p.add(g);return g;}
+ function rod(a,b,w,c,p=world){const v=new T.Vector3(...a), u=new T.Vector3(...b), d=u.clone().sub(v);const o=cyl(w,w,d.length(),...(v.addScaledVector(d,.5).toArray()),c,p,7);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o;}
+ function outline(points){const s=new T.Shape();points.forEach(([x,z],i)=>i?s.lineTo(x,-z):s.moveTo(x,-z));s.closePath();return s;}
+ function smooth(points){const path=new T.CatmullRomCurve3(points.map(([x,z])=>new T.Vector3(x,0,z)),true,'centripetal');return path.getPoints(90).slice(0,-1).map(v=>[v.x,v.z]);}
+ function surface(points,y,m,p=world,holes=[]){const s=outline(points);for(const h of holes)s.holes.push(outline([...h].reverse()));const o=mesh(new T.ShapeGeometry(s),typeof m==='number'?mat(m):m,0,y,0,p,false);o.rotation.x=-Math.PI/2;return o;}
+ function oval(x,z,a,b,n=48){return Array.from({length:n},(_,i)=>[x+a*Math.cos(i*2*Math.PI/n),z+b*Math.sin(i*2*Math.PI/n)]);}
+ function path(points,width,y,c){const curve=new T.CatmullRomCurve3(points.map(([x,z])=>new T.Vector3(x,0,z)));const l=[],rr=[];for(let i=0;i<=36;i++){const p=curve.getPoint(i/36),v=curve.getTangent(i/36);l.push([p.x-v.z*width/2,p.z+v.x*width/2]);rr.push([p.x+v.z*width/2,p.z-v.x*width/2]);}return surface(l.concat(rr.reverse()),y,c);}
+ const cream=0xf5dfb8, white=0xfff5df, grass=0x789858, sand=0xe6c693, deck=0xdcc29c, wood=0x89654c;
+ let seed=814;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ const perimeter=[[-25,-14.5],[-24.5,-15],[24.5,-15],[25,-14.5],[25,14.5],[24.5,15],[-24.5,15],[-25,14.5]];
+ function layer(top,bottom,c){const g=new T.ExtrudeGeometry(outline(perimeter),{depth:top-bottom,bevelEnabled:false});const o=mesh(g,mat(c),0,bottom,0,world,false);o.rotation.x=-Math.PI/2;}
+ layer(-2.78,-3.3,0x4b3b38);layer(-1.68,-2.78,0x795b48);layer(-.61,-1.68,0xb38a62);layer(-.25,-.61,0xd7b482);
+ const coast=(z)=>19.9+.44*Math.sin(z*.29)+.17*Math.sin(z*.64);
+ const coastPts=Array.from({length:49},(_,i)=>{const z=-15+i*30/48;return [coast(z),z];});
+ surface(perimeter,-.23,sand);
+ const landEdge=[[-25,-14.5],[-24.5,-15],[15.4,-15],[15.2,-11],[15.6,-7],[16,-2],[15.8,3],[16.4,8],[16.1,12],[16.3,15],[-24.5,15],[-25,14.5]];
+ const lagoon=smooth([[-12,-5.7],[-8.9,-8.2],[-3.4,-7.5],[.4,-5.9],[2.5,-3],[1.2,.7],[-2.2,2.3],[-6.3,1.3],[-9.8,1.8],[-12.5,-.4]]);
+ const oceanPool=smooth([[7.1,-3.6],[13.2,-3.6],[14.2,-2.8],[14.2,1.8],[13.4,2.7],[7.2,2.7],[6.3,1.8],[6.3,-2.7]]);
+ function solidSurface(points,bottom,top,c,holes=[]){const s=outline(points);for(const h of holes)s.holes.push(outline([...h].reverse()));const o=mesh(new T.ExtrudeGeometry(s,{depth:top-bottom,bevelEnabled:false}),mat(c),0,bottom,0,world,false);o.rotation.x=-Math.PI/2;return o;}
+ solidSurface(landEdge,-.245,0,grass,[lagoon,oceanPool]);
+ const water=(light,dark,scale)=>{
+  const m=new T.MeshStandardMaterial({color:light,roughness:.31,metalness:.04});
+  m.onBeforeCompile=s=>{s.vertexShader='varying vec3 vWater;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWater=(modelMatrix*vec4(position,1.0)).xyz;');s.fragmentShader='varying vec3 vWater;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>\nfloat rip=sin(vWater.x*${scale}+sin(vWater.z*2.7)*1.8)+sin(vWater.z*4.6-vWater.x*2.1); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${new T.Color(dark).toArray().map(v=>v.toFixed(5)).join(',')}),.18+.17*rip);`);};
+  m.customProgramCacheKey=()=>`water-${light}-${dark}-${scale}`;return m;
+ };
+ surface(coastPts.concat([[24.5,15],[25,14.5],[25,-14.5],[24.5,-15]]),-.16,water(0x2297aa,0x176980,'2.1'));
+ for(let j=0;j<3;j++){const a=coastPts.map(([x,z])=>[x+j*.39,z]),b=coastPts.map(([x,z])=>[x+j*.39+.06+(1+Math.sin(z*1.1+j))*.04,z]).reverse();surface(a.concat(b),-.14+j*.002,[0xe0f3dc,0x83cbbf,0x55b4b2][j]);}
+ path([[-23,3],[-15,3],[-8,4.2],[1,4.6],[6,5.1],[12,5],[16,5.5],[18,5.5]],1.35,.04,cream);
+ path([[4,13],[4,7],[4,1],[4,-4],[4,-8],[4,-12]],1.1,.045,cream);
+ path([[-16,-12],[-16,-7],[-15,-1],[-15,3],[-14,7],[-14,13]],1,.047,cream);
+ function scaleOutline(pts,x,z,k){return pts.map(([a,b])=>[x+(a-x)*k,z+(b-z)*k]);}
+ function pool(pts,x,z,k){const inner=scaleOutline(pts,x,z,.955);surface(scaleOutline(pts,x,z,k),.055,deck,world,[inner]);solidSurface(pts,-.115,.083,white,[inner]);surface(inner,-.10,water(0x31c8c3,0x1593ac,'4.0'));}
+ pool(lagoon,-5,-3,1.23);pool(oceanPool,10,-.5,1.25);
+ const island=oval(-5.3,-3.3,2.05,1.35);solidSurface(island,-.13,.12,cream);surface(oval(-5.3,-3.3,1.87,1.18),.14,0x668d4d);
+ const leafMats=[0x3f754a,0x538748,0x6a994f,0x82a85c];
+ function palm(x,z,h=3,y=0){const p=group(x,y,z);const bend=.17*h;rod([0,0,0],[bend*.38,h*.52,0],.07,0x9a7858,p);rod([bend*.38,h*.52,0],[bend,h,0],.055,0xa88b63,p);for(let i=0;i<8;i++){const a=i*Math.PI/4+rand()*.28,len=h*(.37+rand()*.11),v=[];for(let j=0;j<=7;j++){const t=j/7, w=Math.sin(Math.PI*t)*len*.12,yy=h+len*(.53*Math.sin(Math.PI*t)-.26*t);for(const k of [-1,0,1])v.push(bend+Math.cos(a)*len*t-Math.sin(a)*w*k,yy+(k===0?.045:0),Math.sin(a)*len*t+Math.cos(a)*w*k);}const idx=[];for(let j=0;j<7;j++)for(let k=0;k<2;k++){const a=j*3+k;idx.push(a,a+1,a+3,a+1,a+4,a+3);}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();const m=mat(leafMats[i%4]);m.side=T.DoubleSide;mesh(g,m,0,0,0,p);}}
+ const bushGeo=new T.IcosahedronGeometry(1,1);
+ function shrub(x,z,s=.4,y=0,c=0x577d46){const b=mesh(bushGeo,mat(c),x,y+s*.42,z);b.scale.set(s,s*.65,s*.83);b.rotation.y=rand()*6.28;}
+ palm(-5.8,-3.35,2.7,.14);palm(-4.75,-3.5,2.05,.14);for(let i=0;i<8;i++){const a=i*.785;shrub(-5.3+1.32*Math.cos(a),-3.3+.77*Math.sin(a),.22,.14,i%3?0x527b45:0xdb8065);}
+ [[-23,-11,3.8],[-21,-4,3.1],[-19,1,2.7],[-12,-10,3.5],[-1,-10,3.1],[5,-10,3.5],[15,-11,3.3],[15,7,3.0],[15,12,3.4],[-23,13,3.4],[-13,13,2.7],[-1,13.8,2.7],[4,12,2.5],[16,-5,2.7],[-13,-6,2.6]].forEach(v=>palm(...v));
+ for(const [x,z,n,dx,dz] of [[-23,-13,15,1.02,0],[-22,1.7,7,.9,0],[-12,12.6,8,.95,0],[5.3,13.6,11,.85,0],[15.1,7.4,7,0,.7],[-16.7,-8.6,8,0,.7]])for(let i=0;i<n;i++)shrub(x+i*dx,z+i*dz,.28+rand()*.19,0,i%5?0x557d48:0xcb765f);
+ function umbrella(x,z,c,y=.05,rad=.58){const p=group(x,y,z);cyl(.034,.034,1.05,0,.54,0,wood,p,8);for(let i=0;i<8;i++){const a=i*Math.PI/4,b=(i+1)*Math.PI/4;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([0,1.22,0,rad*Math.cos(a),.98,rad*Math.sin(a),rad*Math.cos(b),.98,rad*Math.sin(b)],3));g.computeVertexNormals();const m=mat(i%2?c:white);m.side=T.DoubleSide;mesh(g,m,0,0,0,p);}}
+ function lounger(x,z,rot=0,y=.06,c=0x509a9c){const p=group(x,y,z);p.rotation.y=rot;box(.38,.09,.93,0,.14,0,white,p);box(.33,.06,.55,0,.21,.15,c,p);const b=box(.33,.065,.40,0,.28,-.29,c,p);b.rotation.x=.44;for(const x of [-.14,.14])for(const z of [-.34,.34])box(.04,.12,.04,x,.07,z,wood,p);}
+ for(let i=0;i<7;i++){const x=-10.7+i*1.58;lounger(x,-8.6+(i>3?(i-3)*.31:0),Math.PI);if(i%2===0)umbrella(x+.55,-9.12+(i>3?(i-3)*.31:0),0xe6ad52);}
+ for(let i=0;i<5;i++){lounger(7.5+i*1.21,3.25,0);if(i%2===0)umbrella(7.98+i*1.21,3.62,0x4f9e99);}
+ for(let i=0;i<8;i++){const z=-12+i*3.43;lounger(18.45,z,Math.PI/2,-.20,0x629eab);lounger(18.45,z+.51,Math.PI/2,-.20,0x629eab);umbrella(17.92,z+.24,0xe7ac56,-.20,.57);}
+ function pavilion(x,z,w,d,c){const p=group(x,.05,z);box(w+.35,.12,d+.35,0,.06,0,cream,p);for(const a of [-1,1])for(const b of [-1,1])box(.11,1.5,.11,a*w*.42,.85,b*d*.41,white,p);const roof=cyl(0,1,.73,0,1.94,0,c,p,4);roof.geometry.rotateY(Math.PI/4);roof.scale.set(w*.78,1,d*.78);return p;}
+ pavilion(13.45,3.85,1.6,1.4,0xb56d50);
+ const grill=pavilion(11.9,-8.35,4.2,2.9,0xb76f50);box(3.2,.83,.44,0,.51,.86,0xc59865,grill);box(3.34,.10,.55,0,.98,.86,white,grill);box(2.6,.65,.13,0,.8,-1.15,0x69806b,grill);
+ for(const [x,z] of [[8.9,-6.8],[11.3,-6.2],[13.65,-6.2]]){cyl(.36,.36,.07,x,.53,z,white);cyl(.045,.07,.5,x,.26,z,wood);for(const a of [-1,1])box(.24,.27,.25,x+a*.48,.14,z,0x678e87);umbrella(x,z,0xe7ae55,.12,.51);}
+ // Short facade backdrop, not a reconstruction of the building footprint.
+ const facade=group(-6.3,0,-12.85);box(20,3.75,2.1,0,1.875,0,0xf0e4d0,facade);box(20.3,.19,2.32,0,3.83,0,white,facade);
+ for(let row=0;row<3;row++)for(let i=0;i<12;i++){const x=-9.05+i*1.64,y=.64+row*1.12;box(1.05,.79,.05,x,y,1.075,0x587787,facade);box(.04,.79,.06,x,y,1.11,white,facade);if(row){box(1.37,.09,.57,x,y-.43,1.31,white,facade);box(1.31,.045,.045,x,y-.16,1.58,white,facade);for(let j=0;j<5;j++)box(.026,.25,.032,x-.59+j*.295,y-.29,1.58,white,facade);}}
+ // Pickleball: 20:44 court proportions, with separate kitchen and service lines.
+ const court=group(-19.1,0,8.35);box(6.7,.11,11.4,0,.055,0,0x477f75,court,false);box(4.5,.035,9.9,0,.125,0,0x448ca4,court,false);box(4.5,.038,3.15,0,.127,0,0x397d91,court,false);
+ for(const x of [-2.25,2.25])box(.06,.018,9.95,x,.157,0,white,court,false);for(const z of [-4.95,-1.575,1.575,4.95])box(4.54,.018,.06,0,.157,z,white,court,false);for(const z of [-3.26,3.26])box(.06,.018,3.38,0,.158,z,white,court,false);
+ for(const x of [-2.48,2.48])cyl(.052,.052,.66,x,.44,0,0x33474a,court);box(4.94,.04,.055,0,.73,0,white,court);for(let i=0;i<34;i++)box(.016,.54,.017,-2.41+i*.146,.44,0,0x33474a,court,false);for(let i=0;i<6;i++)box(4.88,.015,.017,0,.21+i*.09,0,0x33474a,court,false);
+ const green=smooth([[-12.5,7.2],[-10.3,6.1],[-6.7,6.6],[-5.7,8.8],[-6.7,11.6],[-10.3,11.9],[-12.4,10.5]]);surface(green,.045,0x5d843d);surface(scaleOutline(green,-9,9,.86),.061,0x8db857);
+ for(const [x,z,c] of [[-11,8.2,0xf5d36e],[-8.6,10.45,0xf5eee1],[-7.3,7.9,0xf1a36f]]){cyl(.13,.13,.025,x,.076,z,0x354e33);cyl(.023,.023,.82,x,.47,z,white);const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([x,.88,z,x+.52,.79,z,x,.65,z],3));g.computeVertexNormals();const m=mat(c);m.side=T.DoubleSide;mesh(g,m);}
+ const play=group(.35,0,9.05);surface(oval(0,0,3.15,2.55),.055,0xc99d71,play);for(const x of [-.74,.74])for(const z of [-.61,.61])box(.12,2.1,.12,x,1.08,z,0x705543,play);box(1.52,.14,1.31,0,1.16,0,0xd8a25f,play);const canopy=cyl(0,1.27,.61,0,2.38,0,0x459590,play,4);canopy.rotation.y=Math.PI/4;
+ for(let i=0;i<8;i++){const t=i/8,u=(i+1)/8;const x=1.0+1.6*(t+u)/2,y=1.22-1.08*Math.sin((t+u)/2*Math.PI/2);const a=box(.27,.075,.64,x,y,.13,0xe9a64e,play);a.rotation.z=Math.atan2(-1.08*(Math.sin(u*Math.PI/2)-Math.sin(t*Math.PI/2)),.2);for(const z of [-.21,.47]){const e=box(.27,.13,.055,x,y+.055,z,0xe9a64e,play);e.rotation.z=a.rotation.z;}}
+ for(const z of [-.3,.33])rod([-.72,1.18,z],[-1.85,.08,z],.05,0x6a5a46,play);for(let i=0;i<5;i++){const t=(i+1)/6;rod([-.72-1.13*t,1.18-1.1*t,-.3],[-.72-1.13*t,1.18-1.1*t,.33],.043,0x6a5a46,play);}
+ const shuffle=group(9.4,0,9.35);box(7.3,.11,1.68,0,.055,0,0xe3c9a1,shuffle,false);box(6.94,.03,1.36,0,.12,0,0x6c9d8c,shuffle,false);for(const s of [-1,1]){for(const t of [-1,1])rod([s*1.95,.145,0],[s*3.05,.145,t*.53],.023,white,shuffle);for(const [x,z] of [[3.05,.53],[2.68,.35],[2.31,.17]])rod([s*x,.145,-z],[s*x,.145,z],.021,white,shuffle);}for(const [x,z,c] of [[2.3,.15,0xefd276],[2.76,-.22,0x394954],[-1.9,.05,0xefd276]])cyl(.08,.08,.04,x,.16,z,c,shuffle);
+ function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;r.setSize(w,h,false);const aspect=w/h;const view=new T.Matrix4().lookAt(home,target,new T.Vector3(0,1,0)).transpose();let sx=0,sy=0;for(const x of [-25,25])for(const y of [-3.35,4.2])for(const z of [-15,15]){const p=new T.Vector3(x,y,z).applyMatrix4(view);sx=Math.max(sx,Math.abs(p.x));sy=Math.max(sy,Math.abs(p.y));}const hh=Math.max(sy,sx/aspect)*1.085;Object.assign(camera,{left:-hh*aspect,right:hh*aspect,top:hh,bottom:-hh});camera.updateProjectionMatrix();}
+ reset.addEventListener('click',()=>{ctl.reset();draw();});
+ r.domElement.addEventListener('keydown',e=>{const step={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.10],ArrowDown:[0,.10]}[e.key];if(!step)return;e.preventDefault();const s=new T.Spherical().setFromVector3(camera.position.clone().sub(ctl.target));s.theta+=step[0];s.phi=T.MathUtils.clamp(s.phi+step[1],ctl.minPolarAngle,ctl.maxPolarAngle);camera.position.setFromSpherical(s).add(ctl.target);ctl.update();});
+ function draw(){r.render(scene,camera);}
+ ctl.addEventListener('change',draw);new ResizeObserver(()=>{resize();draw();}).observe(stage);resize();draw();
+}
+</script>
+</body>
+</html>
