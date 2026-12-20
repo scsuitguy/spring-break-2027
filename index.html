@@ -306,6 +306,9 @@
   .side-note{font-size:.88rem;color:var(--muted);margin-top:var(--s3)}
 
 
+  .tline{display:grid;gap:2px;font-size:.88rem;color:var(--ink2);background:var(--canvas);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px}
+  .tline b{color:var(--ink);font-weight:850}
+  .tline .tot{font-weight:800;color:var(--sky-ink)}
   /* booking & prep on trip cards */
   .trip-photo .pills span.bk-must{background:var(--coral);color:#fff}
   .trip-photo .pills span.bk-smart{background:#FEF3C7;color:#92400E}
@@ -478,6 +481,22 @@
   .rw-stops li.on::before{background:var(--sky);color:#fff}
   .rw-stops b{display:block;font-weight:850}
   .rw-stops span{font-size:.9rem;color:var(--ink2)}
+
+
+  /* events */
+  .ev-empty{display:grid;grid-template-columns:auto 1fr;gap:var(--s4);align-items:center;background:#fff;border:1px dashed var(--line);border-radius:var(--r-lg);padding:var(--s5)}
+  @media (max-width:600px){.ev-empty{grid-template-columns:1fr}}
+  .ev-cal{width:96px;border-radius:14px;overflow:hidden;border:1px solid var(--line);text-align:center;background:#fff}
+  .ev-cal b{display:block;background:var(--coral);color:#fff;font-size:.8rem;font-weight:850;padding:3px 0}
+  .ev-cal span{display:block;font-size:1.4rem;font-weight:900;font-stretch:75%;padding:8px 4px;white-space:nowrap}
+  .ev-empty h3{font-size:1.3rem;font-weight:900;font-stretch:80%;margin-bottom:4px}
+  .ev-empty p{color:var(--ink2);margin:0 0 var(--s3)}
+  .ev-list{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin-bottom:var(--s4)}
+  .ev-item{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3) var(--s4)}
+  .ev-item small{font-weight:850;color:var(--coral-ink)}
+  .ev-item b{display:block;font-weight:850}
+  .ev-item span{font-size:.9rem;color:var(--ink2)}
+  .ev-regular{margin-top:var(--s4);font-size:.93rem;color:var(--ink2)}
 
   /* food tabs */
   .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:var(--s5)}
@@ -914,7 +933,7 @@
     <div class="sec-head reveal">
       <span class="optional-flag">Optional extras, nothing booked</span>
       <h2 id="tripsTitle">Side trips: you pick</h2>
-      <p>These are optional outings, not part of the plan yet. Each person gets 3 votes, and the top picks may get a spot on Days 3–6. Ratings come from review sites as of December 2026.</p>
+      <p>These are optional outings, not part of the plan yet. Each person gets 4 votes, and the top picks may get a spot on Days 3–6. Ratings come from review sites as of December 2026.</p>
     </div>
     <div class="split">
       <div class="reveal">
@@ -938,6 +957,29 @@
         </div>
       </aside>
     </div>
+  </div>
+</section>
+
+<!-- =============== EVENTS =============== -->
+<section id="events" class="block" aria-labelledby="evTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="evTitle">Events while we’re there</h2>
+      <p>Concerts, festivals and beach events happening Mar 20–26.</p>
+    </div>
+    <div class="ev-list reveal" id="evList"></div>
+    <div class="ev-empty reveal" id="evEmpty">
+      <div class="ev-cal" aria-hidden="true"><b>MAR</b><span>20–26</span></div>
+      <div>
+        <h3>Nothing posted yet</h3>
+        <p id="evNote">These sites only list events a few weeks ahead, so our dates usually show up in late February or early March. Check back then.</p>
+        <div class="trip-links">
+          <a href="https://lagomar.com/local-events/" target="_blank" rel="noopener noreferrer">Lago Mar local events</a>
+          <a href="https://discoverftlbeach.com/events/" target="_blank" rel="noopener noreferrer">Fort Lauderdale Beach events</a>
+        </div>
+      </div>
+    </div>
+    <p class="ev-regular reveal"><b>Weekend regular:</b> The MKT at The Loop, a market at Las Olas Oceanside Park on Saturdays and Sundays. Our first Sunday, Mar 21, could work. Sunny Side Up Market at Huizenga Plaza is another Sunday option.</p>
   </div>
 </section>
 
@@ -1494,7 +1536,7 @@
 
   /* ---------- everything below the hero is built after the reveal ---------- */
   var built = false;
-  function initRevealedUI() { if (built) return; built = true; buildBento(); buildPlan(); buildTrips(); buildRiverwalk(); buildRainy(); buildReady(); buildFood(); buildParents(); renderPack(); buildWeather(); buildBeachEst(); observe(); }
+  function initRevealedUI() { if (built) return; built = true; buildBento(); buildPlan(); buildTrips(); buildRiverwalk(); buildEvents(); buildRainy(); buildReady(); buildFood(); buildParents(); renderPack(); buildWeather(); buildBeachEst(); observe(); }
 
   /* ---------- bento + lightbox ---------- */
   var PHOTOS = [
@@ -1581,55 +1623,55 @@
   /* ---------- side trips ---------- */
   function commons(file, w) { return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=' + (w || 900); }
   var TRIPS = [
-    { id: 'lox', cat: 'nature', icon: '🐊', title: 'Gator-spotting on a swamp boardwalk', place: 'Loxahatchee National Wildlife Refuge', drive: '45–55 min', cost: '$10/van',
+    { id: 'lox', cat: 'nature', icon: '🐊', title: 'Gator-spotting on a swamp boardwalk', place: 'Loxahatchee National Wildlife Refuge', time: [2, 3], timeNote: 'boardwalk, marsh trail and visitor center', drv: [45, 55], drive: '45–55 min', cost: '$10/van',
       desc: 'Walk the 0.4-mile Cypress Swamp Boardwalk through a shady cypress forest, then the open Marsh Trail where gators and wading birds hang out. Our DIY Everglades day, no airboat needed.',
       fun: 'A real wildlife hunt: birds, turtles and, with luck, an alligator sunning on the bank.',
       rating: { s: 4.7, n: '2.2k reviews', src: 'Airial', url: 'https://airial.travel/attractions/united-states/boynton-beach/arthur-r-marshall-loxahatchee-national-wildlife-refuge-U6EzeuZ3' },
       official: 'https://www.fws.gov/locations/arthur-r-marshall-loxahatchee-national-wildlife-refuge', officialLabel: 'Refuge website', links: [['Refuge events', 'https://www.fws.gov/locations/arthur-r-marshall-loxahatchee-national-wildlife-refuge/events']], map: 'Arthur R. Marshall Loxahatchee National Wildlife Refuge, 10216 Lee Rd, Boynton Beach, FL',
       prep: { lvl: 'smart', items: ['Buy the $10 vehicle pass ahead on Recreation.gov. The self-pay stations take cash or check only.', 'Visitor center is open 9 AM–4 PM. Go early: cooler, and the wildlife is more active.', 'Check the refuge alerts page the week before. Trails and the canoe trail sometimes close for maintenance.', 'Bring bug spray, hats, sunscreen, water and closed-toe shoes.'] },
       photo: 'Loxahatchee_boardwalk.jpg', credit: 'Wikimedia Commons', pos: 'center 40%' },
-    { id: 'airboat', cat: 'nature', icon: '💨', title: 'Everglades airboat ride', place: 'Sawgrass Recreation Park, Weston', drive: '~30 min', cost: '$$ $28.95 adult, $18.95 kid',
+    { id: 'airboat', cat: 'nature', icon: '💨', title: 'Everglades airboat ride', place: 'Sawgrass Recreation Park, Weston', time: [1.5, 2], timeNote: '40-minute ride plus the gator exhibit', drv: [30, 35], drive: '~30 min', cost: '$$ $28.95 adult, $18.95 kid',
       desc: 'A 30–40 minute guided airboat ride across the Everglades “river of grass,” plus the park’s Alligator & Reptile Exhibit. Plan about 2 hours total. Prices are the park’s own, plus tax; kids are 4–12.',
       fun: 'A giant fan, real speed across the sawgrass, and gators in the wild.',
       rating: { s: 4.4, n: '3,241 reviews', src: 'Tripadvisor', url: 'https://www.tripster.com/detail/everglades-tour-weston' },
       official: 'https://evergladestours.com/', map: 'Sawgrass Recreation Park, 1006 N US Highway 27, Weston, FL',
       prep: { lvl: 'must', items: ['Reservations are required for every tour. Book a time slot online.', 'Kids 3 and under ride free; kids 6 and under wear a life jacket, so Lucy will have one.', 'Tours cancel in bad weather, so pick a clear morning and check the forecast here first.', 'Ear protection is provided. Bring sunglasses, sunscreen and a light layer for the wind.'] },
       photo: 'Everglades-airboat.jpg', credit: 'Cacophony', caption: 'An Everglades airboat tour' },
-    { id: 'snorkel', cat: 'water', icon: '🤿', title: 'Guided reef snorkel with a local', place: 'Snorkel with Mike, Lauderdale-by-the-Sea', drive: '~20 min', cost: '$$ $65/person',
+    { id: 'snorkel', cat: 'water', icon: '🤿', title: 'Guided reef snorkel with a local', place: 'Snorkel with Mike, Lauderdale-by-the-Sea', time: [2, 2], timeNote: 'guided snorkel from the beach', drv: [20, 25], drive: '~20 min', cost: '$$ $65/person',
       desc: 'A 2-hour small-group snorkel (max 8) on the reef off Lauderdale-by-the-Sea. The guide points out turtles, stingrays and tropical fish, and snorkel gear is included. The listing says ages 8–70.',
       fun: 'A guide who knows where the sea turtles hang out. Swimmers only, on a calm day.',
       rating: { s: 5.0, n: '36 reviews', src: 'Tripadvisor', url: 'https://www.tripadvisor.com/AttractionProductReview-g34381-d26247144-Guided_Snorkel_Experience_in_Fort_Lauderdale-Lauderdale_By_The_Sea_Broward_County_F.html' },
       book: 'https://www.tripadvisor.com/AttractionProductReview-g34381-d26247144-Guided_Snorkel_Experience_in_Fort_Lauderdale-Lauderdale_By_The_Sea_Broward_County_F.html', map: 'Lauderdale-By-The-Sea, FL',
       prep: { lvl: 'must', items: ['Book ahead: trips start at 10 AM with a maximum of 8 people, and we’re 6.', 'Free cancellation up to 24 hours before, so book early and cancel if the seas look rough.', 'Strong swimmers only. The listing says ages 8 and up, so ask Mike about Lucy before booking.', 'Meet at 221 Commercial Blvd, Lauderdale-by-the-Sea. Swimsuits on, sunscreen on before you arrive, and bring towels and water.', 'Check the rip current risk in Weather & waves that morning.'] },
       photo: 'Snorkelers_watching_fish.jpg', credit: 'Julie “Piper” (CC BY-SA 2.0)', caption: 'Snorkelers watching fish in Cozumel', pos: 'center 45%' },
-    { id: 'raccoon', cat: 'water', icon: '🦝', title: 'Private boat to Raccoon Island & sandbar', place: 'Dolphin Water Sport, Miami Beach', drive: '~40 min (est.)', cost: '$$$ from $150/group',
+    { id: 'raccoon', cat: 'water', icon: '🦝', title: 'Private boat to Raccoon Island & sandbar', place: 'Dolphin Water Sport, Miami Beach', time: [2, 4], timeNote: '2- or 4-hour private boat, our pick', drv: [40, 50], drive: '~40 min (est.)', cost: '$$$ from $150/group',
       desc: 'Our own private boat (up to 6, which is exactly us) to Raccoon Island, where wild raccoons live, then a shallow sandbar to swim and snorkel. 2 or 4 hours. Snorkel gear, water and life jackets included; the captain’s fee of $50/hour is extra.',
       fun: 'Raccoons on a tropical island, a sandbar in the middle of the bay, and the whole boat to ourselves.',
       rating: { s: 4.8, n: '103 reviews', src: 'Tripadvisor', url: 'https://www.tripadvisor.com/AttractionProductReview-g34438-d23720092-Miami_Boat_Tour_to_Raccoon_Island_and_Sandbar_Private_2_or_4_Hr-Miami_Florida.html' },
       book: 'https://www.tripadvisor.com/AttractionProductReview-g34438-d23720092-Miami_Boat_Tour_to_Raccoon_Island_and_Sandbar_Private_2_or_4_Hr-Miami_Florida.html', map: '10800 Collins Ave, Miami Beach, FL 33154',
       prep: { lvl: 'must', items: ['Book ahead. It’s a private boat and spring break dates go fast.', 'The captain’s fee ($50/hour) is paid on top of the booking price.', 'Allow about 40 minutes each way to the Miami Beach dock.', 'Swimsuits, towels, sunscreen, water shoes for the sandbar and a dry bag for phones.'] },
       photo: 'Raccoon_face_close_up_procyon_lotor.jpg', credit: 'Bill Buchanan, U.S. Fish & Wildlife Service', caption: 'A wild raccoon up close', pos: 'center 35%' },
-    { id: 'jungle', cat: 'water', icon: '⛴️', title: 'Jungle Queen riverboat cruise', place: 'Bahia Mar Yachting Center', drive: '~10 min', cost: '$$ ~$35 adult, ~$22 kid',
+    { id: 'jungle', cat: 'water', icon: '⛴️', title: 'Jungle Queen riverboat cruise', place: 'Bahia Mar Yachting Center', time: [2.5, 2.5], timeNote: '90-minute cruise plus 45-minute early check-in', drv: [10, 10], drive: '~10 min', cost: '$$ ~$35 adult, ~$22 kid',
       desc: 'A 90-minute narrated cruise up the New River, the “Venice of America,” past Millionaire’s Row mansions and giant yachts. Covered decks, restrooms on board. Arrive 45 minutes early; parking is about $13.',
       fun: 'Mansions, megayachts and drawbridges, with a captain telling the stories.',
       rating: { s: 4.0, n: '3,440 reviews', src: 'Tripadvisor' },
       book: 'https://www.travelocity.com/things-to-do/jungle-queen-riverboat-90-minute-narrated-sightseeing-cruise-in-fort-lauderdale.a690067.activity-details', map: 'Jungle Queen Riverboat, 801 Seabreeze Blvd, Fort Lauderdale, FL',
       prep: { lvl: 'must', items: ['Reservations are required. Seats aren’t assigned, so arrive early for a good spot.', 'Arrive 45 minutes before departure. Boats leave on time and late arrivals can’t board.', 'The box office is cashless (cards only). Parking at Bahia Mar is about $13.', 'Cruise days change by season. Check the schedule at checkout; it runs rain or shine.'] },
       photo: 'Fort_Lauderdale-harbor.jpg', credit: 'Kolossos', caption: 'Fort Lauderdale’s waterways from the 17th Street Bridge' },
-    { id: 'kayak', cat: 'water', icon: '🛶', title: 'Kayak a calm park lake', place: 'Hugh Taylor Birch State Park', drive: '~15 min', cost: '$ ~$25/kayak/hr + $6/van',
+    { id: 'kayak', cat: 'water', icon: '🛶', title: 'Kayak a calm park lake', place: 'Hugh Taylor Birch State Park', time: [2, 3], timeNote: '1–2 hours paddling plus the park', drv: [15, 15], drive: '~15 min', cost: '$ ~$25/kayak/hr + $6/van',
       desc: 'Rent kayaks at The Grove by the park’s Beach Gate and paddle calm, beginner-friendly Long Lake in a leafy park between the Intracoastal and the ocean. Park open 8 AM to sunset.',
       fun: 'Everyone gets a paddle. Watch for iguanas, turtles and herons along the banks.',
       rating: { s: 4.2, n: '330+ reviews', src: 'Expedia', url: 'https://www.expedia.com/Hugh-Taylor-Birch-State-Park-Fort-Lauderdale.d6063575.Vacation-Attraction' },
       official: 'https://www.floridastateparks.org/HughTaylorBirch', officialLabel: 'Park website', map: 'Hugh Taylor Birch State Park, 3109 E Sunrise Blvd, Fort Lauderdale, FL',
       prep: { lvl: 'go', items: ['Kayak rentals are walk-up only, first come, first served. Go early in the day.', 'Park entry is $6 per vehicle. Open 8 AM to sunset.', 'Lucy rides in a tandem kayak with a parent. Life jackets come with the rental.', 'Bring water shoes, hats, sunscreen and a zip bag for phones.'] },
       photo: 'Aerial_view_of_the_Intracoastal_Waterway_and_Hugh_Taylor_Birch_State_Park_in_Fort_Lauderdale_Florida_by_Don_Ramey_Logan.jpg', credit: 'Don Ramey Logan', caption: 'Hugh Taylor Birch State Park from above' },
-    { id: 'flamingo', cat: 'nature', icon: '🦩', title: 'Flamingos up close', place: 'Flamingo Gardens, Davie', drive: '~30 min', cost: '$$ $24/person',
+    { id: 'flamingo', cat: 'nature', icon: '🦩', title: 'Flamingos up close', place: 'Flamingo Gardens, Davie', time: [3, 4], timeNote: 'tram tour, animals and gardens', drv: [25, 30], drive: '~30 min', cost: '$$ $24/person',
       desc: 'A wildlife sanctuary and botanical garden with flamingos, a walk-through aviary and rescued Florida animals. A narrated tram tour covers the grounds.',
       fun: 'Pink flamingos, a free-flight aviary and shady jungle paths.',
       rating: { s: 4.4, n: '#1 of 55 in Davie', src: 'Tripadvisor', url: 'https://www.tripadvisor.com/--d289030.html' },
       official: 'https://flamingogardens.org/', officialLabel: 'Flamingo Gardens website', map: 'Flamingo Gardens, 3750 S Flamingo Rd, Davie, FL', prep: { lvl: 'smart', items: ['Tickets are sold at the gate, but buying online ahead can save a few dollars. Some resellers want printed tickets, so check before buying.', 'Last admission and the last tram both leave at 4 PM. Arrive by early afternoon: seeing everything takes 3–5 hours.', 'Bring bug spray, water and comfy walking shoes.'] },
       photo: 'Flamingo-gardens.jpg', credit: 'Dtobias' },
-    { id: 'river', cat: 'town', icon: '⛴️', title: 'Riverwalk + free water trolley', place: 'Esplanade Park to Las Olas', drive: '~15 min', cost: 'Free',
+    { id: 'river', cat: 'town', icon: '⛴️', title: 'Riverwalk + free water trolley', place: 'Esplanade Park to Las Olas', time: [2, 3], timeNote: 'walk, stops and the trolley ride back', drv: [15, 20], drive: '~15 min', cost: 'Free',
       desc: 'Start at the Esplanade Park playground, walk 1.5 flat miles along the New River past yachts and drawbridges to Las Olas, then ride the free LauderGO! Water Trolley back toward the van.',
       fun: 'Giant yachts, bridges that open, and a free boat ride at the end.',
       highlights: [
@@ -1642,22 +1684,36 @@
       rating: { s: 4.1, n: '#10 of 253 in Fort Lauderdale', src: 'Tripadvisor', url: 'https://www.tripadvisor.com/--d106739.html' },
       official: 'https://goriverwalk.com', map: 'Esplanade Park, Fort Lauderdale, FL', prep: { lvl: 'go', items: ['Free, no tickets. The water trolley runs daily 10 AM–10 PM, about every 20–30 minutes.', 'The boat seats 20, so we may need to wait for the next one.', 'Track the trolley live on the LauderGO! page so we’re not waiting in the sun.'] },
       photo: 'New_River_(Fort_Lauderdale).jpg', credit: 'tia_inspirativa' },
-    { id: 'meec', cat: 'nature', icon: '🐢', title: 'Sea turtles at the MEEC', place: 'Marine Environmental Education Center, Hollywood', drive: '~20 min', cost: 'Free',
+    { id: 'meec', cat: 'nature', icon: '🐢', title: 'Sea turtles at the MEEC', place: 'Marine Environmental Education Center, Hollywood', time: [1, 1.5], timeNote: 'turtles and exhibits; longer with beach time', drv: [20, 20], drive: '~20 min', cost: 'Free',
       desc: 'Nova Southeastern University’s ocean center on Hollywood beach, home to two resident sea turtles: Captain, a green sea turtle, and Cane, a loggerhead. Plus hands-on ocean exhibits, microscopes and murals.',
       fun: 'Catch the 3:30 PM turtle feeding, then walk out to the beach next door.',
       rating: null, official: 'https://nsuocean.nova.edu/institutes/marine-environmental-education-center', officialLabel: 'MEEC website', map: 'Marine Environmental Education Center, 4414 N Surf Road, Hollywood, FL 33019',
       prep: { lvl: 'go', items: ['Free, no tickets needed.', 'Open 10 AM–5 PM. The website lists Tuesday–Saturday in one place and daily in another, so call (954) 357-5125 to confirm the day we pick.', 'Sea turtle feeding is at 3:30 PM daily. Plan to arrive by 3.', 'Metered street parking only. Hollywood North Beach Park is right there for a beach walk after.'] },
       photo: 'Green_turtle_swimming_over_coral_reefs_in_Kona.jpg', credit: 'Brocken Inaglory (CC BY-SA 3.0)', caption: 'A green sea turtle, like Captain' },
-    { id: 'woods', cat: 'nature', icon: '🦋', title: 'Secret Woods butterfly trail', place: 'Secret Woods Nature Center', drive: '~15 min', cost: 'Free',
+    { id: 'woods', cat: 'nature', icon: '🦋', title: 'Secret Woods butterfly trail', place: 'Secret Woods Nature Center', time: [1, 1.5], timeNote: 'easy loop trail', drv: [15, 15], drive: '~15 min', cost: 'Free',
       desc: 'A 3,200-foot shaded boardwalk through mangroves and cypress, plus a butterfly garden. A cool, quiet break on a hot afternoon.',
       fun: 'Butterflies, crabs and birds on a trail that feels like a jungle in the middle of the city.',
       rating: null, official: 'https://floridahikes.com/secretwoods/', officialLabel: 'Trail guide', map: 'Secret Woods Nature Center, 2701 W State Road 84, Fort Lauderdale, FL',
       prep: { lvl: 'go', items: ['Free and open 9 AM–5 PM daily. The gates lock at closing.', 'The indoor exhibit building has been closed for remodeling, but the trails are open.', 'Bring bug spray and water. No bikes or pets.'] },
       photo: 'Danaus_eresimus_Secret_Woods.JPG', credit: 'Korall', caption: 'A soldier butterfly at Secret Woods' }
   ];
+
+  /* time on site + driving each way from Lago Mar → door-to-door estimate */
+  function hrs(x) { var h = Math.round(x * 2) / 2; return (h % 1 ? h : h.toFixed(0)) + (h === 1 ? ' hr' : ' hrs'); }
+  function span2(a, b, f) { return a === b ? f(a) : f(a).replace(/ hrs?$| min$/, '') + '–' + f(b); }
+  function timeLine(o) {
+    if (!o.time) return null;
+    var tl = o.time[0], th = o.time[1], dl = o.drv[0], dh = o.drv[1];
+    var tot = [tl + dl * 2 / 60, th + dh * 2 / 60];
+    var onsite = span2(tl, th, hrs), drive = dl === dh ? dl + ' min' : dl + '–' + dh + ' min';
+    return el('div', { class: 'tline' },
+      el('span', null, el('b', { text: '⏱ ' + onsite }), ' there (' + o.timeNote + ')'),
+      el('span', null, el('b', { text: '🚐 ' + drive }), ' each way'),
+      el('span', { class: 'tot' }, 'About ' + span2(Math.round(tot[0] * 2) / 2, Math.round(tot[1] * 2) / 2, hrs) + ' total'));
+  }
   var BKL = { must: '📅 Book ahead', smart: 'Smart to book', go: 'Just show up' };
   var TCATS = { nature: 'Wildlife & nature', water: 'On the water', town: 'Town & treats' };
-  var MAXV = 3, tripFilter = 'all';
+  var MAXV = 4, tripFilter = 'all';
   var votes = store.get('votes', null, function (v) { return isArr(v) && v.length === 6 && v.every(isStrArr); }) || [[], [], [], [], [], []];
   var ids = TRIPS.map(function (t) { return t.id; });
   votes = votes.map(function (l) { return l.filter(function (x, i, a) { return ids.indexOf(x) > -1 && a.indexOf(x) === i; }).slice(0, MAXV); });
@@ -1708,11 +1764,11 @@
         onclick: function () { toggleVote(t.id, btn); } }, mine ? '✓ ' + PEOPLE[voter] + ' is in' : 'I’m in', el('span', { class: 'count', 'aria-label': who.length + ' votes', text: who.length }));
       box.appendChild(el('article', { class: 'trip' },
         el('div', { class: 'trip-photo' }, el('span', { class: 'fb', 'aria-hidden': 'true', text: t.icon }), img,
-          el('div', { class: 'pills' }, el('span', { text: t.cost }), el('span', { text: '🚐 ' + t.drive }), t.prep ? el('span', { class: 'bk-' + t.prep.lvl, text: BKL[t.prep.lvl] }) : null)),
+          el('div', { class: 'pills' }, el('span', { text: t.cost }), el('span', { text: '🚐 ' + (t.drv ? (t.drv[0] === t.drv[1] ? '~' + t.drv[0] : t.drv[0] + '–' + t.drv[1]) + ' min' : t.drive) }), t.prep ? el('span', { class: 'bk-' + t.prep.lvl, text: BKL[t.prep.lvl] }) : null)),
         el('p', { class: 'credit' }, (t.caption ? t.caption + '. ' : '') + 'Photo: ', el('a', { href: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(t.photo), target: '_blank', rel: 'noopener noreferrer', text: t.credit === 'Wikimedia Commons' ? 'Wikimedia Commons' : t.credit + ' / Wikimedia Commons' })),
         el('div', { class: 'trip-body' },
           el('h3', { text: t.title }), el('p', { class: 'muted', style: 'font-weight:700;color:var(--muted);margin-top:-6px', text: t.place }),
-          ratingRow, el('p', { text: t.desc }), el('p', { class: 'fun', text: t.fun }),
+          ratingRow, timeLine(t), el('p', { text: t.desc }), el('p', { class: 'fun', text: t.fun }),
           t.highlights ? el('div', { class: 'hl' }, el('b', { text: 'Highlights along the way' }), el('ol', null, t.highlights.map(function (h) { return el('li', null, el('b', { text: h[0] }), ' ' + h[1]); }))) : null,
           t.prep ? el('details', { class: 'prep' }, el('summary', null, 'Before we go', el('span', { class: 'lvl ' + t.prep.lvl, text: BKL[t.prep.lvl] })), el('ul', null, t.prep.items.map(function (x) { return el('li', { text: x }); }))) : null,
           el('div', { class: 'trip-links' },
@@ -1729,7 +1785,7 @@
   function toggleVote(id, btn) {
     var mine = votes[voter], at = mine.indexOf(id), t = TRIPS[ids.indexOf(id)];
     if (at > -1) { mine.splice(at, 1); toast(PEOPLE[voter] + ' took back a vote.'); }
-    else { if (mine.length >= MAXV) { toast(PEOPLE[voter] + ' has used all 3 votes. Tap a ✓ to swap one.'); if (btn) { btn.classList.remove('bounce'); void btn.offsetWidth; btn.classList.add('bounce'); } return; }
+    else { if (mine.length >= MAXV) { toast(PEOPLE[voter] + ' has used all ' + MAXV + ' votes. Tap a ✓ to swap one.'); if (btn) { btn.classList.remove('bounce'); void btn.offsetWidth; btn.classList.add('bounce'); } return; }
       mine.push(id); toast(PEOPLE[voter] + ' voted for ' + t.title + '!'); }
     store.set('votes', votes); renderVoters(); renderPodium(); renderTrips();
     syncPush({ action: 'vote', person: PEOPLE[voter], trip: id, on: at === -1 });
@@ -2078,25 +2134,40 @@
     $('rwReplay').addEventListener('click', rwFly);
   }
 
+
+  /* ---------- events (fill in closer to the trip) ---------- */
+  /* Add items like: { date: 'Sat, Mar 21', name: 'Event name', where: 'Place', time: '7 PM', url: 'https://…' } */
+  var EVENTS = [];
+  function buildEvents() {
+    var list = $('evList'), empty = $('evEmpty');
+    EVENTS.forEach(function (e) {
+      list.appendChild(el('div', { class: 'ev-item' }, el('small', { text: e.date + (e.time ? ', ' + e.time : '') }), el('b', { text: e.name }), e.where ? el('span', { text: e.where }) : null,
+        e.url ? el('div', { class: 'trip-links', style: 'margin-top:6px' }, el('a', { href: e.url, target: '_blank', rel: 'noopener noreferrer', text: 'Details' })) : null));
+    });
+    list.hidden = !EVENTS.length;
+    if (EVENTS.length) { empty.querySelector('h3').textContent = 'More events'; $('evNote').textContent = 'New events keep getting added, so check these before we go.'; }
+    else if (Date.now() > Date.parse('2027-02-20T00:00:00-06:00')) $('evNote').textContent = 'Our dates may be posted by now. Check both sites, and send any good ones to add here.';
+  }
+
   /* ---------- rainy day ---------- */
   var RAINY = [
-    { em: '🔐', name: 'Escapology escape rooms', place: 'Beach Place, 17 S Fort Lauderdale Beach Blvd', drive: '~10 min', cost: '~$40–45/person',
+    { em: '🔐', name: 'Escapology escape rooms', place: 'Beach Place, 17 S Fort Lauderdale Beach Blvd', time: [1.5, 1.5], timeNote: '60-minute game plus briefing', drv: [10, 10], drive: '~10 min', cost: '~$40–45/person',
       d: 'A private, themed escape room for just our group: find clues, crack codes and get out before the clock runs out. A game master gives hints if we get stuck. Rooms vary in difficulty, and some have scary themes.',
       tip: 'Book a family-friendly room ahead online. Open Mon–Thu 12–10 PM, Fri 11 AM–11 PM.',
       rating: { s: 4.8, n: '1,042 reviews', src: 'Tripadvisor' }, site: 'https://www.escapology.com/fort-lauderdale-fl', map: '17 S Fort Lauderdale Beach Blvd Suite 300, Fort Lauderdale, FL 33316' },
-    { em: '🎣', name: 'Bass Pro Shops', place: 'Dania Beach', drive: '~15 min', cost: 'Free to explore',
+    { em: '🎣', name: 'Bass Pro Shops', place: 'Dania Beach', time: [1, 2], timeNote: 'aquarium, store and lunch option', drv: [15, 15], drive: '~15 min', cost: 'Free to explore',
       d: 'A giant outdoor store that’s half museum: a 30,000-gallon aquarium of native fish, indoor waterfalls, wildlife displays and boats to climb around. The Islamorada Fish Company restaurant inside is built around an aquarium.',
       tip: 'Free to wander. A good pick for a short storm or a rainy lunch.',
       rating: null, site: 'https://stores.basspro.com/us/fl/dania-beach/200-gulf-stream-way.html', map: '200 Gulf Stream Way, Dania Beach, FL 33004' },
-    { em: '🏎️', name: 'Xtreme Action Park', place: '5300 Powerline Rd, Fort Lauderdale', drive: '~25 min', cost: 'Pay per activity',
+    { em: '🏎️', name: 'Xtreme Action Park', place: '5300 Powerline Rd, Fort Lauderdale', time: [2, 3], timeNote: 'go-karts, arcade and more', drv: [25, 25], drive: '~25 min', cost: 'Pay per activity',
       d: 'Florida’s largest indoor entertainment venue: gas-powered go-karts up to 45 mph on an indoor track, bowling, a ropes course, trampolines, roller skating, laser tag and a huge arcade.',
       tip: 'Arcade games are half price on Wednesdays. Check go-kart height rules before we go.',
       rating: { s: 4.6, n: '17k reviews', src: 'Google' }, site: 'https://xtremeactionpark.com/', map: 'Xtreme Action Park, 5300 Powerline Rd, Fort Lauderdale, FL 33309' },
-    { em: '🕹️', name: 'Off The Wall Gamezone', place: 'Davie, 9130 W State Rd 84', drive: '~25 min', cost: 'Pay per game',
+    { em: '🕹️', name: 'Off The Wall Gamezone', place: 'Davie, 9130 W State Rd 84', time: [1.5, 2], timeNote: 'arcade and prize counter', drv: [25, 25], drive: '~25 min', cost: 'Pay per game',
       d: 'A family arcade and game center with a card you load with credits, plus prize tickets to cash in.',
       tip: 'Open Mon–Thu noon–10 PM, Fri noon–11 PM, Sat 10 AM–11 PM, Sun 10 AM–9 PM.',
       rating: { s: 4.7, n: '1,544 reviews', src: 'Groupon' }, site: 'https://www.offthewallgamezone.com/at/davie', map: 'Off The Wall Gamezone, 9130 W State Rd 84, Davie, FL 33324' },
-    { em: '🍿', name: 'Regal Dania Pointe', place: '128 Sunset Dr, Dania Beach', drive: '~15 min', cost: 'Tuesday deal ~$5–8',
+    { em: '🍿', name: 'Regal Dania Pointe', place: '128 Sunset Dr, Dania Beach', time: [2.5, 2.5], timeNote: 'movie plus trailers and snacks', drv: [15, 15], drive: '~15 min', cost: 'Tuesday deal ~$5–8',
       d: 'A newer theater with a 4DX auditorium (moving seats and weather effects), a ScreenX wraparound screen, RPX and VIP recliners.',
       tip: 'Discount Tuesday falls on Tue, Mar 23. Join Regal Crown Club (free) for Value Day tickets and 50% off popcorn.',
       rating: null, site: 'https://www.regmovies.com/theatres/regal-dania-pointe-1474', map: 'Regal Dania Pointe, 128 Sunset Dr, Dania Beach, FL 33004' }
@@ -2106,9 +2177,9 @@
     RAINY.forEach(function (r) {
       var rt = r.rating;
       g.appendChild(el('article', { class: 'rcard' },
-        el('div', { class: 'rhead' }, el('span', { class: 'em', 'aria-hidden': 'true', text: r.em }), el('div', { class: 'pills' }, el('span', { text: r.cost }), el('span', { text: '🚐 ' + r.drive }))),
+        el('div', { class: 'rhead' }, el('span', { class: 'em', 'aria-hidden': 'true', text: r.em }), el('div', { class: 'pills' }, el('span', { text: r.cost }), el('span', { text: '🚐 ' + (r.drv ? (r.drv[0] === r.drv[1] ? '~' + r.drv[0] : r.drv[0] + '–' + r.drv[1]) + ' min' : r.drive) }))),
         el('div', { class: 'rbody' },
-          el('h3', { text: r.name }), el('p', { style: 'font-weight:700;color:var(--muted);margin-top:-6px', text: r.place }),
+          el('h3', { text: r.name }), el('p', { style: 'font-weight:700;color:var(--muted);margin-top:-6px', text: r.place }), timeLine(r),
           rt ? el('div', { class: 'rating' }, el('span', { class: 'stars', 'aria-hidden': 'true', text: '★'.repeat(Math.round(rt.s)) + '☆'.repeat(5 - Math.round(rt.s)) }), rt.s.toFixed(1), el('span', { class: 'src', text: rt.src + ', ' + rt.n })) : null,
           el('p', { text: r.d }), el('p', { class: 'tipline', text: r.tip }),
           el('div', { class: 'trip-links' },
@@ -2399,7 +2470,7 @@
       SY.busy = false;
       if (!res || res.error === 'code') { needCode(); return; }
       SY.pending.shift(); store.set('pending', SY.pending);
-      if (!res.ok && res.error === 'max') toast(op.person + ' already has 3 votes saved. Tap a ✓ to swap one.');
+      if (!res.ok && res.error === 'max') toast(op.person + '’s newest vote didn’t save to the family sheet. Update the Google script to allow ' + MAXV + ' votes each.', { duration: 7000 });
       if (!res.ok && res.error === 'full') toast('That list is full (40 items).');
       if (!res.ok && (res.error === 'bad-action' || res.error === 'bad-item') && /Item$/.test(op.action) && !SY.warned) {
         SY.warned = true; toast('Added and renamed items are saved on this phone. Update the Google script so they sync for everyone.', { duration: 7000 });
