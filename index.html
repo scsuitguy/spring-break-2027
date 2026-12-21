@@ -544,7 +544,9 @@
   .lmi-act{display:flex;flex-wrap:wrap;gap:8px}
   .lmi-act button,.lm-mapbtn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:8px 14px;font:800 .9rem Archivo,system-ui,sans-serif;cursor:pointer}
   .lmi-act button:hover,.lm-mapbtn:hover{background:#f1f5f9}
-  .lm-under{display:flex;justify-content:center;margin-top:var(--s3,12px)}
+  .lm-under{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:var(--s3,12px)}
+  .lm-motion{text-decoration:none;background:#FBBF24;color:#0f172a;border-color:#FBBF24}
+  .lm-motion:hover{background:#fcd34d}
   .lm-mapbtn{font-size:1rem;padding:11px 20px;background:#0f172a;color:#fff;border-color:#0f172a}
   .lm-mapbtn:hover{background:#1e293b}
   .lmmap{width:min(1240px,96vw);height:min(880px,92vh);max-width:none;max-height:none;padding:0;border:0;border-radius:18px;overflow:hidden;color:#0f172a}
@@ -976,7 +978,7 @@
         <div class="lm-panel-body lmi" id="lmPanelBody"></div>
       </aside>
     </div>
-    <div class="lm-under"><button type="button" class="lm-mapbtn" data-lmmap="">🗺️ Open the resort map</button></div>
+    <div class="lm-under"><button type="button" class="lm-mapbtn" data-lmmap="">🗺️ Open the resort map</button><a class="lm-mapbtn lm-motion" href="lago-mar-in-motion.html">🎬 Lago Mar in Motion</a></div>
     <p class="lm-note">Building shapes come from OpenStreetMap (© OpenStreetMap contributors). Heights are estimates. Beach gear, cabanas, the Promenade gazebo and court nets were modeled with Sculta, with colors and layout matched to resort photos. <span id="lmAttr"></span> Tap Explore to spin and zoom with your fingers.</p>
   </div>
 </section>
