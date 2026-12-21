@@ -8,28 +8,36 @@
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101825;color:#f6f5ee}*{box-sizing:border-box}body{margin:0;min-width:0}main{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:1800px;margin:auto;padding:clamp(16px,4vw,48px);gap:10px}header{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}.eyebrow{font-size:.68rem;letter-spacing:.2em;color:#a6e2d5;font-weight:700;margin:0 0 6px}h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,5vw,4rem);line-height:1;margin:0}button{border:1px solid #728695;background:#1a2939;color:#fff;border-radius:99px;padding:10px 15px;cursor:pointer;font:inherit;font-size:.83rem}button:disabled{opacity:.55;cursor:default}button:focus-visible,canvas:focus-visible{outline:2px solid #a6e2d5;outline-offset:3px}#stage{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at 50% 45%,#273c50 0%,#172334 51%,#101825 78%)}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#dce7eb;pointer-events:none}#status[hidden]{display:none}footer{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;font-size:.75rem;color:#c0cdd7}footer p{margin:0}
 #signs{position:absolute;inset:0;pointer-events:none;overflow:hidden}#signs[hidden]{display:none}.sign{position:absolute;left:0;top:0;z-index:2;display:block;white-space:nowrap;padding:4px 8px;border:1px solid #d6ae77;border-radius:4px;background:#141e2b;color:#fff4d9;font-size:clamp(11px,1.15vw,15px);font-weight:750;line-height:1.15;box-shadow:0 2px 8px #0008}.sign-wire{position:absolute;left:0;top:0;z-index:1;height:1px;background:#f3ce96;transform-origin:0 50%;opacity:.85}
 .tools{display:flex;gap:8px;flex-wrap:wrap}#fps{font-variant-numeric:tabular-nums;color:#a6e2d5;white-space:nowrap}button[aria-pressed=true]{background:#334355;border-color:#c5ab7d}
+.view-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;width:100%;margin-bottom:3px}.view-bar button{min-height:40px;padding:8px 14px}.view-bar #tour{border-color:#8ac8bc;color:#c5f1e7}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.sign[hidden],.sign-wire[hidden]{display:none}
+@media(max-width:480px){.view-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.view-bar button{padding-inline:6px}.view-bar #tour{grid-column:span 2}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body><main>
 <header><div><p class="eyebrow">FORT LAUDERDALE, FLORIDA</p><h1>Lago Mar in Motion</h1></div><div class="tools"><button id="mode" type="button" aria-pressed="false" disabled>Night mode</button><button id="reset" type="button" disabled>Reset view</button></div></header>
 <section id="stage" aria-label="Interactive model of the resort grounds"><div id="status" role="status">Loading the 3D model...</div><div id="signs" aria-label="Shop and dining signs" hidden></div></section>
-<footer><p>Grounds &amp; recreation &middot; Illustrative interiors and shop placement</p><p id="hint">Drag to orbit &middot; Scroll or pinch to zoom &middot; Arrow keys to rotate</p><output id="fps" aria-label="Measured frame rate">FPS unavailable</output></footer>
+<footer><nav class="view-bar" aria-label="Camera views">
+<button type="button" data-view="beach" aria-pressed="false" disabled>Beach</button>
+<button type="button" data-view="pool" aria-pressed="false" disabled>Pool</button>
+<button type="button" data-view="top" aria-pressed="false" disabled>Top view</button>
+<button type="button" data-view="full" aria-pressed="true" disabled>Full block</button>
+<button type="button" id="tour" aria-pressed="false" title="30-second camera tour" disabled>Auto tour</button>
+</nav><span id="tour-status" class="sr-only" role="status"></span><p>Grounds &amp; recreation &middot; Illustrative interiors and shop placement</p><p id="hint">Drag to orbit &middot; Scroll or pinch to zoom &middot; Right-drag to pan</p><output id="fps" aria-label="Measured frame rate">FPS unavailable</output></footer>
 </main>
 <script type="module">
 const stage=document.querySelector('#stage'), status=document.querySelector('#status'), reset=document.querySelector('#reset'), mode=document.querySelector('#mode'), fps=document.querySelector('#fps');
 let timer=setTimeout(()=>{status.textContent='Still loading. This page needs internet access to load Three.js.'},9000);
 try {
  const [T,{OrbitControls}]=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js')]);
- start(T,OrbitControls); clearTimeout(timer); status.hidden=true; reset.disabled=false;mode.disabled=false;
+ start(T,OrbitControls); clearTimeout(timer); status.hidden=true; reset.disabled=false;mode.disabled=false;for(const b of document.querySelectorAll('.view-bar button'))b.disabled=false;
 } catch(error){clearTimeout(timer);document.querySelector('#signs').hidden=true;status.textContent='The 3D model could not start. Check your internet connection and open this file in a browser with WebGL enabled.';console.error(error);}
 function start(T,OrbitControls){
  const scene=new T.Scene(), r=new T.WebGLRenderer({alpha:true,antialias:true});
  let pixelRatio=Math.min(devicePixelRatio,1.5);r.setPixelRatio(pixelRatio);r.shadowMap.enabled=true;r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.08;
- r.domElement.tabIndex=0;r.domElement.setAttribute('aria-label','3D resort diorama');r.domElement.setAttribute('aria-describedby','hint');stage.prepend(r.domElement);
+ r.domElement.tabIndex=0;r.domElement.setAttribute('aria-label','3D resort diorama');r.domElement.setAttribute('aria-describedby','hint');r.domElement.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight ArrowUp ArrowDown + -');stage.prepend(r.domElement);
  const camera=new T.OrthographicCamera(-1,1,1,-1,.1,220), home=new T.Vector3(55,67,60), target=new T.Vector3(0,0,0);
  camera.position.copy(home);camera.lookAt(target);
- const ctl=new OrbitControls(camera,r.domElement);ctl.target.copy(target);ctl.enablePan=false;ctl.enableDamping=false;ctl.minPolarAngle=.28;ctl.maxPolarAngle=1.37;ctl.minZoom=.72;ctl.maxZoom=3;ctl.update();ctl.saveState();
+ const ctl=new OrbitControls(camera,r.domElement);ctl.target.copy(target);ctl.enablePan=true;ctl.zoomToCursor=true;ctl.enableDamping=false;ctl.minPolarAngle=.001;ctl.maxPolarAngle=1.37;ctl.minZoom=.72;ctl.maxZoom=120;ctl.update();ctl.saveState();
  const sun=new T.DirectionalLight(0x9dbaff,.84);sun.position.set(-23,40,15);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-36,right:36,top:32,bottom:-32,near:1,far:100});sun.shadow.normalBias=.035;sun.shadow.bias=-.0002;const sky=new T.HemisphereLight(0x9bb7ff,0x504463,.78);scene.add(sun,sky);
  const world=new T.Group();scene.add(world);
  const signLayer=document.querySelector('#signs'), signItems=[];
@@ -40,7 +48,7 @@ function start(T,OrbitControls){
  function sign(name,x,y,z,p){const anchor=new T.Object3D();anchor.position.set(x,y,z);p.add(anchor);const el=document.createElement('span'),wire=document.createElement('span');el.className='sign';el.textContent=name;wire.className='sign-wire';wire.setAttribute('aria-hidden','true');signLayer.append(wire,el);signItems.push({anchor,el,wire});}
  function positionSigns(){
   const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-  const list=signItems.map(item=>{const q=item.anchor.getWorldPosition(new T.Vector3()).project(camera);return {...item,x:(q.x*.5+.5)*w,y:(.5-q.y*.5)*h};}).sort((a,b)=>a.x-b.x);
+  const list=signItems.map(item=>{const q=item.anchor.getWorldPosition(new T.Vector3()).project(camera);const off=Math.abs(q.x)>1.02||Math.abs(q.y)>1.02||Math.abs(q.z)>1;item.el.hidden=off;item.wire.hidden=off;return {...item,off,x:(q.x*.5+.5)*w,y:(.5-q.y*.5)*h};}).filter(item=>!item.off).sort((a,b)=>a.x-b.x);
   const placed=[];for(const item of list){const {el,wire,x,y}=item,bw=el.offsetWidth,bh=el.offsetHeight;
    const left=Math.max(4,Math.min(w-bw-4,x-bw/2));let top=Math.max(4,Math.min(h-bh-4,y-bh-14));
    const fits=t=>placed.every(o=>left+bw+5<=o.left||left>=o.left+o.bw+5||t+bh+4<=o.top||t>=o.top+o.bh+4);
@@ -257,9 +265,79 @@ function start(T,OrbitControls){
  }
 
  function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;r.setSize(w,h,false);const aspect=w/h;const view=new T.Matrix4().lookAt(home,target,new T.Vector3(0,1,0)).transpose();let sx=0,sy=0;for(const x of [-25,25])for(const y of [-3.35,4.2])for(const z of [-15,15]){const p=new T.Vector3(x,y,z).applyMatrix4(view);sx=Math.max(sx,Math.abs(p.x));sy=Math.max(sy,Math.abs(p.y));}const hh=Math.max(sy,sx/aspect)*1.085;Object.assign(camera,{left:-hh*aspect,right:hh*aspect,top:hh,bottom:-hh});camera.updateProjectionMatrix();}
- reset.addEventListener('click',()=>{ctl.reset();signsDirty=true;});
- r.domElement.addEventListener('keydown',e=>{const step={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.10],ArrowDown:[0,.10]}[e.key];if(!step)return;e.preventDefault();const s=new T.Spherical().setFromVector3(camera.position.clone().sub(ctl.target));s.theta+=step[0];s.phi=T.MathUtils.clamp(s.phi+step[1],ctl.minPolarAngle,ctl.maxPolarAngle);camera.position.setFromSpherical(s).add(ctl.target);ctl.update();});
  let signsDirty=true,night=false,sampleStart=0,frames=0,slowWindows=0;
+ const tourButton=document.querySelector('#tour'),viewButtons=[...document.querySelectorAll('[data-view]')],tourStatus=document.querySelector('#tour-status');
+ const fullOrbit=new T.Spherical().setFromVector3(home), offset=new T.Vector3(), sphere=new T.Spherical();
+ const order=['beach','pool','top','full'], MOVE_MS=2000, TOUR_MS=30000, SLOT_MS=TOUR_MS/order.length;
+ const names={beach:'Beach',pool:'Pool',top:'Top view',full:'Full block'};
+ let motion=null, settled='full', selected='full';
+ function currentView(){
+  const s=new T.Spherical().setFromVector3(offset.copy(camera.position).sub(ctl.target));
+  return {x:ctl.target.x,y:ctl.target.y,z:ctl.target.z,theta:s.theta,phi:s.phi,radius:s.radius,zoom:camera.zoom};
+ }
+ function viewFor(id){
+  const halfH=camera.top,aspect=camera.right/halfH;
+  const fit=(w,h)=>Math.max(ctl.minZoom,Math.min(ctl.maxZoom,halfH/Math.max(h/2,w/(2*aspect))));
+  const base={x:0,y:0,z:0,theta:fullOrbit.theta,phi:fullOrbit.phi,radius:fullOrbit.radius,zoom:1};
+  if(id==='beach')return {...base,x:19.2,y:.02,z:.4,theta:1.04,phi:.78,zoom:fit(19,22)};
+  if(id==='pool')return {...base,x:-.8,y:.08,z:-2.65,theta:.47,phi:.73,zoom:fit(29,17)};
+  if(id==='top')return {...base,theta:0,phi:.001,zoom:fit(54,34)};
+  return base;
+ }
+ function markView(id){
+  if(id===selected)return;selected=id;
+  for(const button of viewButtons)button.setAttribute('aria-pressed',String(button.dataset.view===id));
+ }
+ function applyView(v){
+  ctl.target.set(v.x,v.y,v.z);sphere.set(v.radius,v.phi,v.theta);
+  camera.position.setFromSpherical(sphere).add(ctl.target);
+  if(camera.zoom!==v.zoom){camera.zoom=v.zoom;camera.updateProjectionMatrix();}
+  ctl.update();signsDirty=true;
+ }
+ function blendView(a,b,u){
+  const q=Math.max(0,Math.min(1,u));if(q===0)return a;if(q===1)return b;
+  const e=q*q*q*(q*(6*q-15)+10), mix=(x,y)=>x+(y-x)*e;
+  const angle=Math.atan2(Math.sin(b.theta-a.theta),Math.cos(b.theta-a.theta));
+  return {x:mix(a.x,b.x),y:mix(a.y,b.y),z:mix(a.z,b.z),theta:a.theta+angle*e,phi:mix(a.phi,b.phi),radius:mix(a.radius,b.radius),zoom:Math.exp(mix(Math.log(a.zoom),Math.log(b.zoom)))};
+ }
+ function setTourButton(on){tourButton.textContent=on?'Stop tour':'Auto tour';tourButton.setAttribute('aria-pressed',String(on));}
+ function cancelCamera(announce=true){
+  const wasTour=motion?.kind==='tour';motion=null;settled=null;markView(null);
+  if(wasTour){setTourButton(false);if(announce)tourStatus.textContent='Auto tour stopped.';}
+ }
+ function goTo(id,now=performance.now()){
+  const from=currentView();cancelCamera(false);motion={kind:'preset',id,from,start:now};markView(id);
+ }
+ function startTour(now=performance.now()){
+  const from=currentView();cancelCamera(false);motion={kind:'tour',from,start:now,slot:-1,holding:false};setTourButton(true);tourStatus.textContent='30-second auto tour started.';
+ }
+ function updateCamera(now){
+  if(!motion)return;
+  const m=motion,elapsed=Math.max(0,now-m.start);
+  if(m.kind==='preset'){
+   applyView(blendView(m.from,viewFor(m.id),elapsed/MOVE_MS));
+   if(elapsed>=MOVE_MS){settled=m.id;motion=null;tourStatus.textContent=names[m.id]+' view.';}
+   return;
+  }
+  if(elapsed>=TOUR_MS){applyView(viewFor('full'));settled='full';motion=null;markView('full');setTourButton(false);tourStatus.textContent='Auto tour complete. Full block view.';return;}
+  const slot=Math.floor(elapsed/SLOT_MS), local=elapsed-slot*SLOT_MS,id=order[slot];
+  if(slot!==m.slot){m.slot=slot;m.holding=false;markView(id);}
+  if(local<MOVE_MS)applyView(blendView(slot?viewFor(order[slot-1]):m.from,viewFor(id),local/MOVE_MS));
+  else if(!m.holding){applyView(viewFor(id));m.holding=true;}
+ }
+ function reframe(){resize();if(settled)applyView(viewFor(settled));if(motion?.kind==='tour')motion.holding=false;signsDirty=true;}
+ for(const button of viewButtons)button.addEventListener('click',()=>goTo(button.dataset.view));
+ reset.addEventListener('click',()=>goTo('full'));
+ tourButton.addEventListener('click',()=>motion?.kind==='tour'?cancelCamera():startTour());
+ ctl.addEventListener('start',()=>cancelCamera());
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&motion)cancelCamera();});
+ r.domElement.addEventListener('keydown',e=>{
+  const step={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.10],ArrowDown:[0,.10]}[e.key];
+  if(!step&&!['+','=','-'].includes(e.key))return;e.preventDefault();cancelCamera();
+  const v=currentView();if(step){v.theta+=step[0];v.phi=T.MathUtils.clamp(v.phi+step[1],ctl.minPolarAngle,ctl.maxPolarAngle);}
+  else v.zoom=T.MathUtils.clamp(v.zoom*(e.key==='-'?1/1.2:1.2),ctl.minZoom,ctl.maxZoom);
+  applyView(v);
+ });
  function setMode(isNight){
   night=isNight;mode.setAttribute('aria-pressed',String(night));mode.textContent=night?'Day mode':'Night mode';mode.setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode');
   sun.color.setHex(night?0x9dbaff:0xffe6c6);sun.intensity=night?.84:2.7;
@@ -270,16 +348,16 @@ function start(T,OrbitControls){
   r.shadowMap.needsUpdate=true;sampleStart=0;frames=0;slowWindows=0;fps.textContent='Measuring FPS...';
  }
  mode.addEventListener('click',()=>setMode(!night));
- ctl.addEventListener('change',()=>{signsDirty=true;});new ResizeObserver(()=>{resize();signsDirty=true;}).observe(stage);
+ ctl.addEventListener('change',()=>{signsDirty=true;});new ResizeObserver(reframe).observe(stage);
  document.addEventListener('visibilitychange',()=>{sampleStart=0;frames=0;});
  const started=performance.now();
  function frame(now){
-  const t=(now-started)*.001;waterClock.value=t;animate(t);
+  updateCamera(now);const t=(now-started)*.001;waterClock.value=t;animate(t);
   for(let i=0;i<surf.length;i++)surf[i].position.x=.15*Math.sin(t*1.75-i*.82)+.045*Math.sin(t*2.55+i);
   r.render(scene,camera);if(signsDirty){positionSigns();signsDirty=false;}
   if(!sampleStart){sampleStart=now;frames=0;}else{frames++;const ms=now-sampleStart;
    if(ms>=5000){const rate=frames*1000/ms;fps.textContent=`${rate.toFixed(1)} FPS (${night?'night':'day'})`;fps.title='Average rendered frame cadence over the last five seconds in this browser';
-    slowWindows=rate<54?slowWindows+1:0;if(slowWindows>=2&&pixelRatio>.85){pixelRatio=Math.max(.85,pixelRatio*.82);r.setPixelRatio(pixelRatio);resize();signsDirty=true;slowWindows=0;}sampleStart=now;frames=0;
+    slowWindows=rate<54?slowWindows+1:0;if(slowWindows>=2&&pixelRatio>.85){pixelRatio=Math.max(.85,pixelRatio*.82);r.setPixelRatio(pixelRatio);reframe();slowWindows=0;}sampleStart=now;frames=0;
    }
   }
  }
