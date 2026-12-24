@@ -885,10 +885,10 @@
       <p>Lago Mar Beach Resort &amp; Club sits right on the sand, with pools, a playground and giant lawn games. Tap any photo to see it big.</p>
     </div>
     <div class="stay reveal" aria-labelledby="stayTitle">
-      <div class="stay-intro"><h3 id="stayTitle">How our stay works</h3><p>All six of us stay together the whole trip, in two stops.</p></div>
-      <div class="stay-card"><span class="n" aria-hidden="true">1</span><div><b>Saturday night, Mar 20</b><p>Standard room with two queen beds. Keep overnight bags handy for a quick move in the morning.</p></div></div>
-      <div class="stay-card suite"><span class="n" aria-hidden="true">2</span><div><b>Sunday onward</b><p>We move into the Executive Suite, our home base for the rest of the trip.</p>
-        <div class="perks"><span>Living area</span><span>Private balcony</span><span>Wet bar</span><span>Mini-fridge</span><span>Keurig</span><span>Microwave</span></div></div></div>
+      <div class="stay-intro"><h3 id="stayTitle">How our stay works</h3><p>One oceanfront suite, all six of us, all six nights. Unpack once and stay put.</p></div>
+      <div class="stay-card suite"><span class="n" aria-hidden="true">🌊</span><div><b>Oceanfront two-bedroom suite</b><p>Ours from Saturday, Mar 20 to Friday, Mar 26. Check in from 4 PM, check out by 11 AM.</p>
+        <div class="perks"><span>Two bedrooms</span><span>Two full baths</span><span>Living room</span><span>Private balcony</span><span>Kitchenette</span></div></div></div>
+      <div class="stay-card"><span class="n" aria-hidden="true">🛏️</span><div><b>Where everyone sleeps</b><p>A king in the main bedroom, a queen or two twins in the second, and a living room sofa that pulls out into two twins. The resort can’t promise the bed setup, so we’ll call dibs when we get there.</p></div></div>
     </div>
     <div class="bento reveal" id="bento">
       <button type="button" class="tile photo big" data-i="0" aria-label="Open photo: aerial view of the resort, pools and beach">
@@ -1380,7 +1380,7 @@
     </div>
 
     <div class="tabpanel" role="tabpanel" id="panel-snacks" aria-labelledby="tab-snacks" hidden>
-      <div class="tip"><span aria-hidden="true">📋</span><span><b>Resort rules:</b> no personal coolers and no glass on the beach or pool deck, so we’ll use bottled drinks, juice pouches and plastic cups. The suite has a mini-fridge, Keurig and microwave. The mini-fridge won’t freeze ice cream solid, so skip the tubs.</span></div>
+      <div class="tip"><span aria-hidden="true">📋</span><span><b>Resort rules:</b> no personal coolers and no glass on the beach or pool deck, so we’ll use bottled drinks, juice pouches and plastic cups. Our suite’s kitchenette has a fridge, microwave and coffee maker. Don’t count on it to keep ice cream frozen, so skip the tubs.</span></div>
       <div class="fsplit">
         <div><div class="snackgrid" id="snackGrid"></div></div>
         <div class="listbox">
@@ -1426,10 +1426,21 @@
           </dl>
         </div>
         <div class="pcard">
+          <h4>Lago Mar: one suite, 6 nights</h4>
+          <dl>
+            <dt>Room</dt><dd>Oceanfront Two Bedroom Suite with Kitchenette, Sat, Mar 20 to Fri, Mar 26</dd>
+            <dt>Times</dt><dd>Check-in 4 PM, check-out 11 AM. They’ll store luggage if we’re early or leaving late.</dd>
+            <dt>Parking</dt><dd>Free, one vehicle per room</dd>
+            <dt>Deadline</dt><dd>Change or cancel without penalty through Sun, Feb 28. The 3-night non-refundable deposit is charged Mon, Mar 1.</dd>
+            <dt>Ask</dt><dd>Queen or two twins in the second bedroom? Does the coffee maker take K-Cups?</dd>
+          </dl>
+        </div>
+        <div class="pcard">
           <h4>Booking references</h4>
           <p style="font-size:.92rem;color:var(--ink2);margin-bottom:10px">Codes aren’t stored in this file. Type them once; they’re saved in this browser only.</p>
           <div class="refrow"><div class="field"><label for="refDelta">Delta confirmation #</label><input id="refDelta" type="text" maxlength="12" autocomplete="off" spellcheck="false"></div><button type="button" class="btn btn-ink btn-sm" data-copy="refDelta" data-name="Delta confirmation">Copy</button></div>
           <div class="refrow"><div class="field"><label for="refBudget">Budget Fastbreak customer ID</label><input id="refBudget" type="text" maxlength="20" autocomplete="off" spellcheck="false"></div><button type="button" class="btn btn-ink btn-sm" data-copy="refBudget" data-name="Budget customer ID">Copy</button></div>
+          <div class="refrow"><div class="field"><label for="refHotel">Lago Mar confirmation #</label><input id="refHotel" type="text" maxlength="20" autocomplete="off" spellcheck="false"></div><button type="button" class="btn btn-ink btn-sm" data-copy="refHotel" data-name="Lago Mar confirmation">Copy</button></div>
           <button type="button" class="linkbtn" id="clearRefs">Forget saved codes</button>
         </div>
         <div class="pcard">
@@ -1578,7 +1589,7 @@
   function initial(n) { return n.charAt(0).toUpperCase(); }
   var CHALLENGES = [
     'Spot an iguana before anyone else does.', 'Build the tallest tower in a giant Jenga round.', 'Sink a putt on the 9-hole course in one stroke.',
-    'Beat a parent at pickleball.', 'Take the best sunset photo from our balcony.', 'Find a seashell bigger than your hand.',
+    'Beat a parent at pickleball.', 'Take the best sunrise photo from our balcony.', 'Find a seashell bigger than your hand.',
     'Win a game of giant chess.', 'Spot a pelican diving for fish.', 'Make the most epic sandcastle of the trip.',
     'Make a basket from the farthest spot on the court.', 'Name the best Publix Pub Sub order and defend it.', 'Be first in the ocean on our first beach morning.',
     'Get a high score on the shuffleboard court.', 'Find the coolest boat on the Intracoastal.'
@@ -1934,16 +1945,16 @@
   var O = '*';
   var PHASES = [
     { n: 'Phase 1', name: 'Wheels Up', when: 'Sat, Mar 20', img: 'lago-mar-beach-resort-wide.jpg', title: 'Wheels up, Florida bound',
-      sched: [['10:10 AM CT', 'Delta 1606 takes off from MSP, nonstop.'], ['2:46 PM ET', 'Land at DJT in West Palm Beach. Clocks jump ahead an hour to Eastern time.'], ['~3:15 PM', 'Grab the minivan.'], ['~3:30 PM', 'Drive south to Lago Mar: about 45 miles and an hour on I-95, longer in traffic. Snacks and a playlist ready.'], ['~4:45 PM', 'Check in and run down to see the ocean.'], ['Evening', 'Settle in together in our standard room. Dinner at The Promenade Bar (live music Saturdays 4:30–8:30 PM) or UberEats to the lobby.'], ['After 6:15 PM', O + 'Quick Publix run for breakfast basics.']],
-      pack: ['Overnight bag for Night 1', 'Swimsuit on top of your bag', 'Sunglasses', 'Phone charger', 'Lucy’s life jacket', 'Booster seat for the minivan'], wear: ['Layers for the flight', 'Shoes you can slip off at security'] },
-    { n: 'Phase 2', name: 'Check-In & Beach Time', when: 'Sun, Mar 21', img: 'playground-on-the-beach.jpg', title: 'Move-in day and our first beach morning',
-      sched: [['8:30–11 AM', 'First beach session: towels, blanket and sandcastles.'], ['Late morning', 'All six of us move into the Executive Suite.'], ['Midday', 'Lagoon Pool swim and lunch in the suite.'], ['Afternoon', 'Oceanfront Pool, playground and basketball court.'], ['Evening', 'Stock the suite (store run before 4 PM or after 6:15 PM) and pick a family dinner.']],
+      sched: [['10:10 AM CT', 'Delta 1606 takes off from MSP, nonstop.'], ['2:46 PM ET', 'Land at DJT in West Palm Beach. Clocks jump ahead an hour to Eastern time.'], ['~3:15 PM', 'Grab the minivan.'], ['~3:30 PM', 'Drive south to Lago Mar: about 45 miles and an hour on I-95, longer in traffic. Snacks and a playlist ready.'], ['~4:45 PM', 'Check in to our oceanfront suite, claim beds and run down to see the ocean.'], ['Evening', 'Unpack once for the whole trip. Dinner at The Promenade Bar (live music Saturdays 4:30–8:30 PM) or UberEats to the lobby.'], ['After 6:15 PM', O + 'Quick Publix run for breakfast basics.']],
+      pack: ['Swimsuit on top of your bag', 'Sunglasses', 'Phone charger', 'Lucy’s life jacket', 'Booster seat for the minivan'], wear: ['Layers for the flight', 'Shoes you can slip off at security'] },
+    { n: 'Phase 2', name: 'First Beach Day', when: 'Sun, Mar 21', img: 'playground-on-the-beach.jpg', title: 'Our first full day on the sand',
+      sched: [['~7:25 AM', O + 'Sunrise over the ocean, from the balcony or the beach.'], ['8:30–11 AM', 'First beach session: towels, blanket and sandcastles.'], ['Midday', 'Lagoon Pool swim and lunch in the suite.'], ['Afternoon', 'Playground, basketball court and the putting course.'], ['Evening', 'Stock the suite (store run before 4 PM or after 6:15 PM) and pick a family dinner.']],
       pack: ['Reef-safe sunscreen', 'Sand-free beach blanket', 'Beach toys', 'Favorite K-Cups'], wear: ['Swimsuit and cover-up', 'Hat', 'Flip-flops'] },
     { n: 'Phase 3', name: 'Big Adventures', when: 'Mon–Thu, Mar 22–25', img: 'big-chess.jpg', title: 'Beach mornings, big afternoons',
-      sched: [['Mornings', 'Beach from 8:30 to 11 before it gets hot.'], ['Midday', O + 'Top-voted side trips from the list below.'], ['Afternoons', 'Resort games tournament: giant chess, Jenga, shuffleboard, putting and pickleball.'], ['One day', 'Soda Shop treat run.'], ['One night', O + 'Sit-down dinner at Acquario (reserve ahead).']],
+      sched: [['Mornings', 'Beach from 8:30 to 11 before it gets hot.'], ['Midday', O + 'Top-voted side trips from the list below.'], ['Afternoons', 'Resort games tournament: giant chess, Jenga, shuffleboard, putting and pickleball.'], ['One day', 'Soda Shop treat run.'], ['Wed, Mar 24', 'Parents’ kava treat: order a drink from Ascension Lounge (825 N Federal Hwy) on Uber Eats, delivered to the lobby.'], ['One night', O + 'Sit-down dinner at Acquario (reserve ahead).']],
       pack: ['Comfy walking shoes', 'Bug spray for nature trails', 'Small backpack for outings'], wear: ['Quick-dry clothes', 'Water-friendly sandals'] },
     { n: 'Phase 4', name: 'Sunset Finale', when: 'Fri, Mar 26', img: 'Shuffleboard.jpg', title: 'One last splash',
-      sched: [['Thu night', 'Sunset stroll and pack most of the bags.'], ['Early morning', 'Final beach dip and breakfast.'], ['By 11:30 AM', 'Check out and load the van.'], ['~11:45 AM', 'Drive north to DJT: about an hour on I-95, so leave a cushion.'], ['~1:15 PM', 'Return the minivan and check bags, about 2½ hours before takeoff.'], ['3:51 PM ET', 'Delta 1606 departs DJT; home at MSP at 6:52 PM CT.']],
+      sched: [['Thu night', 'Sunset stroll and pack most of the bags.'], ['Early morning', 'Final beach dip and breakfast.'], ['By 11 AM', 'Check out and load the van.'], ['11–11:45 AM', O + 'One last Soda Shop stop or a goodbye look at the ocean.'], ['~11:45 AM', 'Drive north to DJT: about an hour on I-95, so leave a cushion.'], ['~1:15 PM', 'Return the minivan and check bags, about 2½ hours before takeoff.'], ['3:51 PM ET', 'Delta 1606 departs DJT; home at MSP at 6:52 PM CT.']],
       pack: ['Bag for wet swimsuits', 'Room for souvenirs'], wear: ['Something warm for landing in Minnesota'] }
   ];
   var phaseI = 0, plan = 6; /* 6 nights booked: Mar 20–26 */
@@ -2388,7 +2399,7 @@
   var RW = [
     { name: 'Fort Lauderdale Beach', d: 'The famous wavy white wall along A1A and miles of sand.', lat: 26.11900, lng: -80.10370, range: 900, tilt: 62, heading: 200 },
     { name: 'Lago Mar Beach', d: 'Our private stretch of sand, right outside the resort.', q: 'Lago Mar Beach, Fort Lauderdale', lat: 26.09985, lng: -80.10585, range: 320, tilt: 64, heading: 250 },
-    { name: 'Swimming pool', d: 'The big oceanfront pool. Free loungers and our home base.', near: 'bar', dLat: 0.00015, dLng: -0.00010, lat: 26.09975, lng: -80.10690, range: 190, tilt: 62, heading: 250 },
+    { name: 'Swimming pool', d: 'The big Lagoon Pool. Free loungers and our home base.', near: 'bar', dLat: 0.00015, dLng: -0.00010, lat: 26.09975, lng: -80.10690, range: 190, tilt: 62, heading: 250 },
     { name: 'Lago Mar Promenade Bar', d: 'Poolside snacks and drinks between swims.', q: 'Lago Mar Promenade Bar, 1710 S Ocean Ln, Fort Lauderdale', key: 'bar', lat: 26.09960, lng: -80.10680, range: 170, tilt: 62, heading: 250 },
     { name: 'Lago Mar Beach Resort & Club', d: 'Home for 6 nights. Cruise ships sail out of Port Everglades just to the south.', q: 'Lago Mar Beach Resort & Club, 1700 S Ocean Ln, Fort Lauderdale', lat: 26.09994, lng: -80.10749, range: 380, tilt: 60, heading: 250, orbit: true }
   ];
@@ -2562,7 +2573,7 @@
 
   /* ---------- readiness checklist ---------- */
   var READY = [['blanket', 'Sand-free beach blanket'], ['sunscreen', 'Reef-safe sunscreen'], ['kcups', 'Favorite K-Cups (and decaf)'],
-    ['eko', '4th-grade Every Kid Outdoors pass, if eligible'], ['apps', 'Delta and Budget apps downloaded'], ['overnight', 'Overnight bags packed for Night 1'],
+    ['eko', '4th-grade Every Kid Outdoors pass, if eligible'], ['apps', 'Delta and Budget apps downloaded'],
     ['swim', 'Swimsuits for everyone'], ['shades', 'Sunglasses and hats'], ['chargers', 'Chargers and earbuds']];
   function checkItem(key, label, state, save, after, list) {
     var b = el('button', { type: 'button', class: 'check', role: 'checkbox', 'aria-checked': String(state[key] === true) },
@@ -2662,7 +2673,7 @@
   /* ---------- parents ---------- */
   var PTODO = [['email', 'Email reservations@lagomar.com: are personal blankets, low chairs or pop-up shades OK? What does the $32 cabana include? Steamers vs. lounge chairs? Any multi-day or half-day discounts?'],
     ['autoslash', 'Submit the direct Budget confirmation to autoslash.com/track (optional Alamo Pay Later backup for Mar 20–26)'],
-    ['hotel6', 'Extend Lago Mar to 6 nights: check out Fri, Mar 26'], ['car6', 'Book a minivan at DJT for Mar 20–26, then cancel the FLL Budget booking'], ['carcheck', 'Mid-to-late Jan 2027: quick check of budget.com (via Rakuten) and alamo.com for minivan dips']];
+    ['car6', 'Book a minivan at DJT for Mar 20–26, then cancel the FLL Budget booking'], ['carcheck', 'Mid-to-late Jan 2027: quick check of budget.com (via Rakuten) and alamo.com for minivan dips']];
   /* ---------- editable checklists (Trip readiness + parent to-dos) ---------- */
   var LIST_UL = { ready: 'readyList', ptodo: 'parentList' }, MAX_ITEMS = 40, MAX_LABEL = 120;
   function isItemList(v) { return isArr(v) && v.every(function (x) { return x && typeof x.id === 'string' && typeof x.label === 'string' && typeof x.done === 'boolean'; }); }
@@ -2682,12 +2693,22 @@
     if (store.get('mig6', false)) return;
     var L = LISTS.ptodo;
     ['delta', 'decide'].forEach(function (id) { var i = findIdx('ptodo', id); if (i > -1) L.splice(i, 1); syncPush({ action: 'deleteItem', list: 'ptodo', item: id }); });
-    [['hotel6', 'Extend Lago Mar to 6 nights: check out Fri, Mar 26'], ['car6', 'Book a minivan at DJT for Mar 20–26, then cancel the FLL Budget booking']].forEach(function (r, k) {
+    [['car6', 'Book a minivan at DJT for Mar 20–26, then cancel the FLL Budget booking']].forEach(function (r, k) {
       if (findIdx('ptodo', r[0]) < 0) L.splice(Math.min(2 + k, L.length), 0, { id: r[0], label: r[1], done: false });
       syncPush({ action: 'addItem', list: 'ptodo', item: r[0], label: r[1], index: 2 + k });
     });
     saveLists(); store.set('mig6', true);
     if (built) renderChecklist('ptodo');
+  }
+  /* one-time update: one suite for all 6 nights, so no overnight bags and the hotel to-do is finished */
+  function migrate7() {
+    if (store.get('mig7', false)) return;
+    [['ready', 'overnight'], ['ptodo', 'hotel6']].forEach(function (r) {
+      var i = findIdx(r[0], r[1]); if (i > -1) LISTS[r[0]].splice(i, 1);
+      syncPush({ action: 'deleteItem', list: r[0], item: r[1] });
+    });
+    saveLists(); store.set('mig7', true);
+    if (built) { renderChecklist('ready'); renderChecklist('ptodo'); }
   }
   function cleanLabel(v) { return String(v).replace(/\s+/g, ' ').trim().slice(0, MAX_LABEL); }
   function findIdx(name, id) { for (var i = 0; i < LISTS[name].length; i++) if (LISTS[name][i].id === id) return i; return -1; }
@@ -2757,12 +2778,12 @@
 
   function buildParents() {
     renderChecklist('ptodo');
-    ['refDelta', 'refBudget'].forEach(function (id) {
+    ['refDelta', 'refBudget', 'refHotel'].forEach(function (id) {
       var i = $(id); i.value = store.get('ref.' + id, '', function (v) { return typeof v === 'string'; });
       i.addEventListener('change', function () { var v = i.value.trim(); i.value = v; if (v) store.set('ref.' + id, v); else store.raw('ref.' + id, null); toast(v ? 'Saved in this browser.' : 'Cleared.'); });
     });
     document.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { var i = $(b.getAttribute('data-copy')), v = i.value.trim(); if (!v) { toast('Enter the ' + b.getAttribute('data-name') + ' first.'); i.focus(); return; } copyText(v).then(function (ok) { toast(ok ? b.getAttribute('data-name') + ' copied.' : 'Couldn’t copy here.'); }); }); });
-    $('clearRefs').addEventListener('click', function () { store.raw('ref.refDelta', null); store.raw('ref.refBudget', null); $('refDelta').value = ''; $('refBudget').value = ''; toast('Saved codes removed.'); });
+    $('clearRefs').addEventListener('click', function () { store.raw('ref.refDelta', null); store.raw('ref.refBudget', null); store.raw('ref.refHotel', null); $('refHotel').value = ''; $('refDelta').value = ''; $('refBudget').value = ''; toast('Saved codes removed.'); });
   }
 
 
@@ -2894,7 +2915,7 @@
   /* returning visitor who already revealed: build everything now that all data is defined */
   sizePass();
   if (html.classList.contains('revealed')) { applyRevealedText(); initRevealedUI(); sizePass(); $('arcDraw').style.strokeDasharray = 'none'; $('plane').setAttribute('transform', 'translate(600,120) rotate(40)'); }
-  migrate6();
+  migrate6(); migrate7();
   startSync();
 })();
 </script>
